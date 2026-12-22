@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Your profile | Unify Medic</title>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+  <style>
+    :root { --ink:#0E3B47; --teal:#2B7A9D; --teal-deep:#1D5A76; --aqua:#8FE0D3; --sand:#F7F5F0; --coral:#E8896B; --line:#DDD8CC; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:1rem; color:var(--ink); background:linear-gradient(135deg,var(--sand),#E4F6F2); font:1rem/1.6 Inter,"Segoe UI",sans-serif; }
+    header, main { width:min(100%,52rem); margin:1rem auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:flex; align-items:center; gap:.7rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .mark { display:grid; width:2.5rem; aspect-ratio:1; place-items:center; border-radius:.7rem; background:var(--ink); color:#fff; }
+    .card { margin:1rem 0; padding:1.5rem; border:1px solid var(--line); border-radius:1rem; background:#fff; }
+    h1,h2 { font-family:Georgia,serif; font-weight:500; }
+    h1 { margin:.2rem 0; font-size:2rem; }
+    h2 { margin:.1rem 0 1rem; font-size:1.45rem; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    label { display:block; margin-bottom:.35rem; font-weight:600; }
+    input,select,button { width:100%; min-height:2.8rem; padding:.7rem .8rem; border:1px solid #b7c6c6; border-radius:.55rem; background:#fff; color:var(--ink); font:inherit; }
+    input:focus,select:focus,button:focus-visible,a:focus-visible { outline:3px solid var(--aqua); outline-offset:2px; }
+    button { border:0; background:var(--ink); color:#fff; font-weight:700; cursor:pointer; }
+    button:hover { background:var(--teal-deep); }
+    button.secondary { width:auto; min-width:7rem; padding:.45rem .8rem; background:#E4F6F2; color:var(--ink); }
+    .actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1rem; }
+    .message { min-height:1.5rem; margin:.6rem 0 0; color:var(--teal-deep); }
+    .message.error { color:#9B3023; }
+    .muted { color:#526A70; }
+    #totpSecret { overflow-wrap:anywhere; font-family:monospace; }
+    .request { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; padding:1rem 0; border-top:1px solid var(--line); }
+    .request p { margin:.2rem 0; overflow-wrap:anywhere; }
+    [hidden] { display:none !important; }
+    @media (max-width:600px) { body { padding:.6rem; } .card { padding:1rem; } .grid,.request { grid-template-columns:1fr; } header { align-items:flex-start; } h1 { font-size:1.6rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">UM</span><span>Unify Medic</span></a>
+    <button class="secondary" id="logoutButton" type="button">Log out</button>
+  </header>
+  <main>
+    <h1>Your profile</h1>
+    <p class="muted" id="accountSummary">Loading your account…</p>
+
+    <section class="card" aria-labelledby="profileHeading">
+      <h2 id="profileHeading">Profile details</h2>
+      <form id="profileForm">
+        <div class="grid">
+          <div><label for="name">Name</label><input id="name" name="name" maxlength="120" required></div>
+          <div><label for="email">Email</label><input id="email" disabled></div>
+          <div><label for="discipline">Discipline</label><select id="discipline" required><option value="medicine and surgery">Medicine and surgery</option><option value="nursing">Nursing</option><option value="medical laboratory science">Medical laboratory science</option><option value="public health">Public health</option><option value="pharmacy">Pharmacy</option><option value="other">Other</option></select></div>
+          <div><label for="level">Level</label><select id="level" required><option value="student">Student</option><option value="intern or resident">Intern or resident</option><option value="practising professional">Practising professional</option><option value="educator">Educator</option><option value="researcher">Researcher</option></select></div>
+          <div><label for="country">Country code</label><input id="country" maxlength="2" pattern="[A-Za-z]{2}" required></div>
+          <div><label for="institution">Institution</label><input id="institution" maxlength="160"></div>
+          <div><label for="language">Preferred language</label><input id="language" maxlength="6" required></div>
+          <div><label for="units">Units</label><select id="units"><option value="metric">Metric</option><option value="imperial">Imperial</option></select></div>
+        </div>
+        <p class="message" id="profileMessage" role="status" aria-live="polite"></p>
+        <div class="actions"><button type="submit">Save profile</button></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="verificationHeading">
+      <h2 id="verificationHeading">Professional or student verification</h2>
+      <p class="muted">Requests are encrypted at rest and visible only to authorized admins. Submit only the requested student ID or professional licence number.</p>
+      <p id="verificationStatus" role="status">No request submitted.</p>
+      <form id="verificationForm">
+        <div class="grid">
+          <div><label for="documentType">Document type</label><select id="documentType"><option value="student_id">Student ID</option><option value="license_number">Professional licence number</option></select></div>
+          <div><label for="identifier">ID or licence number</label><input id="identifier" maxlength="128" autocomplete="off" required></div>
+        </div>
+        <p class="message" id="verificationMessage" role="status" aria-live="polite"></p>
+        <div class="actions"><button type="submit">Submit for review</button></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="totpHeading">
+      <h2 id="totpHeading">Two-factor authentication</h2>
+      <p class="muted" id="totpStatus">Loading status…</p>
+      <button class="secondary" id="totpSetup" type="button">Set up authenticator</button>
+      <div id="totpSetupArea" hidden>
+        <p>Enter this secret in your authenticator app, then confirm a current six-digit code.</p>
+        <p id="totpSecret"></p>
+        <form id="totpEnableForm">
+          <label for="totpCode">Authenticator code</label>
+          <input id="totpCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+          <p class="message" id="totpMessage" role="status" aria-live="polite"></p>
+          <div class="actions"><button type="submit">Enable two-factor authentication</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" id="adminPanel" aria-labelledby="adminHeading" hidden>
+      <h2 id="adminHeading">Pending verification reviews</h2>
+      <p class="message" id="adminMessage" role="status" aria-live="polite"></p>
+      <div id="adminRequests"></div>
+    </section>
+  </main>
+  <script src="auth/profile.js" defer></script>
+</body>
+</html>

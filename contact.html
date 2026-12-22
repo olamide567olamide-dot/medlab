@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Unify Medic and report privacy, accessibility, or answer-quality concerns.">
+  <title data-i18n="pages.contact.title">Contact Unify Medic</title>
+  <link rel="stylesheet" href="/legal.css">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+  <script src="/contact.js" defer></script>
+</head>
+<body>
+  <a class="site-skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
+  <div class="legal-shell">
+    <header class="legal-header">
+      <a class="legal-brand" href="index.html" data-i18n="common.home">Unify Medic home</a>
+      <span class="legal-eyebrow" data-i18n="common.draftLabel">Draft for legal review</span>
+    </header>
+    <main class="legal-card" id="main">
+      <p class="legal-eyebrow" data-i18n="common.draftLabel">Draft for legal review</p>
+      <h1 data-i18n="pages.contact.title">Contact Unify Medic</h1>
+      <p class="legal-updated" data-i18n="common.effectiveDate">Effective date: to be confirmed after legal review.</p>
+      <aside class="legal-draft" role="note" data-i18n="common.draftNotice">TODO: legal review. This placeholder is not final legal advice or a binding policy. A qualified lawyer must review, adapt to the jurisdictions where Unify Medic operates, and approve this text before publication.</aside>
+      <p id="contact-intro" data-i18n="pages.contact.intro">Use this form for general questions, privacy requests, accessibility feedback, or to report an incorrect or unsafe answer.</p>
+      <p class="medical-note" id="contact-warning" data-i18n="pages.contact.warning">Do not include patient names, contact details, record numbers, exact dates of birth, or any other patient-identifying or sensitive health information.</p>
+      <form class="contact-form" data-contact-form aria-describedby="contact-intro contact-warning">
+        <div class="contact-field">
+          <label for="contact-name" data-i18n="pages.contact.name">Your name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+        </div>
+        <div class="contact-field">
+          <label for="contact-email" data-i18n="pages.contact.email">Email address</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="320" required>
+        </div>
+        <div class="contact-field">
+          <label for="contact-category" data-i18n="pages.contact.category">Reason for contacting us</label>
+          <select id="contact-category" name="category" required>
+            <option value="general" data-i18n="pages.contact.general">General question</option>
+            <option value="privacy" data-i18n="pages.contact.privacy">Privacy request</option>
+            <option value="accessibility" data-i18n="pages.contact.accessibility">Accessibility feedback</option>
+            <option value="wrong-answer" data-i18n="pages.contact.wrongAnswer">Wrong answer</option>
+            <option value="safety" data-i18n="pages.contact.safety">Safety concern</option>
+          </select>
+        </div>
+        <div class="contact-field">
+          <label for="contact-message" data-i18n="pages.contact.message">Message</label>
+          <textarea id="contact-message" name="message" minlength="20" maxlength="3000" required></textarea>
+        </div>
+        <label class="contact-consent" for="no-patient-data">
+          <input id="no-patient-data" name="noPatientData" type="checkbox" required>
+          <span data-i18n="pages.contact.confirmation">I confirm that my message contains no patient-identifying or sensitive health information.</span>
+        </label>
+        <p id="contact-status" class="contact-status" role="status" aria-live="polite" data-i18n="pages.contact.statusDefault">Your message will be sent to the configured Unify Medic support address.</p>
+        <button class="contact-submit" type="submit" data-i18n="pages.contact.send">Send message</button>
+      </form>
+      <noscript><p class="legal-draft">JavaScript is required to send this form. Do not email patient or sensitive health information.</p></noscript>
+      <p class="legal-updated" data-i18n="pages.contact.legalNote">TODO: legal review — confirm the contact operator, support address, response expectations, and retention process before launch.</p>
+    </main>
+    <footer class="legal-footer">
+      <nav aria-label="Legal, safety and contact links" data-i18n-aria-label="common.footerLabel">
+        <strong data-i18n="common.footerIntro">Unify Medic information and policies</strong>
+        <ul class="legal-links">
+          <li><a href="terms.html" data-i18n="common.terms">Terms</a></li>
+          <li><a href="privacy.html" data-i18n="common.privacy">Privacy</a></li>
+          <li><a href="cookies.html" data-i18n="common.cookies">Cookies and consent</a></li>
+          <li><a href="medical-disclaimer.html" data-i18n="common.medicalDisclaimer">Medical disclaimer</a></li>
+          <li><a href="ai-use-policy.html" data-i18n="common.aiUse">AI use policy</a></li>
+          <li><a href="trust-and-safety.html" data-i18n="common.trust">Trust and safety</a></li>
+          <li><a href="contact.html" data-i18n="common.contact">Contact</a></li>
+        </ul>
+        <p><a href="cookies.html#preferences" data-open-cookie-settings data-i18n="common.cookieSettings">Cookie settings</a></p>
+      </nav>
+      <label class="legal-language" for="site-language" data-i18n="common.language">Language
+        <select class="site-language-select" id="site-language" aria-label="Language" data-i18n-aria-label="common.language">
+          <option value="en">English</option>
+        </select>
+      </label>
+    </footer>
+  </div>
+</body>
+</html>

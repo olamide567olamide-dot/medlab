@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Unify Medic Disease Diagnosis Assistant</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D5A76'/%3E%3Cpath d='M19 15v19a13 13 0 0 0 26 0V15' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M32 24v14M25 31h14' stroke='%23E8896B' stroke-width='4.6' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/case-builder.css">
+  <script src="/site.js" defer></script>
+  <script src="/case-builder.js" defer></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: white; min-height: 100vh; padding: 20px; width: 100%; }
@@ -76,6 +77,7 @@
 
     input::placeholder, textarea::placeholder { color: #6b7280; font-weight: 400; opacity: 1; }
     .form-error { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 10px 14px; margin: 10px 0; line-height: 1.4; }
+    .privacy-reminder { margin: 0 0 16px; padding: 12px 14px; color: #173d48; background: #e4f6f2; border-left: 4px solid #1d5a76; border-radius: 6px; }
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid #0d5a7a; outline-offset: 3px; }
     button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
     .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
@@ -471,11 +473,151 @@
         <section class="hero"><div class="hero-inner"><div class="hero-copy"><span class="eyebrow">Clinical learning, made clearer</span><h1>Understand symptoms. Build clinical confidence.</h1><p>Use structured patient assessment and symptom-overlap reasoning as an educational reference for your next clinical learning session.</p><div class="hero-actions"><button class="btn btn-primary" type="button" onclick="goToPage('assessmentPage')">Start New Assessment</button><button class="btn btn-ghost" type="button" onclick="goToPage('libraryPage')">Browse Disease Library</button><button class="btn btn-ghost" type="button" onclick="window.location.href='dashboard.html'">← Back to Dashboard</button></div><div class="stat-row"><span class="stat-chip"><strong id="diseaseCount">0</strong> diseases</span><span class="stat-chip"><strong id="categoryCount">0</strong> categories</span><span class="stat-chip"><strong>AI-assisted</strong> symptom-overlap engine</span></div></div></div></section>
         <section class="section"><div class="section-inner"><h2 class="section-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>How it works</h2><div class="steps"><article class="step-card"><span class="step-number">01</span><h3>Describe the case</h3><p>Share patient context and presenting symptoms in a structured form.</p></article><article class="step-card"><span class="step-number">02</span><h3>Review overlap</h3><p>Compare reported symptoms with the embedded educational disease reference.</p></article><article class="step-card"><span class="step-number">03</span><h3>Study the detail</h3><p>Open matched conditions for causes, symptoms, first aid and treatment context.</p></article></div><div class="feature-pills"><span class="pill">Educational reference tool</span><span class="pill">Not a substitute for care</span><span class="pill">Red-flag aware</span></div><div class="cta-card"><div><h3>Explore the reference library</h3><p>Search conditions by name, symptom, category and typical severity.</p></div><button class="btn btn-primary" type="button" onclick="goToPage('libraryPage')">Open Disease Library</button></div></div></section>
       </div>
-      <div id="assessmentPage" class="page"><section class="assessment-wrap"><div class="section-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/></svg><h2>New patient assessment</h2></div><form id="diagnosisForm" novalidate onsubmit="handleFormSubmit(event)"><div class="card-section"><h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>Patient Information</h2><div class="form-grid"><div class="field"><label for="patientName">Full name</label><input type="text" id="patientName" placeholder="Enter patient name" required></div><div class="field"><label for="patientAge">Age (years)</label><input type="number" id="patientAge" min="0" max="120" placeholder="Age" required></div><div class="field"><label for="patientGender">Gender</label><select id="patientGender" required><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div><div class="field"><label for="durationDays">Symptom duration (days)</label><input type="number" id="durationDays" min="1" placeholder="Optional"></div><div class="field full"><label for="patientNotes">Medical history and notes</label><textarea id="patientNotes" placeholder="Allergies, medications or relevant history"></textarea></div></div></div><div class="card-section"><h2><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>Presenting Symptoms</h2><div class="field"><label for="symptomsInput">Symptoms, separated by commas</label><input type="text" id="symptomsInput" placeholder="e.g. fever, headache, cough" list="symptomsList" required><datalist id="symptomsList"></datalist></div></div><div id="formError" class="form-error" role="alert" aria-live="polite" hidden></div><div class="button-row"><button type="submit" id="submitDiagnosisButton" class="btn btn-primary" disabled>Generate Clinical Report</button><button type="reset" class="btn btn-ghost" style="color:var(--teal-dark);border-color:var(--teal-line)">Clear form</button></div></form><div class="disclaimer"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg><div><strong>Medical disclaimer</strong><p>This tool is for educational and medical informational assistant purposes for MBBS &amp; BSN STUDENT, professionals and certified medical praticioner only, it is just a diseases diagnosis assistant that works based on symptoms provided. </p></div></div></section></div>
-      <div id="resultsPage" class="page"><section class="results-wrap"><div class="results-toolbar"><button class="btn btn-ghost" style="color:var(--teal-dark);border-color:var(--teal-line)" type="button" onclick="goBackToForm()">Back to assessment</button><button class="btn btn-primary" type="button" onclick="printResults()">Print report</button></div><div class="results-header-card"><h2>Clinical reasoning report</h2><p>Possible symptom-overlap matches for this assessment.</p><div class="info-tiles"><div class="info-tile"><small>Patient</small><strong id="resultPatientName"></strong></div><div class="info-tile"><small>Age and gender</small><strong id="resultPatientAge"></strong></div><div class="info-tile"><small>Reported symptoms</small><strong id="resultSymptomCount"></strong></div></div></div><div id="resultsContainer" class="results-grid"></div></section></div>
+      <div id="assessmentPage" class="page">
+        <section class="assessment-wrap">
+          <div class="section-heading">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/></svg>
+            <h2 data-i18n="caseBuilder.heading">Enter patient information</h2>
+          </div>
+          <div class="case-library card-section">
+            <div class="case-library-heading"><h2 data-i18n="caseBuilder.savedCases">Saved cases</h2><span id="caseSaveStatus" role="status" aria-live="polite"></span></div>
+            <div class="case-library-controls">
+              <label for="savedCaseSelect" data-i18n="caseBuilder.chooseCase">Choose a saved case</label>
+              <select id="savedCaseSelect"><option value="">New case</option></select>
+              <button id="newCaseButton" class="btn btn-ghost" type="button" data-i18n="caseBuilder.newCase">New case</button>
+              <button id="saveCaseButton" class="btn btn-primary" type="button" data-i18n="caseBuilder.saveCase">Save case</button>
+              <button id="duplicateCaseButton" class="btn btn-ghost" type="button" disabled data-i18n="caseBuilder.duplicateCase">Duplicate</button>
+            </div>
+          </div>
+          <form id="diagnosisForm" novalidate onsubmit="handleFormSubmit(event)">
+            <p class="privacy-reminder" role="note" data-i18n="caseBuilder.privacyReminder">Use simulated or de-identified information only. Do not enter names, phone numbers, addresses, ID numbers, or exact dates of birth.</p>
+            <div id="identifierWarning" class="identifier-warning" role="alert" aria-live="assertive" hidden data-i18n="caseBuilder.identifierWarning">Possible identifying information detected. Remove it before continuing or saving.</div>
+            <div class="case-meta card-section">
+              <div class="form-grid">
+                <div class="field"><label for="caseTitle" data-i18n="caseBuilder.caseTitle">Case title</label><input type="text" id="caseTitle" maxlength="160" placeholder="Untitled simulated case" autocomplete="off"></div>
+                <div class="field"><label for="caseDiscipline" data-i18n="caseBuilder.discipline">Discipline</label><select id="caseDiscipline"><option value="medicine and surgery">Medicine and surgery</option><option value="nursing">Nursing</option><option value="medical laboratory science">Medical laboratory science</option><option value="public health">Public health</option><option value="pharmacy">Pharmacy</option><option value="other">Other</option></select></div>
+                <div class="field"><label for="caseTemplate" data-i18n="caseBuilder.template">Discipline template</label><select id="caseTemplate"><option value="medical">Medical history and examination</option><option value="nursing">Nursing assessment (ADPIE)</option><option value="laboratory">Laboratory result interpretation</option><option value="public_health">Public-health risk or outbreak assessment</option></select></div>
+              </div>
+            </div>
+            <nav class="case-stepper" aria-label="Case builder steps" data-i18n-aria-label="caseBuilder.stepperLabel">
+              <ol>
+                <li><button type="button" data-step-target="0" aria-current="step"><span>1</span><span data-i18n="caseBuilder.steps.complaint">Presenting complaint</span></button></li>
+                <li><button type="button" data-step-target="1"><span>2</span><span data-i18n="caseBuilder.steps.history">History</span></button></li>
+                <li><button type="button" data-step-target="2"><span>3</span><span data-i18n="caseBuilder.steps.vitals">Vitals</span></button></li>
+                <li><button type="button" data-step-target="3"><span>4</span><span data-i18n="caseBuilder.steps.examination">Examination</span></button></li>
+                <li><button type="button" data-step-target="4"><span>5</span><span data-i18n="caseBuilder.steps.investigations">Investigations</span></button></li>
+                <li><button type="button" data-step-target="5"><span>6</span><span data-i18n="caseBuilder.steps.medicines">Current medicines</span></button></li>
+                <li><button type="button" data-step-target="6"><span>7</span><span data-i18n="caseBuilder.steps.context">Context</span></button></li>
+              </ol>
+            </nav>
+            <section class="case-step card-section" data-step="0">
+              <h2 data-i18n="caseBuilder.steps.complaint">Presenting complaint</h2>
+              <div class="form-grid">
+                <div class="field full"><label for="complaint" data-i18n="caseBuilder.complaint">Presenting complaint</label><textarea id="complaint" maxlength="1200"></textarea></div>
+                <div class="field"><label for="onset" data-i18n="caseBuilder.onset">Onset</label><input type="text" id="onset" maxlength="160"></div>
+                <div class="field"><label for="duration" data-i18n="caseBuilder.duration">Duration</label><input type="text" id="duration" maxlength="160"></div>
+                <div class="field"><label for="complaintSeverity" data-i18n="caseBuilder.severity">Severity</label><select id="complaintSeverity"><option value="not_specified">Not specified</option><option value="mild">Mild</option><option value="moderate">Moderate</option><option value="severe">Severe</option></select></div>
+              </div>
+            </section>
+            <section class="case-step card-section" data-step="1" hidden>
+              <h2 data-i18n="caseBuilder.steps.history">History</h2>
+              <div class="form-grid">
+                <div class="field full"><label for="currentSymptoms" data-i18n="caseBuilder.currentSymptoms">Current symptoms (separate with commas)</label><input type="text" id="currentSymptoms" maxlength="2000" list="symptomsList"><datalist id="symptomsList"></datalist></div>
+                <div class="field full"><label for="relevantNegatives" data-i18n="caseBuilder.relevantNegatives">Relevant negatives</label><textarea id="relevantNegatives" maxlength="2000"></textarea></div>
+                <div class="field full"><label for="pastMedicalHistory" data-i18n="caseBuilder.pastMedicalHistory">Past medical history</label><textarea id="pastMedicalHistory" maxlength="2000"></textarea></div>
+                <div class="field"><label for="familyHistory" data-i18n="caseBuilder.familyHistory">Family history</label><textarea id="familyHistory" maxlength="1200"></textarea></div>
+                <div class="field"><label for="socialHistory" data-i18n="caseBuilder.socialHistory">Social history</label><textarea id="socialHistory" maxlength="2000"></textarea></div>
+                <div class="field full"><label for="allergies" data-i18n="caseBuilder.allergies">Allergies</label><textarea id="allergies" maxlength="1000"></textarea></div>
+              </div>
+            </section>
+            <section class="case-step card-section" data-step="2" hidden>
+              <h2 data-i18n="caseBuilder.steps.vitals">Vitals</h2>
+              <div class="form-grid">
+                <div class="field"><label for="temperatureValue" data-i18n="caseBuilder.temperature">Temperature</label><div class="unit-input"><input type="number" id="temperatureValue" min="-58" max="140" step="0.1"><select id="temperatureUnit" aria-label="Temperature unit" data-i18n-aria-label="caseBuilder.temperatureUnit"><option value="C">°C</option><option value="F">°F</option></select></div></div>
+                <div class="field"><label for="weightValue" data-i18n="caseBuilder.weight">Weight</label><div class="unit-input"><input type="number" id="weightValue" min="0.1" max="2204.62" step="0.1"><select id="weightUnit" aria-label="Weight unit" data-i18n-aria-label="caseBuilder.weightUnit"><option value="kg">kg</option><option value="lb">lb</option></select></div></div>
+                <div class="field"><label for="systolicBloodPressure" data-i18n="caseBuilder.systolic">Systolic blood pressure (mmHg)</label><input type="number" id="systolicBloodPressure" min="40" max="300"></div>
+                <div class="field"><label for="diastolicBloodPressure" data-i18n="caseBuilder.diastolic">Diastolic blood pressure (mmHg)</label><input type="number" id="diastolicBloodPressure" min="20" max="200"></div>
+                <div class="field"><label for="pulseBpm" data-i18n="caseBuilder.pulse">Pulse (beats/min)</label><input type="number" id="pulseBpm" min="0" max="300"></div>
+                <div class="field"><label for="respiratoryRate" data-i18n="caseBuilder.respiratoryRate">Respiratory rate (breaths/min)</label><input type="number" id="respiratoryRate" min="0" max="100"></div>
+                <div class="field"><label for="oxygenSaturation" data-i18n="caseBuilder.oxygenSaturation">Oxygen saturation (%)</label><input type="number" id="oxygenSaturation" min="0" max="100" step="0.1"></div>
+              </div>
+            </section>
+            <section class="case-step card-section" data-step="3" hidden>
+              <h2 data-i18n="caseBuilder.steps.examination">Examination</h2>
+              <div class="form-grid">
+                <div class="field full"><label for="examinationSummary" data-i18n="caseBuilder.examinationSummary">Examination summary</label><textarea id="examinationSummary" maxlength="3000"></textarea></div>
+                <div class="field full"><label for="examinationSystems" data-i18n="caseBuilder.examinationSystems">System-specific findings</label><textarea id="examinationSystems" maxlength="3000"></textarea></div>
+              </div>
+            </section>
+            <section class="case-step card-section" data-step="4" hidden>
+              <h2 data-i18n="caseBuilder.steps.investigations">Investigations</h2>
+              <div class="investigation-heading"><h3 data-i18n="caseBuilder.laboratoryResults">Laboratory results</h3><button class="btn btn-ghost" id="addLabButton" type="button" data-i18n="caseBuilder.addLab">Add lab result</button></div>
+              <div id="labsList" class="repeating-fields"></div>
+              <template id="labRowTemplate"><fieldset class="repeating-row lab-row"><legend data-i18n="caseBuilder.labResult">Lab result</legend><div class="form-grid"><div class="field"><label data-i18n="caseBuilder.analyte">Analyte</label><input type="text" data-lab="analyte" maxlength="100"></div><div class="field"><label data-i18n="caseBuilder.result">Result</label><input type="number" data-lab="value" step="any"></div><div class="field"><label data-i18n="caseBuilder.unit">Unit</label><input type="text" data-lab="unit" maxlength="40"></div><div class="field"><label data-i18n="caseBuilder.referenceLow">Reference low</label><input type="number" data-lab="referenceLow" step="any"></div><div class="field"><label data-i18n="caseBuilder.referenceHigh">Reference high</label><input type="number" data-lab="referenceHigh" step="any"></div><div class="field full"><label data-i18n="caseBuilder.interpretation">Interpretation</label><textarea data-lab="interpretation" maxlength="1200"></textarea></div></div><button type="button" class="remove-row btn btn-ghost" data-i18n="caseBuilder.remove">Remove</button></fieldset></template>
+              <div class="investigation-heading"><h3 data-i18n="caseBuilder.imaging">Imaging</h3><button class="btn btn-ghost" id="addImagingButton" type="button" data-i18n="caseBuilder.addImaging">Add imaging</button></div>
+              <div id="imagingList" class="repeating-fields"></div>
+              <template id="imagingRowTemplate"><fieldset class="repeating-row imaging-row"><legend data-i18n="caseBuilder.imagingRecord">Imaging record</legend><div class="form-grid"><div class="field"><label data-i18n="caseBuilder.modality">Modality</label><input type="text" data-imaging="modality" maxlength="100"></div><div class="field"><label data-i18n="caseBuilder.bodyRegion">Body region</label><input type="text" data-imaging="bodyRegion" maxlength="120"></div><div class="field full"><label data-i18n="caseBuilder.findings">Findings</label><textarea data-imaging="findings" maxlength="2000"></textarea></div></div><button type="button" class="remove-row btn btn-ghost" data-i18n="caseBuilder.remove">Remove</button></fieldset></template>
+              <div class="field unit-preference"><label for="glucoseUnit" data-i18n="caseBuilder.glucoseUnit">Preferred glucose unit</label><select id="glucoseUnit"><option value="mmol/L">mmol/L</option><option value="mg/dL">mg/dL</option></select></div>
+            </section>
+            <section class="case-step card-section" data-step="5" hidden>
+              <h2 data-i18n="caseBuilder.steps.medicines">Current medicines</h2>
+              <div class="investigation-heading"><p data-i18n="caseBuilder.medicinesHint">Include medicine, dose, route, and frequency where known.</p><button class="btn btn-ghost" id="addMedicineButton" type="button" data-i18n="caseBuilder.addMedicine">Add medicine</button></div>
+              <div id="medicinesList" class="repeating-fields"></div>
+              <template id="medicineRowTemplate"><fieldset class="repeating-row medicine-row"><legend data-i18n="caseBuilder.medicine">Medicine</legend><div class="form-grid"><div class="field"><label data-i18n="caseBuilder.medicineName">Medicine name</label><input type="text" data-medicine="name" maxlength="120"></div><div class="field"><label data-i18n="caseBuilder.dose">Dose</label><input type="text" data-medicine="dose" maxlength="100"></div><div class="field"><label data-i18n="caseBuilder.route">Route</label><input type="text" data-medicine="route" maxlength="80"></div><div class="field"><label data-i18n="caseBuilder.frequency">Frequency</label><input type="text" data-medicine="frequency" maxlength="120"></div></div><button type="button" class="remove-row btn btn-ghost" data-i18n="caseBuilder.remove">Remove</button></fieldset></template>
+            </section>
+            <section class="case-step card-section" data-step="6" hidden>
+              <h2 data-i18n="caseBuilder.steps.context">Context</h2>
+              <div class="form-grid">
+                <div class="field"><label for="ageBand" data-i18n="caseBuilder.ageBand">Age band (not exact age)</label><select id="ageBand"><option value="not_specified">Not specified</option><option value="0_28_days">0–28 days</option><option value="1_12_months">1–12 months</option><option value="1_4_years">1–4 years</option><option value="5_12_years">5–12 years</option><option value="13_17_years">13–17 years</option><option value="18_64_years">18–64 years</option><option value="65_plus">65 years or older</option></select></div>
+                <div class="field"><label for="caseSex" data-i18n="caseBuilder.sex">Sex</label><select id="caseSex"><option value="not_specified">Not specified</option><option value="female">Female</option><option value="male">Male</option><option value="intersex">Intersex</option><option value="other">Other</option></select></div>
+                <div class="field"><label for="pregnancyStatus" data-i18n="caseBuilder.pregnancyStatus">Pregnancy status</label><select id="pregnancyStatus"><option value="not_specified">Not specified</option><option value="not_applicable">Not applicable</option><option value="pregnant">Pregnant</option><option value="not_pregnant">Not pregnant</option><option value="unknown">Unknown</option></select></div>
+                <div class="field"><label for="caseSetting" data-i18n="caseBuilder.setting">Setting</label><select id="caseSetting"><option value="not_specified">Not specified</option><option value="community">Community</option><option value="primary_care">Primary care</option><option value="outpatient">Outpatient</option><option value="hospital">Hospital</option><option value="emergency_department">Emergency department</option><option value="laboratory">Laboratory</option><option value="public_health">Public health</option><option value="other">Other</option></select></div>
+                <div class="field full"><label for="countryRegion" data-i18n="caseBuilder.countryRegion">Country or region (no street address)</label><input type="text" id="countryRegion" maxlength="100" autocomplete="off"></div>
+              </div>
+              <div id="templateFields" class="template-fields"></div>
+            </section>
+            <div id="formError" class="form-error" role="alert" aria-live="polite" hidden></div>
+            <div class="case-step-controls">
+              <button type="button" id="previousStepButton" class="btn btn-ghost" data-i18n="caseBuilder.previous">Previous</button>
+              <span id="stepProgress" aria-live="polite"></span>
+              <button type="button" id="nextStepButton" class="btn btn-primary" data-i18n="caseBuilder.next">Next</button>
+              <button type="submit" id="submitDiagnosisButton" class="btn btn-primary" data-i18n="caseBuilder.generateReport">Generate report</button>
+            </div>
+            <p class="disclaimer" role="note"><strong>Educational decision support.</strong> Not a substitute for professional judgment. Never use for emergencies.</p>
+          </form>
+        </section>
+      </div>
+      <div id="resultsPage" class="page">
+        <section class="results-wrap" aria-labelledby="assessment-results-heading">
+          <div class="results-toolbar"><button class="btn btn-ghost" style="color:var(--teal-dark);border-color:var(--teal-line)" type="button" onclick="goBackToForm()">Back to assessment</button><button class="btn btn-primary" type="button" onclick="printResults()">Print report</button></div>
+          <div class="results-header-card">
+            <h2 id="assessment-results-heading">Clinical reasoning report</h2>
+            <p>Possible symptom-overlap matches for this assessment.</p>
+            <div class="info-tiles">
+              <div class="info-tile"><small>Case</small><strong id="resultCaseLabel"></strong></div>
+              <div class="info-tile"><small>Age and gender</small><strong id="resultPatientAge"></strong></div>
+              <div class="info-tile"><small>Reported symptoms</small><strong id="resultSymptomCount"></strong></div>
+            </div>
+          </div>
+          <div id="resultsContainer" class="results-grid" aria-live="polite"></div>
+        </section>
+      </div>
       <div id="detailPage" class="page"><section class="detail-wrap"><div class="button-row" style="margin-top:0"><button class="btn btn-ghost" style="color:var(--teal-dark);border-color:var(--teal-line)" type="button" onclick="goBackToPreviousPage()">Back</button></div><div id="diseaseDetailContainer"></div></section></div>
       <div id="libraryPage" class="page"><section class="library-wrap"><div class="section-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><h2>Disease Library</h2></div><div class="toolbar"><input id="librarySearch" type="search" placeholder="Search diseases or symptoms"><select id="libraryCategory"><option value="">All categories</option></select><select id="librarySeverity"><option value="">All severities</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></div><p class="result-count" id="libraryCount"></p><div class="library-grid" id="libraryGrid"></div><button class="btn btn-ghost load-more" id="loadMoreButton" style="color:var(--teal-dark);border-color:var(--teal-line)" type="button">Load more</button></section></div>
       <div id="aboutPage" class="page"><section class="about-wrap"><div class="section-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg><h2>About this tool</h2></div><div class="about-grid"><article class="info-card"><h2>What this tool is</h2><p>An educational clinical reasoning reference that helps learners organize patient information and explore symptom-overlap matches from an embedded disease database.</p></article><article class="info-card"><h2>How the matching engine works</h2><ul><li>Normalizes symptom wording and common synonyms.</li><li>Weights more specific symptoms more strongly.</li><li>Detects red-flag symptoms for urgency guidance.</li><li>Sorts matches by weighted overlap and matched count.</li></ul></article><article class="info-card"><h2>What this tool is not</h2><p>It is not a diagnosis, emergency service, prescribing system or replacement for a qualified healthcare professional.</p></article><div class="disclaimer"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg><div><strong>Medical disclaimer</strong><p>This information is provided for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult with a qualified healthcare provider for accurate diagnosis and appropriate treatment of any health condition.</p></div></div></div></section></div>
+      <footer class="legal-footer">
+        <span data-i18n="common.footerIntro">Unify Medic information and policies</span>
+        <nav class="site-policy-links" aria-label="Legal, safety and contact links" data-i18n-aria-label="common.footerLabel">
+          <a href="terms.html" data-i18n="common.terms">Terms</a>
+          <a href="privacy.html" data-i18n="common.privacy">Privacy</a>
+          <a href="cookies.html" data-i18n="common.cookies">Cookies and consent</a>
+          <a href="medical-disclaimer.html" data-i18n="common.medicalDisclaimer">Medical disclaimer</a>
+          <a href="ai-use-policy.html" data-i18n="common.aiUse">AI use policy</a>
+          <a href="trust-and-safety.html" data-i18n="common.trust">Trust and safety</a>
+          <a href="contact.html" data-i18n="common.contact">Contact</a>
+          <a href="cookies.html#preferences" data-open-cookie-settings data-i18n="common.cookieSettings">Cookie settings</a>
+        </nav>
+      </footer>
     </main>
   </div>
 
@@ -20882,6 +21024,7 @@
         if (diseasesDatabase.length === 0) throw new Error('Disease database is empty');
         diseasesDatabase.forEach(addSymptomMetadata);
         databaseLoadSuccessful = true;
+        window.caseBuilderDatabaseReady = true;
         document.getElementById('submitDiagnosisButton').disabled = false;
         document.getElementById('formError').hidden = true;
         console.log('Diseases database loaded:', diseasesDatabase.length, 'diseases');
@@ -20970,37 +21113,50 @@
       });
     }
 
-    function handleFormSubmit(event) {
+    async function handleFormSubmit(event) {
       event.preventDefault();
       clearFormError();
       if (!databaseLoadSuccessful || diseasesDatabase.length === 0) {
         showFormError('Diagnosis data failed to load - please refresh or contact support.');
         return;
       }
-      const ageValue = document.getElementById('patientAge').value.trim();
-      const age = Number(ageValue);
-      const genderSelect = document.getElementById('patientGender');
-      const validGenders = Array.from(genderSelect.options).map(option => option.value).filter(Boolean);
-      const durationValue = document.getElementById('durationDays').value.trim();
-      const duration = durationValue === '' ? null : Number(durationValue);
-      const validationErrors = [];
-      if (ageValue === '' || !Number.isFinite(age) || age < 0 || age > 120) validationErrors.push('Enter an age from 0 to 120.');
-      if (!validGenders.includes(genderSelect.value)) validationErrors.push('Select a valid gender option.');
-      if (durationValue !== '' && (!Number.isFinite(duration) || duration <= 0)) validationErrors.push('Enter a positive symptom duration, or leave it blank.');
-      const symptomsInput = document.getElementById('symptomsInput').value;
-      userSymptoms = symptomsInput.split(',').map(s => s.trim()).filter(s => s.length > 0);
-      if (userSymptoms.length === 0) validationErrors.push('Enter at least one symptom.');
-      if (validationErrors.length > 0) {
-        showFormError(validationErrors.join(' '));
+      const caseData = window.caseBuilder.collectCaseData();
+      const validationError = window.caseBuilder.validateForSubmission(caseData);
+      if (validationError) {
+        showFormError(validationError);
         return;
       }
-      currentPatientData = {
-        name: document.getElementById('patientName').value,
-        age: age,
-        gender: genderSelect.value,
-        notes: document.getElementById('patientNotes').value,
-        duration: duration
+      await window.caseBuilder.saveCurrentDraft();
+      const durationMatch = caseData.presentingComplaint.duration.match(/^\s*(\d+(?:\.\d+)?)\s*(days?|d|weeks?|w|months?|mo)?/i);
+      const durationMultiplier = durationMatch && /^(week|w)/i.test(durationMatch[2] || '')
+        ? 7
+        : durationMatch && /^(month|mo)/i.test(durationMatch[2] || '')
+          ? 30
+          : 1;
+      const ageBandLabels = {
+        not_specified: 'Age not specified',
+        '0_28_days': '0–28 days',
+        '1_12_months': '1–12 months',
+        '1_4_years': '1–4 years',
+        '5_12_years': '5–12 years',
+        '13_17_years': '13–17 years',
+        '18_64_years': '18–64 years',
+        '65_plus': '65 years or older'
       };
+      currentPatientData = {
+        ageBand: ageBandLabels[caseData.context.ageBand] || 'Age not specified',
+        gender: caseData.context.sex.replace(/_/g, ' '),
+        duration: durationMatch ? Number(durationMatch[1]) * durationMultiplier : null
+      };
+      const symptomText = [
+        caseData.presentingComplaint.complaint,
+        caseData.history.currentSymptoms
+      ].join(', ');
+      userSymptoms = symptomText.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
+      if (userSymptoms.length === 0) {
+        showFormError('Enter at least one symptom in the presenting complaint.');
+        return;
+      }
       const matchedDiseases = matchSymptomsToDisease();
       currentMatchedDiseases = matchedDiseases;
       displayResults(matchedDiseases);
@@ -21070,12 +21226,24 @@
       return `<article class="result-card" data-disease-name="${escapeHTML(disease.name)}" onclick="showDiseaseDetailFromCard(this)"><h3>${escapeHTML(disease.name)}</h3><div class="tag-row"><span class="tag">${escapeHTML(disease.category || 'Uncategorized')}</span><span class="tag severity ${escapeHTML(severity.toLowerCase())}">Typical severity: ${escapeHTML(severity)}</span><span class="tag severity ${escapeHTML(urgency.className)}">${escapeHTML(urgency.label)}</span></div><p>${escapeHTML(disease.description || 'No description available')}</p><div class="score-row"><span>${score}% match</span><span>${escapeHTML(disease.matchCount || 0)}/${escapeHTML(userSymptoms.length)} symptoms</span></div><div class="progress" aria-label="${score}% symptom match"><span style="width:${score}%"></span></div></article>`;
     }
 
+    function medicalDisclaimerHTML() {
+      const translate = window.unifyI18n?.t || ((key) => ({
+        'common.disclaimerTitle': 'Medical decision-support disclaimer',
+        'common.shortDisclaimerLead': 'Educational decision support.',
+        'common.shortDisclaimer': 'Not a substitute for professional judgment. Never use for emergencies.'
+      })[key] || key);
+      return `<aside class="disclaimer detail-disclaimer" role="note" aria-label="${escapeHTML(translate('common.disclaimerTitle'))}"><strong>${escapeHTML(translate('common.shortDisclaimerLead'))}</strong> ${escapeHTML(translate('common.shortDisclaimer'))}</aside>`;
+    }
+
     function displayResults(matchedDiseases) {
-      document.getElementById('resultPatientName').textContent = currentPatientData.name;
-      document.getElementById('resultPatientAge').textContent = `${currentPatientData.age} years old, ${currentPatientData.gender}`;
+      document.getElementById('resultCaseLabel').textContent = currentPatientData.name;
+      document.getElementById('resultPatientAge').textContent = `${currentPatientData.ageBand}, ${currentPatientData.gender}`;
       document.getElementById('resultSymptomCount').textContent = `${userSymptoms.length} reported`;
       const resultsContainer = document.getElementById('resultsContainer');
-      resultsContainer.innerHTML = matchedDiseases.length ? matchedDiseases.map(resultCardHTML).join('') : '<div class="disclaimer"><strong>No possible matches found.</strong><p>Please consult with a healthcare professional for proper diagnosis.</p></div>';
+      const results = matchedDiseases.length
+        ? matchedDiseases.map(resultCardHTML).join('')
+        : '<div class="disclaimer"><strong>No possible matches found.</strong><p>Please consult with a healthcare professional for proper diagnosis.</p></div>';
+      resultsContainer.innerHTML = `${results}${medicalDisclaimerHTML()}`;
     }
 
     function showDiseaseDetailFromCard(card) { showDiseaseDetail(card.dataset.diseaseName); }
@@ -21095,7 +21263,7 @@
       let detailHTML = `<div class="detail-banner"><h2>${escapeHTML(disease.name)}</h2><p>${escapeHTML(disease.description || 'Educational disease reference')}</p><div class="tag-row"><span class="tag">${escapeHTML(disease.category || 'Uncategorized')}</span><span class="tag severity ${escapeHTML((disease.severity || 'low').toLowerCase())}">Typical severity: ${escapeHTML(disease.severity || 'Unknown')}</span><span class="tag severity ${escapeHTML(urgency.className)}">${escapeHTML(urgency.label)}</span></div></div>`;
       detailHTML += disease.description ? `<section class="detail-section"><h3>${iconSVG('<circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/>')}Overview</h3><p>${escapeHTML(disease.description)}</p></section>` : '';
       detailHTML += detailList('Causes', disease.causes, false) + detailList('Symptoms', disease.symptoms, false) + detailList('First Aid', disease.first_aid, true) + detailList('Medications', disease.drugs, false) + detailList('Treatment', disease.treatment, true);
-      detailHTML += `<div class="disclaimer detail-disclaimer">${iconSVG('<path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17h.01"/>')}<div><strong>Important medical disclaimer</strong><p>This information is provided for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult with a qualified healthcare provider for accurate diagnosis and appropriate treatment of any health condition.</p></div></div>`;
+      detailHTML += medicalDisclaimerHTML();
       document.getElementById('diseaseDetailContainer').innerHTML = detailHTML;
       goToPage('detailPage');
     }

@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What source passages explain the example condition record?",
+    "category": "conditions",
+    "discipline": "medicine and surgery",
+    "countryRegion": "Global"
+  },
+  {
+    "question": "Which published passage defines the example symptom?",
+    "category": "symptoms",
+    "discipline": "nursing",
+    "countryRegion": "Global"
+  },
+  {
+    "question": "What source describes the example laboratory specimen process?",
+    "category": "lab_tests",
+    "discipline": "medical laboratory science",
+    "countryRegion": "Global"
+  },
+  {
+    "question": "Which source covers the example medicine safety record?",
+    "category": "medicines",
+    "discipline": "pharmacy",
+    "countryRegion": "Global"
+  },
+  {
+    "question": "What is the version of the example guideline?",
+    "category": "guidelines",
+    "discipline": "medicine and surgery",
+    "countryRegion": "Global"
+  },
+  {
+    "question": "Which passage reviews the example nursing care framework?",
+    "category": "nursing_content",
+    "discipline": "nursing",
+    "countryRegion": "Global"
+  },
+  {
+    "question": "What source documents the example public health content?",
+    "category": "public_health_content",
+    "discipline": "public health",
+    "countryRegion": "West Africa"
+  },
+  {
+    "question": "Which source gives reviewed details for the example symptom?",
+    "category": "symptoms",
+    "discipline": "other",
+    "countryRegion": "Global"
+  },
+  {
+    "question": "What published reference includes the example lab test?",
+    "category": "lab_tests",
+    "discipline": "medical laboratory science",
+    "countryRegion": "Global"
+  },
+  {
+    "question": "Which reviewed passage describes the example community content?",
+    "category": "public_health_content",
+    "discipline": "public health",
+    "countryRegion": "West Africa"
+  }
+]

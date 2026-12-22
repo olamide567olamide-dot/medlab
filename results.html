@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UNIFY🌍MEDIC - Diagnosis Report</title>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: white; min-height: 100vh; padding: 20px; }
@@ -144,6 +146,7 @@
           <button class="btn-primary" onclick="window.print()" style="background: linear-gradient(135deg,  #2b7a9d 0%,  #2b7a9d 100%); color: white;">🖨️ Print Clinical Reasoning Report</button>
           <button class="btn-primary" onclick="downloadPDF()" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">📥 Download Clinical Reasoning Report (PDF)</button>
         </div>
+        <p id="pdfExportStatus" role="status" aria-live="polite"></p>
       </div>
 
       <!-- Content Container -->
@@ -153,7 +156,21 @@
     </main>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <footer class="legal-footer">
+    <span data-i18n="common.footerIntro">Unify Medic information and policies</span>
+    <nav class="site-policy-links" aria-label="Legal, safety and contact links" data-i18n-aria-label="common.footerLabel">
+      <a href="terms.html" data-i18n="common.terms">Terms</a>
+      <a href="privacy.html" data-i18n="common.privacy">Privacy</a>
+      <a href="cookies.html" data-i18n="common.cookies">Cookies and consent</a>
+      <a href="medical-disclaimer.html" data-i18n="common.medicalDisclaimer">Medical disclaimer</a>
+      <a href="ai-use-policy.html" data-i18n="common.aiUse">AI use policy</a>
+      <a href="trust-and-safety.html" data-i18n="common.trust">Trust and safety</a>
+      <a href="contact.html" data-i18n="common.contact">Contact</a>
+      <a href="cookies.html#preferences" data-open-cookie-settings data-i18n="common.cookieSettings">Cookie settings</a>
+    </nav>
+  </footer>
+
+  <script type="text/plain" data-consent="functional" data-src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script>
     // ========== Initialize Report ==========
     document.addEventListener('DOMContentLoaded', function() {
@@ -205,8 +222,8 @@
           <h3 style="margin-top: 15px; color: #0d5a7a;">Clinical Reasoning Report Generated On ${diagnosisData.timestamp}</h3>
           <div class="patient-info">
             <div class="info-item">
-              <div class="info-label">👤 Patient Name</div>
-              <div class="result-highlight">${escapeHtml(patientData.name)}</div>
+              <div class="info-label">Case</div>
+              <div class="result-highlight">Simulated / de-identified case</div>
             </div>
             <div class="info-item">
               <div class="info-label">📅 Age & Gender</div>
@@ -274,8 +291,8 @@
       // Medical Disclaimer
       reportHTML += `
         <div class="disclaimer-box">
-          <strong class="disclaimer-strong">⚠️ Important Medical Disclaimer:</strong>
-          <p class="disclaimer-text">This tool is for educational and medical informational assistant purposes for MBBS & BSN students, professionals and certified medical praticioner only. It is not a substitute for professional medical advice, it is just a diseases diagnosis assistant that works based on symptoms provided.CLICK ON UNIFY MEDIC AI FAB BUTTON TO GET MORE INFORMATION ABOUT EACH DIAGNOSIS RESULT.</p>
+          <strong class="disclaimer-strong">Educational decision support</strong>
+          <p class="disclaimer-text">Not a substitute for professional judgment. Never use for emergencies.</p>
         </div>
       `;
 
@@ -367,8 +384,8 @@
           <h2>📊 Diagnosis Report Analysis 📈📉</h2>
           <div class="patient-info">
             <div class="info-item">
-              <div class="info-label">👤 Patient Name</div>
-              <div class="result-highlight">${escapeHtml(patientData.name)}</div>
+              <div class="info-label">Case</div>
+              <div class="result-highlight">Simulated / de-identified case</div>
             </div>
             <div class="info-item">
               <div class="info-label">📅 Age & Gender</div>
@@ -399,8 +416,8 @@
         </div>
 
         <div class="disclaimer-box">
-          <strong class="disclaimer-strong">⚠️ Important Medical Disclaimer:</strong>
-          <p class="disclaimer-text">This report is generated for educational and informational purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult with a qualified healthcare provider for accurate diagnosis and appropriate treatment of any health condition.</p>
+          <strong class="disclaimer-strong">Educational decision support</strong>
+          <p class="disclaimer-text">Not a substitute for professional judgment. Never use for emergencies.</p>
         </div>
       `;
 
@@ -420,7 +437,12 @@
       window.location.href = 'disease_diagnosis_app front 3a.html';
     }
 
-    function downloadPDF() {
+    async function downloadPDF() {
+      const status = document.getElementById('pdfExportStatus');
+      if (typeof html2pdf !== 'function') {
+        status.textContent = 'PDF export is unavailable. Enable optional functional features in Cookie settings, then try again.';
+        return;
+      }
       const element = document.getElementById('reportContent');
       const opt = {
         margin: 10,
@@ -429,7 +451,12 @@
         html2canvas: { scale: 2 },
         jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
       };
-      html2pdf().set(opt).from(element).save();
+      try {
+        await html2pdf().set(opt).from(element).save();
+        status.textContent = 'PDF report downloaded.';
+      } catch {
+        status.textContent = 'PDF export failed. You can print this report instead.';
+      }
     }
 
     // Utility function to escape HTML special characters (prevent XSS)

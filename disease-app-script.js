@@ -80,7 +80,7 @@ const EMBEDDED_DISEASES = {"diseases":[{
       "image": "https://source.unsplash.com/400x300/?seizure"
     }
   ]
-}};
+}]};
 
 // Initialize diseases database from embedded data
 function initializeDiseases() {
@@ -106,10 +106,9 @@ document.addEventListener('DOMContentLoaded', function() {
 function handleFormSubmit(event) {
   event.preventDefault();
   currentPatientData = {
-    name: document.getElementById('patientName').value,
+    name: 'Simulated / de-identified case',
     age: document.getElementById('patientAge').value,
     gender: document.getElementById('patientGender').value,
-    notes: document.getElementById('patientNotes').value,
     duration: document.getElementById('durationDays').value || 'Not specified'
   };
   const symptomsInput = document.getElementById('symptomsInput').value;
@@ -163,12 +162,13 @@ function matchSymptomsToDisease() {
  * @param {Array} matchedDiseases - Array of disease objects with match data
  */
 function displayResults(matchedDiseases) {
-  document.getElementById('resultPatientName').textContent = currentPatientData.name;
+  const caseLabel = document.getElementById('resultCaseLabel');
+  if (caseLabel) caseLabel.textContent = currentPatientData.name;
   document.getElementById('resultPatientAge').textContent = `${currentPatientData.age} years old, ${currentPatientData.gender}`;
   document.getElementById('resultSymptomCount').textContent = `${userSymptoms.length} reported`;
   const resultsContainer = document.getElementById('resultsContainer');
   if (matchedDiseases.length === 0) {
-    resultsContainer.innerHTML = '<div style="text-align: center; padding: 60px 40px; background: linear-gradient(135deg, #e3f9ff 0%, #f0f9ff 100%); border-radius: 15px; margin-top: 30px;"><p style="font-size: 1.3em; color: #0d5a7a; margin-bottom: 15px;">❌ No matching diseases found</p><p style="color: #1a5f7a; font-size: 1.05em;"><strong>Please consult with a healthcare professional for proper diagnosis.</strong></p></div>';
+    resultsContainer.innerHTML = '<div style="text-align: center; padding: 60px 40px; background: linear-gradient(135deg, #e3f9ff 0%, #f0f9ff 100%); border-radius: 15px; margin-top: 30px;"><p style="font-size: 1.3em; color: #0d5a7a; margin-bottom: 15px;">No possible matches found</p><p style="color: #1a5f7a; font-size: 1.05em;"><strong>Please consult with a healthcare professional for proper assessment.</strong></p></div><aside class="disclaimer-box" role="note">Educational decision support. Not a substitute for professional judgment. Never use for emergencies.</aside>';
     return;
   }
   
@@ -237,7 +237,7 @@ function displayResults(matchedDiseases) {
     });
   }
   
-  resultsContainer.innerHTML = resultsHTML;
+  resultsContainer.innerHTML = `${resultsHTML}<aside class="disclaimer-box" role="note">Educational decision support. Not a substitute for professional judgment. Never use for emergencies.</aside>`;
 }
 
 /**
@@ -282,7 +282,7 @@ function showDiseaseDetail(diseaseName) {
   if (disease.first_aid && disease.first_aid.length > 0) detailHTML += `<div class="detail-section"><h3 style="font-size: 1.5em;">🆘 First Aid</h3><ol>${disease.first_aid.map(aid => `<li style="font-size: 1.05em;">${aid}</li>`).join('')}</ol></div>`;
   if (disease.drugs && disease.drugs.length > 0) detailHTML += `<div class="detail-section"><h3 style="font-size: 1.5em;">💊 Medications</h3><ul>${disease.drugs.map(drug => `<li style="font-size: 1.05em;">${drug}</li>`).join('')}</ul></div>`;
   if (disease.treatment && disease.treatment.length > 0) detailHTML += `<div class="detail-section"><h3 style="font-size: 1.5em;">🏥 Treatment</h3><ol>${disease.treatment.map(treatment => `<li style="font-size: 1.05em;">${treatment}</li>`).join('')}</ol></div>`;
-  detailHTML += `<div style="background: linear-gradient(135deg, #fff3cd 0%, #ffe0b2 100%); padding: 25px; border-radius: 15px; margin-top: 40px; border-left: 5px solid #ffc107; box-shadow: 0 5px 15px rgba(255, 193, 7, 0.2);"><strong style="color: #c97000; font-size: 1.1em;">⚠️ Important Medical Disclaimer:</strong><p style="color: #c97000; margin-top: 12px; line-height: 1.8; font-size: 1.05em;">This information is provided for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult with a qualified healthcare provider for accurate diagnosis and appropriate treatment of any health condition.</p></div></div>`;
+  detailHTML += '<aside class="disclaimer-box" role="note">Educational decision support. Not a substitute for professional judgment. Never use for emergencies.</aside></div>';
   document.getElementById('diseaseDetailContainer').innerHTML = detailHTML;
   showPage('detailPage');
 }

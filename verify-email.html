@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Verify email | Unify Medic</title>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+  <style>
+    :root { --ink:#0E3B47; --teal:#2B7A9D; --aqua:#8FE0D3; --sand:#F7F5F0; --coral:#E8896B; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:1.25rem; color:var(--ink); background:linear-gradient(135deg,var(--sand),#E4F6F2); font:1rem/1.6 Inter,"Segoe UI",sans-serif; }
+    main { width:min(100%,30rem); padding:2rem; border:1px solid #DDD8CC; border-radius:1rem; background:#fff; }
+    h1 { margin:.6rem 0; font:500 2rem/1.2 Georgia,serif; }
+    p { color:#355964; }
+    .brand { display:flex; align-items:center; gap:.7rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .mark { display:grid; width:2.5rem; aspect-ratio:1; place-items:center; border-radius:.7rem; background:var(--ink); color:#fff; }
+    #message { padding:.9rem; border-radius:.6rem; background:#E4F6F2; }
+    #message[data-state="error"] { background:#FBEAE4; }
+    button { width:100%; min-height:2.8rem; border:0; border-radius:.6rem; background:var(--ink); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+    button:focus-visible { outline:3px solid var(--aqua); outline-offset:2px; }
+    input { width:100%; min-height:2.8rem; margin:.4rem 0 .8rem; padding:.7rem; border:1px solid #b7c6c6; border-radius:.5rem; font:inherit; }
+    hr { margin:1.5rem 0; border:0; border-top:1px solid #DDD8CC; }
+    a { color:var(--teal); font-weight:600; }
+    @media (max-width:480px) { main { padding:1.4rem; } h1 { font-size:1.6rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">UM</span><span>Unify Medic</span></a>
+    <h1>Verify your email</h1>
+    <p id="message" role="status" aria-live="polite">Confirm your email address to activate your account.</p>
+    <form id="verifyForm">
+      <button id="verifyButton" type="submit" disabled>Verify email</button>
+    </form>
+    <p><a href="login.html">Return to login</a></p>
+    <hr>
+    <form id="resendForm">
+      <label for="email">Need a new verification email?</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <button type="submit">Request another email</button>
+      <p id="resendMessage" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script>
+    (() => {
+      const message = document.getElementById('message');
+      const token = new URLSearchParams(location.search).get('token') || '';
+      const form = document.getElementById('verifyForm');
+      const button = document.getElementById('verifyButton');
+      const resendForm = document.getElementById('resendForm');
+      const resendMessage = document.getElementById('resendMessage');
+      history.replaceState(null, '', location.pathname);
+
+      resendForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const resendButton = resendForm.querySelector('button');
+        resendButton.disabled = true;
+        try {
+          const response = await fetch('/api/auth/email/verification-request', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: document.getElementById('email').value })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Unable to request another email.');
+          resendMessage.textContent = result.message;
+        } catch (error) {
+          resendMessage.textContent = error.message || 'Unable to reach the server. Please try again.';
+        } finally {
+          resendButton.disabled = false;
+        }
+      });
+
+      if (!/^[a-f0-9]{64}$/i.test(token)) {
+        message.textContent = 'This verification link is invalid or has expired. Request a new one by contacting support.';
+        message.dataset.state = 'error';
+        return;
+      }
+
+      button.disabled = false;
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        try {
+          const response = await fetch('/api/auth/email/verify', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Unable to verify this email.');
+          message.textContent = result.message;
+          form.hidden = true;
+        } catch (error) {
+          message.textContent = error.message || 'Unable to reach the server. Please try again.';
+          message.dataset.state = 'error';
+          button.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

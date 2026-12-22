@@ -6,9 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - UNIFY MEDIC</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D5A76'/%3E%3Cpath d='M19 15v19a13 13 0 0 0 26 0V15' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M32 24v14M25 31h14' stroke='%23E8896B' stroke-width='4.6' stroke-linecap='round'/%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <script src="/site.js" defer></script>
     <style>
         * {
             margin: 0;
@@ -362,6 +361,19 @@
             display: block;
         }
 
+        .signup-success {
+            display: none;
+            margin: 0 0 1rem;
+            padding: 0.9rem 1rem;
+            border-radius: var(--radius-s);
+            background: var(--aqua-soft);
+            color: var(--ink);
+        }
+
+        .signup-success.show {
+            display: block;
+        }
+
         input.error {
             border-color: var(--coral);
             background-color: var(--line);
@@ -512,105 +524,86 @@
         </div>
 
         <form id="signupForm">
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="firstName">First Name</label>
-                    <input type="text" id="firstName" name="firstName" placeholder="John" required>
-                    <div class="error-message" id="firstNameError">First name is required</div>
-                </div>
-
-                <div class="form-group">
-                    <label for="lastName">Last Name</label>
-                    <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
-                    <div class="error-message" id="lastNameError">Last name is required</div>
-                </div>
-            </div>
-
             <div class="form-group">
-                <label for="profilePhoto">Profile Photo</label>
-                <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*">
-                <div class="error-message" id="profilePhotoError">Please upload a profile photo</div>
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" autocomplete="name" maxlength="120" required>
+                <div class="error-message" id="nameError">Enter your name using letters and common punctuation.</div>
             </div>
 
             <div class="form-group">
                 <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" placeholder="Enter your email" required>
-                <div class="error-message" id="emailError">Please enter a valid email address</div>
+                <input type="email" id="email" name="email" autocomplete="email" maxlength="320" required>
+                <div class="error-message" id="emailError">Please enter a valid email address.</div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="discipline">Health discipline</label>
+                    <select id="discipline" name="discipline" required>
+                        <option value="">Select discipline</option>
+                        <option value="medicine and surgery">Medicine and surgery</option>
+                        <option value="nursing">Nursing</option>
+                        <option value="medical laboratory science">Medical laboratory science</option>
+                        <option value="public health">Public health</option>
+                        <option value="pharmacy">Pharmacy</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="level">Level</label>
+                    <select id="level" name="level" required>
+                        <option value="">Select level</option>
+                        <option value="student">Student</option>
+                        <option value="intern or resident">Intern or resident</option>
+                        <option value="practising professional">Practising professional</option>
+                        <option value="educator">Educator</option>
+                        <option value="researcher">Researcher</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="country">Country code</label>
+                    <input type="text" id="country" name="country" placeholder="e.g. NG" autocomplete="country" maxlength="2" pattern="[A-Za-z]{2}" required>
+                </div>
+                <div class="form-group">
+                    <label for="language">Preferred language</label>
+                    <input type="text" id="language" name="language" value="en" placeholder="e.g. en or en-GB" maxlength="6" required>
+                </div>
             </div>
 
             <div class="form-group">
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
-                <div class="error-message" id="phoneError">Please enter a valid phone number</div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="profession">Profession</label>
-                    <select id="profession" name="profession" required>
-                        <option value="">Select profession</option>
-                        <option value="Medical Student">Medical Student</option>
-                        <option value="Nursing Student">Nursing Student</option>
-                        <option value="Physician">Physician</option>
-                        <option value="Clinical Educator">Clinical Educator</option>
-                        <option value="Other">Other</option>
-                    </select>
-                    <div class="error-message" id="professionError">Profession is required</div>
-                </div>
-
-                <div class="form-group">
-                    <label for="roleType">Role Type</label>
-                    <select id="roleType" name="roleType" required>
-                        <option value="">Select role type</option>
-                        <option value="Student Learner">Student Learner</option>
-                        <option value="Practicing Clinician">Practicing Clinician</option>
-                        <option value="Educator">Educator</option>
-                        <option value="Administrator">Administrator</option>
-                    </select>
-                    <div class="error-message" id="roleTypeError">Role type is required</div>
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="university">University / Facility</label>
-                    <input type="text" id="university" name="university" placeholder="Harvard Medical" required>
-                    <div class="error-message" id="universityError">Institution is required</div>
-                </div>
-
-                <div class="form-group">
-                    <label for="country">Country</label>
-                    <input type="text" id="country" name="country" placeholder="United States" required>
-                    <div class="error-message" id="countryError">Country is required</div>
-                </div>
+                <label for="institution">Institution</label>
+                <input type="text" id="institution" name="institution" maxlength="160" autocomplete="organization" required>
             </div>
 
             <div class="form-group password-wrapper">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                <input type="password" id="password" name="password" autocomplete="new-password" required>
                 <button type="button" class="password-toggle" id="togglePassword">Show</button>
                 <div class="password-strength">
                     <div class="password-strength-bar" id="strengthBar"></div>
                 </div>
-                <div class="error-message" id="passwordError">Password must be at least 8 characters with uppercase, lowercase, and numbers</div>
+                <div class="error-message" id="passwordError">Use at least 8 characters with uppercase, lowercase, and a number.</div>
             </div>
 
             <div class="form-group password-wrapper">
                 <label for="confirmPassword">Confirm Password</label>
-                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
                 <button type="button" class="password-toggle" id="toggleConfirmPassword">Show</button>
-                <div class="error-message" id="confirmPasswordError">Passwords do not match</div>
+                <div class="error-message" id="confirmPasswordError">Passwords do not match.</div>
             </div>
 
             <div class="terms-checkbox">
                 <input type="checkbox" id="terms" name="terms" required>
-                <label for="terms">I agree to the <a href="terms.html">Terms and Conditions</a> and <a href="privacy.html">Privacy Policy</a></label>
-                <div class="error-message" id="termsError" style="margin-left: 0.5rem;">You must accept the terms to continue</div>
+                <label for="terms">I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</label>
+                <div class="error-message" id="termsError" style="margin-left: 0.5rem;">You must accept both to continue.</div>
             </div>
 
-            <div class="api-error" id="apiError"></div>
-
-            <button type="submit" class="signup-btn" id="signupBtn">Create Unify medic Account</button>
+            <div class="api-error" id="apiError" role="alert" aria-live="polite"></div>
+            <div class="signup-success" id="signupSuccess" role="status" aria-live="polite"></div>
+            <button type="submit" class="signup-btn" id="signupBtn">Create Unify Medic account</button>
         </form>
 
         <div class="divider">or</div>
@@ -619,378 +612,6 @@
             Already have an account? <a href="login.html">Login Here</a>
         </div>
     </div>
-
-    <script>
-        const signupForm = document.getElementById('signupForm');
-        const firstNameInput = document.getElementById('firstName');
-        const lastNameInput = document.getElementById('lastName');
-        const profilePhotoInput = document.getElementById('profilePhoto');
-        const emailInput = document.getElementById('email');
-        const phoneInput = document.getElementById('phone');
-        const professionInput = document.getElementById('profession');
-        const roleTypeInput = document.getElementById('roleType');
-        const universityInput = document.getElementById('university');
-        const countryInput = document.getElementById('country');
-        const passwordInput = document.getElementById('password');
-        const confirmPasswordInput = document.getElementById('confirmPassword');
-        const togglePasswordButton = document.getElementById('togglePassword');
-        const toggleConfirmPasswordButton = document.getElementById('toggleConfirmPassword');
-        const termsInput = document.getElementById('terms');
-        const strengthBar = document.getElementById('strengthBar');
-        const signupBtn = document.getElementById('signupBtn');
-        const apiError = document.getElementById('apiError');
-
-        // Validation functions
-        function validateEmail(email) {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return emailRegex.test(email);
-        }
-
-        function validatePassword(password) {
-            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
-            return passwordRegex.test(password);
-        }
-
-        function validatePhone(phone) {
-            const phoneRegex = /^[\d\s\-\+\(\)]{10,}$/;
-            return phone === '' || phoneRegex.test(phone);
-        }
-
-        function getPasswordStrength(password) {
-            if (password.length < 8) return 'weak';
-            if (password.length < 12 || !(/[A-Z]/.test(password) && /[a-z]/.test(password) && /\d/.test(password))) return 'fair';
-            return 'strong';
-        }
-
-        function readFileAsDataURL(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result);
-                reader.onerror = () => reject(reader.error);
-                reader.readAsDataURL(file);
-            });
-        }
-
-        // Password strength meter
-        passwordInput.addEventListener('input', function() {
-            const strength = getPasswordStrength(this.value);
-            strengthBar.className = 'password-strength-bar';
-            if (strength) strengthBar.classList.add(strength);
-        });
-
-        // Email validation
-        emailInput.addEventListener('blur', function() {
-            if (this.value && !validateEmail(this.value)) {
-                this.classList.add('error');
-                document.getElementById('emailError').classList.add('show');
-            } else {
-                this.classList.remove('error');
-                document.getElementById('emailError').classList.remove('show');
-            }
-        });
-
-        emailInput.addEventListener('input', function() {
-            this.classList.remove('error');
-            document.getElementById('emailError').classList.remove('show');
-            apiError.classList.remove('show');
-        });
-
-        // Phone validation
-        phoneInput.addEventListener('blur', function() {
-            if (this.value && !validatePhone(this.value)) {
-                this.classList.add('error');
-                document.getElementById('phoneError').classList.add('show');
-            } else {
-                this.classList.remove('error');
-                document.getElementById('phoneError').classList.remove('show');
-            }
-        });
-
-        phoneInput.addEventListener('input', function() {
-            this.classList.remove('error');
-            document.getElementById('phoneError').classList.remove('show');
-        });
-
-        professionInput.addEventListener('change', function() {
-            this.classList.remove('error');
-            document.getElementById('professionError').classList.remove('show');
-        });
-
-        roleTypeInput.addEventListener('change', function() {
-            this.classList.remove('error');
-            document.getElementById('roleTypeError').classList.remove('show');
-        });
-
-        universityInput.addEventListener('input', function() {
-            this.classList.remove('error');
-            document.getElementById('universityError').classList.remove('show');
-        });
-
-        countryInput.addEventListener('input', function() {
-            this.classList.remove('error');
-            document.getElementById('countryError').classList.remove('show');
-        });
-
-        // Password validation
-        passwordInput.addEventListener('blur', function() {
-            if (this.value && !validatePassword(this.value)) {
-                this.classList.add('error');
-                document.getElementById('passwordError').classList.add('show');
-            } else {
-                this.classList.remove('error');
-                document.getElementById('passwordError').classList.remove('show');
-            }
-        });
-
-        passwordInput.addEventListener('input', function() {
-            this.classList.remove('error');
-            document.getElementById('passwordError').classList.remove('show');
-        });
-
-        // Confirm password validation
-        confirmPasswordInput.addEventListener('blur', function() {
-            if (this.value && this.value !== passwordInput.value) {
-                this.classList.add('error');
-                document.getElementById('confirmPasswordError').classList.add('show');
-            } else {
-                this.classList.remove('error');
-                document.getElementById('confirmPasswordError').classList.remove('show');
-            }
-        });
-
-        confirmPasswordInput.addEventListener('input', function() {
-            this.classList.remove('error');
-            document.getElementById('confirmPasswordError').classList.remove('show');
-        });
-
-        // Clear validation errors on input
-        firstNameInput.addEventListener('input', function() {
-            this.classList.remove('error');
-            document.getElementById('firstNameError').classList.remove('show');
-        });
-
-        lastNameInput.addEventListener('input', function() {
-            this.classList.remove('error');
-            document.getElementById('lastNameError').classList.remove('show');
-        });
-
-        // Form submission with backend integration
-        signupForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            let isValid = true;
-
-            // Validate first name
-            if (!firstNameInput.value.trim()) {
-                firstNameInput.classList.add('error');
-                document.getElementById('firstNameError').classList.add('show');
-                isValid = false;
-            } else {
-                firstNameInput.classList.remove('error');
-                document.getElementById('firstNameError').classList.remove('show');
-            }
-
-            // Validate last name
-            if (!lastNameInput.value.trim()) {
-                lastNameInput.classList.add('error');
-                document.getElementById('lastNameError').classList.add('show');
-                isValid = false;
-            } else {
-                lastNameInput.classList.remove('error');
-                document.getElementById('lastNameError').classList.remove('show');
-            }
-
-            // Validate email
-            if (!emailInput.value || !validateEmail(emailInput.value)) {
-                emailInput.classList.add('error');
-                document.getElementById('emailError').classList.add('show');
-                isValid = false;
-            } else {
-                emailInput.classList.remove('error');
-                document.getElementById('emailError').classList.remove('show');
-            }
-
-            // Validate phone (optional but if provided must be valid)
-            if (phoneInput.value && !validatePhone(phoneInput.value)) {
-                phoneInput.classList.add('error');
-                document.getElementById('phoneError').classList.add('show');
-                isValid = false;
-            } else {
-                phoneInput.classList.remove('error');
-                document.getElementById('phoneError').classList.remove('show');
-            }
-
-            // Validate profession and role type
-            if (!professionInput.value) {
-                professionInput.classList.add('error');
-                document.getElementById('professionError').classList.add('show');
-                isValid = false;
-            } else {
-                professionInput.classList.remove('error');
-                document.getElementById('professionError').classList.remove('show');
-            }
-
-            if (!roleTypeInput.value) {
-                roleTypeInput.classList.add('error');
-                document.getElementById('roleTypeError').classList.add('show');
-                isValid = false;
-            } else {
-                roleTypeInput.classList.remove('error');
-                document.getElementById('roleTypeError').classList.remove('show');
-            }
-
-            // Validate institution and country
-            if (!universityInput.value.trim()) {
-                universityInput.classList.add('error');
-                document.getElementById('universityError').classList.add('show');
-                isValid = false;
-            } else {
-                universityInput.classList.remove('error');
-                document.getElementById('universityError').classList.remove('show');
-            }
-
-            if (!countryInput.value.trim()) {
-                countryInput.classList.add('error');
-                document.getElementById('countryError').classList.add('show');
-                isValid = false;
-            } else {
-                countryInput.classList.remove('error');
-                document.getElementById('countryError').classList.remove('show');
-            }
-
-            // Validate profile photo
-            if (profilePhotoInput.files.length && !profilePhotoInput.files[0].type.startsWith('image/')) {
-                profilePhotoInput.classList.add('error');
-                document.getElementById('profilePhotoError').classList.add('show');
-                isValid = false;
-            } else {
-                profilePhotoInput.classList.remove('error');
-                document.getElementById('profilePhotoError').classList.remove('show');
-            }
-
-            // Validate password
-            if (!passwordInput.value || !validatePassword(passwordInput.value)) {
-                passwordInput.classList.add('error');
-                document.getElementById('passwordError').classList.add('show');
-                isValid = false;
-            } else {
-                passwordInput.classList.remove('error');
-                document.getElementById('passwordError').classList.remove('show');
-            }
-
-            // Validate confirm password
-            if (confirmPasswordInput.value !== passwordInput.value) {
-                confirmPasswordInput.classList.add('error');
-                document.getElementById('confirmPasswordError').classList.add('show');
-                isValid = false;
-            } else {
-                confirmPasswordInput.classList.remove('error');
-                document.getElementById('confirmPasswordError').classList.remove('show');
-            }
-
-            // Validate terms
-            if (!termsInput.checked) {
-                document.getElementById('termsError').classList.add('show');
-                isValid = false;
-            } else {
-                document.getElementById('termsError').classList.remove('show');
-            }
-
-            if (!isValid) return;
-
-            apiError.textContent = '';
-            apiError.classList.remove('show');
-
-            const firstName = firstNameInput.value.trim();
-            const lastName = lastNameInput.value.trim();
-            const email = emailInput.value.trim();
-            const fullName = `${firstName} ${lastName}`.trim();
-
-            // These profile extras are cached locally only and will not follow the account to another device until the backend is extended.
-            const localProfileExtras = {
-                firstName,
-                lastName,
-                email,
-                fullName,
-                username: `${firstName.toLowerCase()}.${lastName.toLowerCase()}`.replace(/\s+/g, ''),
-                role: roleTypeInput.value,
-                course: 'Clinical Reasoning',
-                profession: professionInput.value,
-                university: universityInput.value.trim(),
-                country: countryInput.value.trim(),
-                profilePhoto: ''
-            };
-
-            const originalText = signupBtn.textContent;
-            signupBtn.textContent = 'Creating account...';
-            signupBtn.disabled = true;
-
-            try {
-                if (profilePhotoInput.files.length) {
-                    localProfileExtras.profilePhoto = await readFileAsDataURL(profilePhotoInput.files[0]);
-                }
-
-                const users = JSON.parse(localStorage.getItem('users') || '[]');
-                const emailExists = users.some(user => user.email?.toLowerCase() === email.toLowerCase());
-
-                if (emailExists) {
-                    apiError.textContent = 'An account with this email already exists. Please log in instead.';
-                    apiError.classList.add('show');
-                    signupBtn.textContent = originalText;
-                    signupBtn.disabled = false;
-                    return;
-                }
-
-                const user = {
-                    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-                    firstName,
-                    lastName,
-                    email,
-                    password: passwordInput.value
-                };
-                users.push(user);
-                localStorage.setItem('users', JSON.stringify(users));
-
-                const mergedProfile = { ...localProfileExtras, ...user, fullName };
-                delete mergedProfile.password;
-                const storedProfiles = JSON.parse(localStorage.getItem('userProfiles') || '[]');
-                storedProfiles.push(mergedProfile);
-                localStorage.setItem('userProfiles', JSON.stringify(storedProfiles));
-                localStorage.setItem('currentUserId', user.id);
-                localStorage.setItem('currentUserEmail', user.email);
-                localStorage.setItem('currentUserProfile', JSON.stringify(mergedProfile));
-                localStorage.setItem('userName', fullName);
-                localStorage.setItem('isLoggedIn', 'true');
-                window.location.href = 'dashboard.html';
-            } catch (error) {
-                apiError.textContent = 'Network error. Please check your connection and try again.';
-                apiError.classList.add('show');
-                signupBtn.textContent = originalText;
-                signupBtn.disabled = false;
-            }
-        });
-
-        function togglePasswordVisibility(input, button) {
-            const isHidden = input.type === 'password';
-            input.type = isHidden ? 'text' : 'password';
-            button.textContent = isHidden ? 'Hide' : 'Show';
-            input.focus();
-        }
-
-        togglePasswordButton.addEventListener('click', function() {
-            togglePasswordVisibility(passwordInput, this);
-        });
-
-        toggleConfirmPasswordButton.addEventListener('click', function() {
-            togglePasswordVisibility(confirmPasswordInput, this);
-        });
-
-        // Clear terms error when checked
-        termsInput.addEventListener('change', function() {
-            if (this.checked) {
-                document.getElementById('termsError').classList.remove('show');
-            }
-        });
-    </script>
+    <script src="auth/signup.js" defer></script>
 </body>
 </html>
