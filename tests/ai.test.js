@@ -13,6 +13,7 @@ const {
 } = require('../src/services/ai/providerAdapter');
 const { PgKnowledgeRetriever } = require('../src/services/ai/retrievalService');
 const { PgAIRepository } = require('../src/services/ai/pgRepository');
+const { decryptSecret } = require('../src/services/auth/crypto');
 const sampleQuestions = require('./fixtures/rag-sample-questions.json');
 
 function caseInput(overrides = {}) {
@@ -392,12 +393,13 @@ test('hybrid search returns cited results for ten sample questions and applies f
 
 test('AI session repository parameterizes structured answers, model version, and sources', async () => {
   let query;
+  const encryptionKey = Buffer.alloc(32, 3);
   const repository = new PgAIRepository({
     async query(sql, values) {
       query = { sql, values };
       return { rows: [{ id: 'ai-session-1', created_at: new Date('2026-01-01T00:00:00Z') }] };
     }
-  });
+  }, encryptionKey);
   const answer = { summary: 'Educational summary.', sourcesUsed: knowledge };
   const saved = await repository.createSession({
     userId: 'user-1',
@@ -412,8 +414,16 @@ test('AI session repository parameterizes structured answers, model version, and
   assert.equal(saved.id, 'ai-session-1');
   assert.match(query.sql, /INSERT INTO ai_sessions/);
   assert.equal(query.values[0], 'user-1');
-  assert.equal(query.values[4], 'hosted-model');
-  assert.equal(query.values[5], 'hosted-model-v2');
-  assert.deepEqual(JSON.parse(query.values[3]), answer);
-  assert.deepEqual(JSON.parse(query.values[6]), knowledge);
+  assert.equal(query.values[2], 'hosted-model');
+  assert.equal(query.values[3], 'hosted-model-v2');
+  assert.equal(query.values[4], JSON.stringify(knowledge));
+  assert.equal(query.values.includes('What should be considered?'), false);
+  assert.deepEqual(JSON.parse(decryptSecret({
+    ciphertext: query.values[6],
+    iv: query.values[7],
+    tag: query.values[8]
+  }, encryptionKey)), {
+    question: 'What should be considered?',
+    structuredAnswer: answer
+  });
 });

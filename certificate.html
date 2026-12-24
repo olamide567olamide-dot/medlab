@@ -1,0 +1,71 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning certificate - Unify Medic</title>
+  <link rel="stylesheet" href="/site.min.css">
+  <script src="/site.min.js" defer></script>
+  <script type="text/plain" data-consent="functional" data-src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    body { margin:0; background:#eef4f5; color:#12333d; font-family:Segoe UI,sans-serif; }
+    .actions { display:flex; gap:.75rem; padding:1rem 5vw; }
+    .actions button { border:2px solid #2b7a9d; border-radius:8px; padding:.65rem 1rem; background:#2b7a9d; color:white; font-weight:700; }
+    #certificate { width:277mm; min-height:190mm; margin:1rem auto; padding:18mm; box-sizing:border-box; background:white; border:5mm solid #2b7a9d; text-align:center; }
+    #certificate h1 { color:#1d5a76; font-size:36pt; }
+    .seal { width:60px; height:60px; display:grid; place-items:center; margin:1rem auto; border-radius:50%; background:#e8896b; color:white; font-size:28px; }
+    .accreditation { margin-top:2rem; padding:.75rem; border:2px solid #e8896b; font-weight:700; }
+    .not-accredited { background:#fff7ed; }
+    @media (max-width:900px) { #certificate { width:auto; min-height:0; margin:.5rem; } }
+    @media print { .actions { display:none; } body { background:white; } #certificate { margin:0; } }
+  </style>
+</head>
+<body>
+  <div class="actions">
+    <button id="printCertificate" type="button">Print</button>
+    <button id="pdfCertificate" type="button">Download PDF</button>
+  </div>
+  <main id="certificate">
+    <p>UNIFY MEDIC</p>
+    <h1>Certificate of Completion</h1>
+    <p>This is to record completion of</p>
+    <h2 id="trackName">Learning track</h2>
+    <p>completed by</p>
+    <h2 id="learnerName">Learner</h2>
+    <p id="completionDate">Date</p>
+    <div class="seal" aria-hidden="true">UM</div>
+    <div id="accreditationNotice" class="accreditation not-accredited">
+      NOT ACCREDITED â€” no accreditation ID is currently configured.
+    </div>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    document.getElementById('trackName').textContent = params.get('track') || 'Learning track';
+    document.getElementById('learnerName').textContent = params.get('learner') || 'Learner';
+    document.getElementById('completionDate').textContent =
+      `Issued ${new Intl.DateTimeFormat(document.documentElement.lang || 'en').format(new Date())}`;
+    fetch('/v1/learning/certificate-config', { credentials: 'include' })
+      .then((response) => response.ok ? response.json() : { accredited: false })
+      .then((config) => {
+        if (config.accredited && config.accreditationId) {
+          const notice = document.getElementById('accreditationNotice');
+          notice.textContent = `Accreditation ID: ${config.accreditationId}`;
+          notice.classList.remove('not-accredited');
+        }
+      }).catch(() => {});
+    document.getElementById('printCertificate').addEventListener('click', () => window.print());
+    document.getElementById('pdfCertificate').addEventListener('click', async () => {
+      if (typeof html2pdf !== 'function') {
+        alert('PDF export requires functional cookies. Print remains available.');
+        return;
+      }
+      await html2pdf().set({
+        filename: 'unify-medic-learning-certificate.pdf',
+        margin: 0,
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+      }).from(document.getElementById('certificate')).save();
+    });
+  </script>
+</body>
+</html>

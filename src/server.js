@@ -7,15 +7,28 @@ const cookieParser = require('cookie-parser');
 const { loadConfig } = require('./config');
 const { PgAuthRepository } = require('./services/auth/pgRepository');
 const { PgConsentRepository } = require('./services/consent/pgRepository');
+const { PgPrivacyRepository } = require('./services/privacy/pgRepository');
 const { PgCaseRepository } = require('./services/cases/pgRepository');
 const { AuthService } = require('./services/auth/authService');
 const { createEmailService } = require('./services/email/emailService');
 const { createAuthRouter } = require('./routes/auth');
 const { createProfileRouter } = require('./routes/profile');
 const { createConsentRouter } = require('./routes/consent');
+const { createPrivacyRouter } = require('./routes/privacy');
 const { createContactRouter } = require('./routes/contact');
+const { createNewsletterRouter } = require('./routes/newsletter');
 const { createCasesRouter } = require('./routes/cases');
 const { createAskRouter } = require('./routes/ask');
+const { createFeedbackRouter } = require('./routes/feedback');
+const { createDashboardRouter } = require('./routes/dashboard');
+const { PgDashboardRepository } = require('./services/dashboard/pgRepository');
+const { createCommunityRouter } = require('./routes/community');
+const { PgCommunityRepository } = require('./services/community/pgRepository');
+const { createAdminRouter } = require('./routes/admin');
+const { PgAdminRepository } = require('./services/admin/pgRepository');
+const { createLearningRouter } = require('./routes/learning');
+const { PgLearningRepository } = require('./services/learning/pgRepository');
+const { PgNewsletterRepository } = require('./services/newsletter/pgRepository');
 const { createAIService } = require('./services/ai/aiService');
 const { createProviderAdapter } = require('./services/ai/providerAdapter');
 const { createEmbeddingProvider } = require('./services/ai/embeddingProvider');
@@ -24,6 +37,7 @@ const { PgKnowledgeRetriever } = require('./services/ai/retrievalService');
 const { requestLogger } = require('./middleware/requestLogger');
 const { restrictOrigins } = require('./middleware/origin');
 const { notFound, errorHandler } = require('./middleware/errors');
+const { initializeSentry } = require('./services/monitoring/sentry');
 
 const rootDirectory = path.resolve(__dirname, '..');
 
@@ -32,6 +46,8 @@ function createApp({
   config,
   db,
   consentRepository,
+  privacyRepository,
+  newsletterRepository,
   contactService,
   caseRepository,
   aiService
@@ -68,7 +84,7 @@ function createApp({
       callback(null, !origin || config.allowedOrigins.includes(origin));
     },
     credentials: true,
-    methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type']
   }));
   app.use(restrictOrigins(config.allowedOrigins));
@@ -86,12 +102,35 @@ function createApp({
     }
   });
 
-  app.use('/api/auth', createAuthRouter({ authService, config }));
+  app.use('/api/auth', createAuthRouter({ authService }));
   app.use('/api/profile', createProfileRouter({ authService }));
   app.use('/api/consent', createConsentRouter({ authService, consentRepository }));
+  app.use('/api/privacy', createPrivacyRouter({ authService, privacyRepository }));
   app.use('/api/contact', createContactRouter({ contactService }));
-  app.use('/v1/cases', createCasesRouter({ authService, caseRepository }));
-  app.use('/v1/ask', createAskRouter({ authService, aiService }));
+  app.use('/api/newsletter', createNewsletterRouter({
+    repository: newsletterRepository,
+    emailService: contactService
+  }));
+  app.use('/v1/cases', createCasesRouter({ authService, caseRepository, db }));
+  app.use('/v1/ask', createAskRouter({ authService, aiService, db }));
+  app.use('/v1/feedback', createFeedbackRouter({ authService, db }));
+  app.use('/v1/dashboard', createDashboardRouter({
+    authService,
+    dashboardRepository: db ? new PgDashboardRepository(db, config.encryptionKey) : null
+  }));
+  app.use('/v1/learning', createLearningRouter({
+    authService,
+    repository: db ? new PgLearningRepository(db) : null
+  }));
+  app.use('/v1/community', createCommunityRouter({
+    authService,
+    repository: db ? new PgCommunityRepository(db) : null,
+    emailService: contactService
+  }));
+  app.use('/v1/admin', createAdminRouter({
+    authService,
+    repository: db ? new PgAdminRepository(db, config.encryptionKey) : null
+  }));
 
   app.get('/', (req, res) => res.sendFile('index.html', { root: rootDirectory }));
 
@@ -154,14 +193,17 @@ function createApp({
 
 async function start() {
   const config = loadConfig();
+  initializeSentry(config);
   const pool = require('./services/db/pool');
   await pool.query('SELECT 1');
 
   const repository = new PgAuthRepository(pool);
   const emailService = createEmailService(config);
   const consentRepository = new PgConsentRepository(pool);
-  const caseRepository = new PgCaseRepository(pool);
-  const aiRepository = new PgAIRepository(pool);
+  const privacyRepository = new PgPrivacyRepository(pool, config.encryptionKey);
+  const newsletterRepository = new PgNewsletterRepository(pool);
+  const caseRepository = new PgCaseRepository(pool, config.encryptionKey);
+  const aiRepository = new PgAIRepository(pool, config.encryptionKey);
   const embeddingProvider = createEmbeddingProvider(config);
   const knowledgeRetriever = new PgKnowledgeRetriever(pool, embeddingProvider);
   const provider = createProviderAdapter(config);
@@ -181,6 +223,8 @@ async function start() {
     config,
     db: pool,
     consentRepository,
+    privacyRepository,
+    newsletterRepository,
     contactService: emailService,
     caseRepository,
     aiService

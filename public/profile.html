@@ -1,12 +1,12 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Your profile | Unify Medic</title>
-  <link rel="stylesheet" href="/site.css">
-  <script src="/site.js" defer></script>
+  <link rel="stylesheet" href="/site.min.css">
+  <script src="/site.min.js" defer></script>
   <style>
     :root { --ink:#0E3B47; --teal:#2B7A9D; --teal-deep:#1D5A76; --aqua:#8FE0D3; --sand:#F7F5F0; --coral:#E8896B; --line:#DDD8CC; }
     * { box-sizing:border-box; }
@@ -44,7 +44,7 @@
   </header>
   <main>
     <h1>Your profile</h1>
-    <p class="muted" id="accountSummary">Loading your account…</p>
+    <p class="muted" id="accountSummary">Loading your accountâ€¦</p>
 
     <section class="card" aria-labelledby="profileHeading">
       <h2 id="profileHeading">Profile details</h2>
@@ -57,11 +57,38 @@
           <div><label for="country">Country code</label><input id="country" maxlength="2" pattern="[A-Za-z]{2}" required></div>
           <div><label for="institution">Institution</label><input id="institution" maxlength="160"></div>
           <div><label for="language">Preferred language</label><input id="language" maxlength="6" required></div>
+          <div><label for="region">Guideline region</label><input id="region" maxlength="100" placeholder="Country or WHO region"></div>
+          <div>
+            <label for="dataRegion" data-i18n="privacy.dataRegionLabel">Preferred data region</label>
+            <select id="dataRegion">
+              <option value="global" data-i18n="privacy.regions.global">Global (default)</option>
+              <option value="eu" data-i18n="privacy.regions.eu">European Union</option>
+              <option value="uk" data-i18n="privacy.regions.uk">United Kingdom</option>
+              <option value="us" data-i18n="privacy.regions.us">United States</option>
+              <option value="ca" data-i18n="privacy.regions.ca">Canada</option>
+              <option value="ng" data-i18n="privacy.regions.ng">Nigeria</option>
+              <option value="za" data-i18n="privacy.regions.za">South Africa</option>
+              <option value="other" data-i18n="privacy.regions.other">Other / not specified</option>
+            </select>
+          </div>
           <div><label for="units">Units</label><select id="units"><option value="metric">Metric</option><option value="imperial">Imperial</option></select></div>
         </div>
         <p class="message" id="profileMessage" role="status" aria-live="polite"></p>
         <div class="actions"><button type="submit">Save profile</button></div>
       </form>
+    </section>
+
+    <section class="card" aria-labelledby="privacyHeading">
+      <h2 id="privacyHeading" data-i18n="privacy.heading">Privacy preferences and account data</h2>
+      <p class="muted" data-i18n="privacy.description">Manage optional cookie choices, download a copy of your account data, or schedule account deletion. Deletion has a 30-day grace period.</p>
+      <p id="deletionStatus" class="message" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <button class="secondary" id="cookieSettingsButton" type="button" data-open-cookie-settings data-i18n="privacy.cookieSettings">Cookie and consent settings</button>
+        <button class="secondary" id="exportDataButton" type="button" data-i18n="privacy.export">Download my data (JSON)</button>
+        <button id="requestDeletionButton" type="button" data-i18n="privacy.requestDeletion">Schedule account deletion</button>
+        <button class="secondary" id="cancelDeletionButton" type="button" data-i18n="privacy.cancelDeletion" hidden>Cancel scheduled deletion</button>
+      </div>
+      <p id="privacyMessage" class="message" role="status" aria-live="polite"></p>
     </section>
 
     <section class="card" aria-labelledby="verificationHeading">
@@ -80,7 +107,7 @@
 
     <section class="card" aria-labelledby="totpHeading">
       <h2 id="totpHeading">Two-factor authentication</h2>
-      <p class="muted" id="totpStatus">Loading status…</p>
+      <p class="muted" id="totpStatus">Loading statusâ€¦</p>
       <button class="secondary" id="totpSetup" type="button">Set up authenticator</button>
       <div id="totpSetupArea" hidden>
         <p>Enter this secret in your authenticator app, then confirm a current six-digit code.</p>

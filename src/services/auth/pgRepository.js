@@ -52,7 +52,8 @@ class PgAuthRepository {
               u.account_status, u.role, u.failed_login_attempts,
               u.locked_until, u.totp_enabled, u.totp_secret_ciphertext,
               u.totp_secret_iv, u.totp_secret_tag,
-              p.discipline, p.level, p.country, p.institution, p.language, p.units
+              p.discipline, p.level, p.country, p.institution, p.language, p.units,
+              p.region, p.data_region
        FROM users u
        LEFT JOIN profiles p ON p.user_id = u.id
        WHERE u.email = $1`,
@@ -194,7 +195,7 @@ class PgAuthRepository {
     const result = await this.pool.query(
       `SELECT u.id, u.display_name AS name, u.email, u.role,
               u.email_verified_at, p.discipline, p.level, p.country,
-              p.institution, p.language, p.units
+              p.institution, p.language, p.units, p.region, p.data_region
        FROM auth_sessions s
        JOIN users u ON u.id = s.user_id
        LEFT JOIN profiles p ON p.user_id = u.id
@@ -213,7 +214,7 @@ class PgAuthRepository {
       const result = await client.query(
         `SELECT u.id, u.display_name AS name, u.email, u.role,
                 u.email_verified_at, p.discipline, p.level, p.country,
-                p.institution, p.language, p.units
+                p.institution, p.language, p.units, p.region, p.data_region
          FROM auth_sessions s
          JOIN users u ON u.id = s.user_id
          LEFT JOIN profiles p ON p.user_id = u.id
@@ -256,8 +257,9 @@ class PgAuthRepository {
   async getProfile(userId) {
     const result = await this.pool.query(
       `SELECT u.id, u.display_name AS name, u.email, u.role, u.email_verified_at,
+              u.deletion_requested_at,
               u.totp_enabled, p.discipline, p.level, p.country,
-              p.institution, p.language, p.units,
+              p.institution, p.language, p.units, p.region, p.data_region,
               (SELECT status FROM verification_requests
                WHERE user_id = u.id ORDER BY submitted_at DESC LIMIT 1) AS verification_status
        FROM users u
@@ -279,8 +281,9 @@ class PgAuthRepository {
       await client.query(
         `UPDATE profiles
          SET discipline = $1, level = $2, country = $3,
-             institution = $4, language = $5, units = $6
-         WHERE user_id = $7`,
+            institution = $4, language = $5, units = $6, region = $7,
+            data_region = $8
+         WHERE user_id = $9`,
         [
           profile.discipline,
           profile.level,
@@ -288,6 +291,8 @@ class PgAuthRepository {
           profile.institution || null,
           profile.language,
           profile.units,
+          profile.region || null,
+          profile.dataRegion || 'global',
           userId
         ]
       );

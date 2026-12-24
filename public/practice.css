@@ -1,0 +1,32 @@
+:root { --practice-teal:#2b7a9d; --practice-deep:#1d5a76; --practice-coral:#e8896b; --practice-mint:#edf7f5; }
+.skip-link { position:absolute; left:-9999px; }
+.skip-link:focus { left:1rem; top:1rem; z-index:20; background:white; padding:.75rem; }
+.practice-header { padding:1rem 5vw; border-bottom:3px solid var(--practice-teal); background:white; }
+.practice-header a { color:var(--practice-deep); font-weight:800; text-decoration:none; }
+.practice-main { max-width:1100px; margin:auto; padding:2rem 1.25rem 4rem; }
+h1,h2,h3 { color:var(--practice-deep); }
+.filters { display:flex; flex-wrap:wrap; gap:1rem; margin:1.5rem 0; }
+.filters label { display:grid; gap:.35rem; font-weight:700; }
+select,input,button { font:inherit; }
+.filters select { min-width:220px; padding:.65rem; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+.card { border:1px solid #b7d4df; border-left:5px solid var(--practice-teal); border-radius:12px; padding:1rem; background:white; }
+.card button,.button { border:2px solid var(--practice-teal); border-radius:8px; background:var(--practice-teal); color:white; padding:.65rem .85rem; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block; }
+.button.secondary { background:white; color:var(--practice-deep); }
+.loading,.error { padding:1.25rem; border-radius:10px; background:var(--practice-mint); }
+.error { background:#fff1f0; border:2px solid #b42318; }
+section { margin-top:2rem; }
+.history { display:grid; gap:.75rem; }
+.history article { border:1px solid #cbd5e1; border-radius:10px; padding:.75rem; }
+dialog { width:min(760px,calc(100% - 2rem)); max-height:90vh; border:2px solid var(--practice-teal); border-radius:12px; padding:1.25rem; }
+.dialog-header { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.stepper { display:flex; flex-wrap:wrap; gap:.4rem; margin:1rem 0; }
+.stepper span { padding:.35rem .55rem; border-radius:999px; background:#dce8ec; }
+.stepper .active { background:var(--practice-coral); color:#45180f; }
+.case-step { display:grid; gap:.75rem; }
+.choices { display:grid; gap:.55rem; }
+.choice { display:flex; gap:.55rem; align-items:flex-start; border:1px solid #cbd5e1; border-radius:8px; padding:.65rem; }
+.feedback { border-left:5px solid var(--practice-coral); background:#fff7ed; padding:.75rem; }
+.feedback.correct { border-left-color:#16803a; background:#effaf1; }
+.sources a { color:var(--practice-deep); overflow-wrap:anywhere; }
+@media (max-width:600px) { .filters label,.filters select { width:100%; } }

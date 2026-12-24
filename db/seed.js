@@ -88,6 +88,44 @@ const cases = [
   }
 ];
 
+const learningTracks = [
+  ['91a5e921-3456-4b9d-9f4e-07db8123f111', 'medicine and surgery', 'Medicine and Surgery reasoning', 'Structured simulated surgical and medical reasoning.', 'beginner'],
+  ['92a5e921-3456-4b9d-9f4e-07db8123f112', 'nursing', 'Nursing ADPIE practice', 'Assessment, diagnosis, planning, implementation, and evaluation.', 'beginner'],
+  ['93a5e921-3456-4b9d-9f4e-07db8123f113', 'medical laboratory science', 'Laboratory interpretation', 'Quality-aware simulated laboratory interpretation.', 'intermediate'],
+  ['94a5e921-3456-4b9d-9f4e-07db8123f114', 'public health', 'Public health response', 'Surveillance and proportionate outbreak response.', 'intermediate'],
+  ['95a5e921-3456-4b9d-9f4e-07db8123f115', 'pharmacy', 'Pharmacy safety review', 'Simulated medicine safety and reconciliation decisions.', 'intermediate']
+];
+
+const learningCases = [
+  {
+    id: 'a1a5e921-3456-4b9d-9f4e-07db8123f121',
+    trackId: learningTracks[0][0],
+    title: 'Simulated breathlessness decision',
+    difficulty: 'beginner',
+    scenario: { summary: 'A fictional adult reports worsening breathlessness.', identifiers: 'none' },
+    steps: [
+      { id: 'history', title: 'History', prompt: 'What is the priority next history question?', choices: [{ id: 'red_flags', text: 'Ask about emergency red flags and onset.' }, { id: 'other', text: 'Only review non-urgent family history.' }] },
+      { id: 'examination', title: 'Examination', prompt: 'Which finding needs prompt clinical assessment?', choices: [{ id: 'oxygen', text: 'Low oxygen saturation and increased work of breathing.' }, { id: 'mild', text: 'No distress with normal observations.' }] },
+      { id: 'tests', title: 'Tests', prompt: 'What is appropriate initially?', choices: [{ id: 'focused', text: 'Use focused bedside observations and indicated investigations.' }, { id: 'broad', text: 'Order every available test without prioritisation.' }] },
+      { id: 'decision', title: 'Decision', prompt: 'If emergency warning signs are present, what should happen?', choices: [{ id: 'urgent', text: 'Escalate urgently for in-person assessment.' }, { id: 'wait', text: 'Ask the learner to wait for an AI follow-up.' }] }
+    ],
+    expert: {
+      decisions: {
+        history: { accepted: ['red_flags'], feedback: 'Emergency red flags and onset should be established early.', sources: [{ title: 'Unify Medic medical disclaimer', url: '/medical-disclaimer.html' }] },
+        examination: { accepted: ['oxygen'], feedback: 'Low oxygen saturation and increased work of breathing require urgent attention.', sources: [{ title: 'Unify Medic medical disclaimer', url: '/medical-disclaimer.html' }] },
+        tests: { accepted: ['focused'], feedback: 'Investigations should be proportionate and guided by the presentation.', sources: [{ title: 'Unify Medic medical disclaimer', url: '/medical-disclaimer.html' }] },
+        decision: { accepted: ['urgent'], feedback: 'Warning signs should prompt urgent in-person escalation.', sources: [{ title: 'Unify Medic medical disclaimer', url: '/medical-disclaimer.html' }] }
+      }
+    }
+  }
+];
+
+const quizQuestions = [
+  ['a2a5e921-3456-4b9d-9f4e-07db8123f122', learningTracks[0][0], 'Which action is appropriate for possible emergency warning signs?', [{ id: 'a', text: 'Escalate promptly for local in-person care.' }, { id: 'b', text: 'Wait for an AI-generated diagnosis.' }], 'a', 'Emergency warning signs require prompt clinical escalation.', 'beginner'],
+  ['a3a5e921-3456-4b9d-9f4e-07db8123f123', learningTracks[1][0], 'Which sequence matches the ADPIE nursing framework?', [{ id: 'a', text: 'Assessment, diagnosis, planning, implementation, evaluation.' }, { id: 'b', text: 'Implementation, diagnosis, assessment, evaluation, planning.' }], 'a', 'ADPIE is assessment, diagnosis, planning, implementation, then evaluation.', 'beginner'],
+  ['a4a5e921-3456-4b9d-9f4e-07db8123f124', learningTracks[2][0], 'Before interpreting an unexpected laboratory result, what should be considered first?', [{ id: 'a', text: 'Sample quality and possible pre-analytical issues.' }, { id: 'b', text: 'Only the expected diagnosis.' }], 'a', 'Pre-analytical quality and specimen integrity are important.', 'intermediate']
+];
+
 async function seed() {
   const client = await pool.connect();
 
@@ -152,8 +190,37 @@ async function seed() {
       );
     }
 
+    for (const track of learningTracks) {
+      await client.query(
+        `INSERT INTO learning_tracks (id, discipline, title, description, difficulty, status)
+         VALUES ($1, $2, $3, $4, $5, 'published')
+         ON CONFLICT (id) DO NOTHING`,
+        track
+      );
+    }
+    for (const item of learningCases) {
+      await client.query(
+        `INSERT INTO learning_cases (
+           id, track_id, title, difficulty, scenario, steps, expert_reasoning, sources, status
+         ) VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7::jsonb, '[]'::jsonb, 'published')
+         ON CONFLICT (id) DO NOTHING`,
+        [item.id, item.trackId, item.title, item.difficulty,
+          JSON.stringify(item.scenario), JSON.stringify(item.steps), JSON.stringify(item.expert)]
+      );
+    }
+    for (const question of quizQuestions) {
+      await client.query(
+        `INSERT INTO quiz_questions (
+           id, track_id, prompt, options, correct_option, explanation, sources, difficulty, status
+         ) VALUES ($1, $2, $3, $4::jsonb, $5, $6, '[]'::jsonb, $7, 'published')
+         ON CONFLICT (id) DO NOTHING`,
+        [question[0], question[1], question[2], JSON.stringify(question[3]),
+          question[4], question[5], question[6]]
+      );
+    }
+
     await client.query('COMMIT');
-    console.log(`Seeded ${users.length} synthetic users and ${cases.length} synthetic cases.`);
+    console.log(`Seeded ${users.length} synthetic users, ${cases.length} synthetic cases, ${learningTracks.length} learning tracks, ${learningCases.length} learning cases, and ${quizQuestions.length} quiz questions.`);
   } catch (error) {
     await client.query('ROLLBACK');
     const failure = new Error(

@@ -1,0 +1,9 @@
+{
+  "slow3G": {
+    "largestContentfulPaintMs": 14000,
+    "totalBlockingTimeMs": 600,
+    "cumulativeLayoutShift": 0.1,
+    "performanceScore": 0.65,
+    "totalByteWeightBytes": 4000000
+  }
+}

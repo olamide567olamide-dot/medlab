@@ -7,13 +7,25 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "test": "node --test",
-    "lint": "eslint src db tests ai public/auth public/case-builder.js eslint.config.js",
+    "test": "npm run test:api && npm run test:unit && npm run test:e2e",
+    "test:api": "node --test",
+    "test:unit": "vitest run --config vitest.config.js",
+    "test:e2e": "playwright test",
+    "ai:eval": "node ai/evals/run.js",
+    "lint": "eslint src db tests ai public/auth public/site.js public/case-builder.js public/reasoning.js public/practice.js public/tools public/community.js public/admin.js public/i18n-loader.js eslint.config.js vitest.config.js playwright.config.js",
     "db:migrate": "node db/migrate.js",
+    "db:restore-test": "node scripts/db-restore-check.js",
     "db:seed": "node db/seed.js",
     "knowledge:import": "node ai/rag/import.js",
     "knowledge:reingest": "node ai/rag/import.js --reingest",
-    "knowledge:report": "node ai/rag/report.js"
+    "knowledge:report": "node ai/rag/report.js",
+    "privacy:retention": "node scripts/privacy-retention.js",
+    "privacy:encrypt-existing": "node scripts/encrypt-existing-private-data.js",
+    "assets:minify": "terser public/site.js -c -m -o public/site.min.js && terser public/i18n-loader.js -c -m -o public/i18n-loader.min.js && cleancss -o public/site.min.css public/site.css",
+    "assets:images": "node scripts/optimize-images.js",
+    "audit:lighthouse": "lighthouse http://127.0.0.1:3000/index.html --chrome-path=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --chrome-flags=\"--headless --no-sandbox --disable-gpu\" --output=json --output-path=.lighthouse-after.json --quiet",
+    "audit:budget": "node scripts/performance-budget.js .lighthouse-after.json",
+    "audit:axe": "node scripts/axe-audit.js http://127.0.0.1:3000/index.html .axe-after.json"
   },
   "repository": {
     "type": "git",
@@ -28,6 +40,7 @@
   },
   "homepage": "https://github.com/olamide567olamide-dot/medlab#readme",
   "dependencies": {
+    "@sentry/node": "^11.29.0",
     "bcryptjs": "^3.0.3",
     "body-parser": "^2.3.0",
     "cookie-parser": "^1.4.7",
@@ -44,7 +57,14 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "axe-core": "^4.14.1",
+    "clean-css-cli": "^5.6.3",
     "eslint": "^10.17.0",
-    "supertest": "^7.3.2"
+    "lighthouse": "^13.9.1",
+    "sharp": "^0.35.6",
+    "supertest": "^7.3.2",
+    "terser": "^5.51.4",
+    "vitest": "^5.1.2"
   }
 }

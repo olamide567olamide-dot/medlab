@@ -37,15 +37,26 @@ function validateCaseId(req, res, next) {
   return next();
 }
 
-function createCasesRouter({ authService, caseRepository }) {
+function createCasesRouter({ authService, caseRepository, db }) {
   const router = express.Router();
   router.use(requireAuth(authService));
+
+  async function auditAccess(userId, caseId, operation) {
+    if (!db) return;
+    await db.query(
+      `INSERT INTO audit_logs (actor_user_id, action, entity_type, entity_id, metadata)
+       VALUES ($1, 'sensitive_data_access', 'case', $2, $3::jsonb)`,
+      [userId, caseId || null, JSON.stringify({ operation })]
+    );
+  }
 
   router.get('/', async (req, res) => {
     if (!caseRepository) {
       return res.status(503).json({ error: 'Case storage is temporarily unavailable.' });
     }
-    return res.json({ cases: await caseRepository.listForUser(req.auth.id) });
+    const cases = await caseRepository.listForUser(req.auth.id);
+    if (cases.length) await auditAccess(req.auth.id, null, 'list');
+    return res.json({ cases });
   });
 
   router.post('/', caseWriteLimit, validateCase, async (req, res) => {
@@ -62,6 +73,7 @@ function createCasesRouter({ authService, caseRepository }) {
     }
     const savedCase = await caseRepository.findForUser(req.params.id, req.auth.id);
     if (!savedCase) return res.status(404).json({ error: 'Case not found.' });
+    await auditAccess(req.auth.id, savedCase.id, 'read');
     return res.json({ case: savedCase });
   });
 
@@ -71,6 +83,7 @@ function createCasesRouter({ authService, caseRepository }) {
     }
     const savedCase = await caseRepository.duplicate(req.params.id, req.auth.id);
     if (!savedCase) return res.status(404).json({ error: 'Case not found.' });
+    await auditAccess(req.auth.id, req.params.id, 'duplicate');
     return res.status(201).json({ case: savedCase });
   });
 

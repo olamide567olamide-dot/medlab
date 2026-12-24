@@ -26,6 +26,7 @@
       dialogTitle: 'Choose optional settings',
       launcher: 'Cookie settings',
       saveError: 'Your choice could not be saved. Check your connection and try again. Optional features remain off.',
+      preferenceLoadError: 'Saved consent preferences could not be loaded. Optional features remain off until you choose.',
       saved: 'Your choice has been saved.',
       close: 'Close'
     }
@@ -36,7 +37,9 @@
   let preferences = null;
 
   function getMessage(key) {
-    return key.split('.').reduce((value, part) => value && value[part], messages) || key;
+    const translated = key.split('.').reduce((value, part) => value && value[part], messages);
+    const fallback = key.split('.').reduce((value, part) => value && value[part], englishFallback);
+    return translated || fallback || key;
   }
 
   function translatePage() {
@@ -228,7 +231,7 @@
   dialogError.setAttribute('role', 'status');
   dialogError.setAttribute('aria-live', 'polite');
   const choices = createElement('div');
-  const essentialChoice = addChoice(
+  addChoice(
     choices,
     'consent-essential',
     getMessage('consent.essentialTitle'),
@@ -352,12 +355,13 @@
     try {
       storedLocale = localStorage.getItem('unify-medic-language') || 'en';
     } catch {
-      storedLocale = 'en';
+      // Keep English if browser storage is unavailable.
     }
     locale = availableLocales.includes(storedLocale) ? storedLocale : 'en';
 
     try {
-      const response = await fetch(`/i18n/${encodeURIComponent(locale)}.json`);
+      let response = await fetch(`/locales/${encodeURIComponent(locale)}.json`);
+      if (!response.ok) response = await fetch(`/i18n/${encodeURIComponent(locale)}.json`);
       if (!response.ok) throw new Error('Translation file unavailable.');
       messages = await response.json();
     } catch {
@@ -365,7 +369,29 @@
       locale = 'en';
     }
     document.documentElement.lang = locale;
-    window.unifyI18n = Object.freeze({ t: getMessage, locale });
+    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+    const formatLocale = locale === 'ar' ? 'ar' : locale;
+    window.unifyI18n = Object.freeze({
+      t: getMessage,
+      locale,
+      formatDate(value, options) {
+        return new Intl.DateTimeFormat(formatLocale, options).format(new Date(value));
+      },
+      formatNumber(value, options) {
+        return new Intl.NumberFormat(formatLocale, options).format(value);
+      },
+      formatUnit(value, unit) {
+        if (typeof Intl.NumberFormat.prototype.formatToParts === 'function'
+          && typeof Intl.NumberFormat === 'function') {
+          try {
+            return new Intl.NumberFormat(formatLocale, { style: 'unit', unit }).format(value);
+          } catch {
+            return `${new Intl.NumberFormat(formatLocale).format(value)} ${unit}`;
+          }
+        }
+        return `${new Intl.NumberFormat(formatLocale).format(value)} ${unit}`;
+      }
+    });
     ensureSkipLink();
     translatePage();
     translateConsentUi();
@@ -376,7 +402,11 @@
       availableLocales.forEach((language) => {
         const option = document.createElement('option');
         option.value = language;
-        option.textContent = language === 'en' ? getMessage('common.english') : language;
+        const names = {
+          en: 'common.english', fr: 'common.french', es: 'common.spanish',
+          pt: 'common.portuguese', ar: 'common.arabic'
+        };
+        option.textContent = getMessage(names[language]) || language;
         selector.append(option);
       });
       selector.value = locale;
@@ -391,10 +421,144 @@
     });
   }
 
+  async function initializeGetStartedLinks() {
+    const links = document.querySelectorAll('[data-get-started]');
+    if (!links.length) return;
+
+    let destination = 'signup.html';
+    try {
+      const response = await fetch('/api/auth/me', { credentials: 'same-origin' });
+      if (response.ok) destination = 'dashboard.html';
+    } catch {
+      destination = 'signup.html';
+    }
+    links.forEach((link) => link.setAttribute('href', destination));
+  }
+
+  function initializeNewsletter() {
+    const form = document.querySelector('#newsletter-form');
+    if (!form) return;
+
+    const status = document.querySelector('#newsletter-status');
+    const confirmation = document.querySelector('#newsletter-confirmation');
+    const confirmationButton = document.querySelector('#newsletter-confirm-button');
+    const confirmationStatus = document.querySelector('#newsletter-confirmation-status');
+    let confirmationToken = new URLSearchParams(window.location.search)
+      .get('newsletterToken');
+
+    if (confirmationToken) {
+      confirmation.hidden = false;
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}#newsletter-confirmation`
+      );
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = '';
+      const submitButton = form.querySelector('[type="submit"]');
+      submitButton.disabled = true;
+      try {
+        const response = await fetch('/api/newsletter/subscribe', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: form.elements.email.value,
+            consent: form.elements.consent.checked,
+            website: form.elements.website.value
+          })
+        });
+        if (response.status !== 202) throw new Error('Newsletter signup failed.');
+        status.textContent = getMessage('landing.newsletterSuccess');
+        form.reset();
+      } catch {
+        status.textContent = getMessage('landing.newsletterError');
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    confirmationButton.addEventListener('click', async () => {
+      if (!confirmationToken) return;
+      confirmationStatus.textContent = '';
+      confirmationButton.disabled = true;
+      try {
+        const response = await fetch('/api/newsletter/confirm', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: confirmationToken })
+        });
+        if (response.status === 400) {
+          confirmationStatus.textContent = getMessage('landing.confirmationInvalid');
+          confirmationToken = null;
+          confirmationButton.hidden = true;
+          return;
+        }
+        if (!response.ok) throw new Error('Newsletter confirmation failed.');
+        confirmationStatus.textContent = getMessage('landing.confirmationSuccess');
+        confirmationToken = null;
+        confirmationButton.hidden = true;
+      } catch {
+        confirmationStatus.textContent = getMessage('landing.confirmationError');
+      } finally {
+        confirmationButton.disabled = false;
+      }
+    });
+  }
+
   async function initialize() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+    }
+    const lowDataKey = 'unify-medic-low-data';
+    const lowData = document.createElement('button');
+    lowData.type = 'button';
+    lowData.className = 'low-data-toggle';
+    lowData.setAttribute('aria-pressed', String(localStorage.getItem(lowDataKey) === 'true'));
+    lowData.textContent = 'Text-only / low data';
+    lowData.addEventListener('click', () => {
+      const enabled = document.documentElement.dataset.lowData !== 'true';
+      document.documentElement.dataset.lowData = String(enabled);
+      lowData.setAttribute('aria-pressed', String(enabled));
+      localStorage.setItem(lowDataKey, String(enabled));
+    });
+    if (localStorage.getItem(lowDataKey) === 'true') {
+      document.documentElement.dataset.lowData = 'true';
+    }
+    document.body.append(lowData);
     document.body.append(banner, dialog, launcher);
     await initializeLanguage();
-    const stored = readStoredConsent();
+    await initializeGetStartedLinks();
+    initializeNewsletter();
+    let stored = readStoredConsent();
+    try {
+      const response = await fetch('/api/privacy/preferences', { credentials: 'same-origin' });
+      if (response.ok) {
+        const result = await response.json();
+        if (result.preferences?.hasConsent) {
+          stored = {
+            analytics: Boolean(result.preferences.analytics),
+            functional: Boolean(result.preferences.functional)
+          };
+          try {
+            localStorage.setItem(consentStorageKey, JSON.stringify({
+              version: policyVersion,
+              ...stored
+            }));
+          } catch {
+            bannerError.textContent = getMessage('consent.preferenceLoadError');
+          }
+        }
+      } else if (response.status !== 401) {
+        bannerError.textContent = getMessage('consent.preferenceLoadError');
+      }
+    } catch {
+      bannerError.textContent = getMessage('consent.preferenceLoadError');
+    }
     if (stored) {
       setPreferences(stored);
       launcher.hidden = false;

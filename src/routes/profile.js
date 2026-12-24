@@ -25,6 +25,8 @@ const profileSchema = z.object({
   country: z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/),
   institution: z.string().trim().max(160).optional().default(''),
   language: z.string().regex(/^[a-z]{2,3}(?:-[A-Z]{2})?$/),
+  region: z.string().trim().max(100).optional().default(''),
+  dataRegion: z.enum(['global', 'eu', 'uk', 'us', 'ca', 'ng', 'za', 'other']).optional().default('global'),
   units: z.enum(['metric', 'imperial'])
 });
 const requestSchema = z.object({

@@ -20,7 +20,7 @@ const askLimit = rateLimit({
   legacyHeaders: false
 });
 
-function createAskRouter({ authService, aiService }) {
+function createAskRouter({ authService, aiService, db }) {
   const router = express.Router();
   router.use(requireAuth(authService));
 
@@ -44,12 +44,24 @@ function createAskRouter({ authService, aiService }) {
     }
 
     try {
+      const profile = typeof authService.getProfile === 'function'
+        ? await authService.getProfile(req.auth.id)
+        : {};
+      const region = profile.region || profile.country || null;
       const result = await aiService.askClinicalAI({
         ...request.data,
         role: req.auth.role,
         userId: req.auth.id,
+        region,
         caseData: parsedCase.data
       });
+      if (db) {
+        await db.query(
+          `INSERT INTO audit_logs (actor_user_id, action, entity_type, entity_id, metadata)
+           VALUES ($1, 'sensitive_data_access', 'ai_session', $2, '{"operation":"clinical_reasoning"}'::jsonb)`,
+          [req.auth.id, result.sessionId]
+        );
+      }
       return res.json(result);
     } catch (error) {
       return next(error);

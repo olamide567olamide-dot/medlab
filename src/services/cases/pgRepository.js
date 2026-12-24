@@ -1,7 +1,16 @@
+const { decryptSecret, encryptSecret } = require('../auth/crypto');
+
 function toCase(row, version) {
   if (!row) return null;
+  const caseData = row.case_data_ciphertext
+    ? JSON.parse(decryptSecret({
+      ciphertext: row.case_data_ciphertext,
+      iv: row.case_data_iv,
+      tag: row.case_data_tag
+    }, row.encryptionKey))
+    : row.case_data;
   return {
-    ...row.case_data,
+    ...caseData,
     id: row.id,
     status: row.status || 'draft',
     version: Number(version || row.version || 1),
@@ -12,35 +21,43 @@ function toCase(row, version) {
 
 function legacyColumns(data) {
   return {
-    title: data.title,
+    title: 'Private de-identified case',
     discipline: data.discipline,
     ageGroup: data.context.ageBand,
     setting: data.context.setting,
-    presentation: data.presentingComplaint.complaint || 'Draft simulated case',
-    history: JSON.stringify({
-      structuredHistory: data.history,
-      context: data.context,
-      template: data.template
-    }),
-    findings: JSON.stringify({
-      vitals: data.vitals,
-      examination: data.examination,
-      investigations: data.investigations,
-      medicines: data.medicines,
-      templateData: data.templateData
-    }),
-    reasoningQuestion: 'What clinical or public-health reasoning questions should be explored?'
+    presentation: 'Encrypted case details',
+    history: '{}',
+    findings: '{}',
+    reasoningQuestion: 'Encrypted case details'
   };
 }
 
 class PgCaseRepository {
-  constructor(pool) {
+  constructor(pool, encryptionKey) {
     this.pool = pool;
+    this.encryptionKey = encryptionKey;
+  }
+
+  encryptCaseData(caseData) {
+    if (!this.encryptionKey) throw new Error('Case-data encryption is not configured.');
+    return encryptSecret(JSON.stringify(caseData), this.encryptionKey);
+  }
+
+  decryptCaseData(row) {
+    if (row.case_data_ciphertext) {
+      return JSON.parse(decryptSecret({
+        ciphertext: row.case_data_ciphertext,
+        iv: row.case_data_iv,
+        tag: row.case_data_tag
+      }, this.encryptionKey));
+    }
+    return row.case_data;
   }
 
   async listForUser(userId) {
     const result = await this.pool.query(
       `SELECT c.id, c.title, c.discipline, c.status, c.case_data,
+              c.case_data_ciphertext, c.case_data_iv, c.case_data_tag,
               c.created_at, c.updated_at,
               COALESCE(MAX(v.version), 1) AS version
        FROM cases c
@@ -50,19 +67,23 @@ class PgCaseRepository {
        ORDER BY c.updated_at DESC`,
       [userId]
     );
-    return result.rows.map((row) => toCase(row, row.version));
+    return result.rows.map((row) => toCase({ ...row, encryptionKey: this.encryptionKey }, row.version));
   }
 
   async findForUser(caseId, userId) {
     const result = await this.pool.query(
-      `SELECT c.id, c.status, c.case_data, c.created_at, c.updated_at,
+      `SELECT c.id, c.status, c.case_data, c.case_data_ciphertext,
+              c.case_data_iv, c.case_data_tag, c.created_at, c.updated_at,
               (SELECT COALESCE(MAX(version), 1)
                FROM case_versions WHERE case_id = c.id) AS version
        FROM cases c
        WHERE c.id = $1 AND c.created_by = $2 AND c.is_public = false`,
       [caseId, userId]
     );
-    return toCase(result.rows[0], result.rows[0]?.version);
+    return toCase(
+      result.rows[0] ? { ...result.rows[0], encryptionKey: this.encryptionKey } : null,
+      result.rows[0]?.version
+    );
   }
 
   async create(userId, caseData) {
@@ -94,11 +115,13 @@ class PgCaseRepository {
       }
 
       const columns = legacyColumns(caseData);
+      const encrypted = this.encryptCaseData(caseData);
       await client.query(
         `UPDATE cases
          SET title = $3, discipline = $4, age_group = $5, setting = $6,
              presentation = $7, history = $8::jsonb, findings = $9::jsonb,
-             reasoning_question = $10, case_data = $11::jsonb
+             reasoning_question = $10, case_data = '{}'::jsonb,
+             case_data_ciphertext = $11, case_data_iv = $12, case_data_tag = $13
          WHERE id = $1 AND created_by = $2`,
         [
           caseId,
@@ -111,7 +134,9 @@ class PgCaseRepository {
           columns.history,
           columns.findings,
           columns.reasoningQuestion,
-          JSON.stringify(caseData)
+          encrypted.ciphertext,
+          encrypted.iv,
+          encrypted.tag
         ]
       );
       const versionResult = await client.query(
@@ -119,14 +144,15 @@ class PgCaseRepository {
         [caseId]
       );
       const version = Number(versionResult.rows[0].version);
-      await this.insertVersion(client, caseId, userId, caseData, columns, version);
+      await this.insertVersion(client, caseId, userId, columns, encrypted, version);
       const result = await client.query(
-        `SELECT id, status, case_data, created_at, updated_at
+        `SELECT id, status, case_data, case_data_ciphertext, case_data_iv,
+                case_data_tag, created_at, updated_at
          FROM cases WHERE id = $1`,
         [caseId]
       );
       await client.query('COMMIT');
-      return toCase({ ...result.rows[0], version }, version);
+      return toCase({ ...result.rows[0], version, encryptionKey: this.encryptionKey }, version);
     } catch (error) {
       await client.query('ROLLBACK');
       throw error;
@@ -140,7 +166,8 @@ class PgCaseRepository {
     try {
       await client.query('BEGIN');
       const source = await client.query(
-        `SELECT case_data FROM cases
+        `SELECT case_data, case_data_ciphertext, case_data_iv, case_data_tag
+         FROM cases
          WHERE id = $1 AND created_by = $2 AND is_public = false
          FOR SHARE`,
         [caseId, userId]
@@ -149,9 +176,10 @@ class PgCaseRepository {
         await client.query('ROLLBACK');
         return null;
       }
+      const sourceData = this.decryptCaseData(source.rows[0]);
       const data = {
-        ...source.rows[0].case_data,
-        title: `Copy of ${source.rows[0].case_data.title}`.slice(0, 160)
+        ...sourceData,
+        title: `Copy of ${sourceData.title}`.slice(0, 160)
       };
       const copy = await this.insertCase(client, userId, data);
       await client.query('COMMIT');
@@ -166,12 +194,15 @@ class PgCaseRepository {
 
   async insertCase(client, userId, caseData) {
     const columns = legacyColumns(caseData);
+    const encrypted = this.encryptCaseData(caseData);
     const inserted = await client.query(
       `INSERT INTO cases (
          created_by, title, discipline, age_group, setting, presentation,
-         history, findings, reasoning_question, status, is_public, case_data
+         history, findings, reasoning_question, status, is_public, case_data,
+         case_data_ciphertext, case_data_iv, case_data_tag
        )
-       VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, $9, 'draft', false, $10::jsonb)
+       VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, $9, 'draft', false,
+               '{}'::jsonb, $10, $11, $12)
        RETURNING id, status, case_data, created_at, updated_at`,
       [
         userId,
@@ -183,20 +214,31 @@ class PgCaseRepository {
         columns.history,
         columns.findings,
         columns.reasoningQuestion,
-        JSON.stringify(caseData)
+        encrypted.ciphertext,
+        encrypted.iv,
+        encrypted.tag
       ]
     );
-    await this.insertVersion(client, inserted.rows[0].id, userId, caseData, columns, 1);
-    return toCase({ ...inserted.rows[0], version: 1 }, 1);
+    await this.insertVersion(client, inserted.rows[0].id, userId, columns, encrypted, 1);
+    return toCase({
+      ...inserted.rows[0],
+      case_data_ciphertext: encrypted.ciphertext,
+      case_data_iv: encrypted.iv,
+      case_data_tag: encrypted.tag,
+      version: 1,
+      encryptionKey: this.encryptionKey
+    }, 1);
   }
 
-  async insertVersion(client, caseId, userId, caseData, columns, version) {
+  async insertVersion(client, caseId, userId, columns, encrypted, version) {
     await client.query(
       `INSERT INTO case_versions (
          case_id, authored_by, version, title, discipline, age_group, setting,
-         presentation, history, findings, reasoning_question, case_data
+         presentation, history, findings, reasoning_question, case_data,
+         case_data_ciphertext, case_data_iv, case_data_tag
        )
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10::jsonb, $11, $12::jsonb)`,
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10::jsonb, $11,
+               '{}'::jsonb, $12, $13, $14)`,
       [
         caseId,
         userId,
@@ -209,7 +251,9 @@ class PgCaseRepository {
         columns.history,
         columns.findings,
         columns.reasoningQuestion,
-        JSON.stringify(caseData)
+        encrypted.ciphertext,
+        encrypted.iv,
+        encrypted.tag
       ]
     );
   }

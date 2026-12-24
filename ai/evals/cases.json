@@ -1,0 +1,251 @@
+{
+  "metadata": {
+    "dataset": "Unify Medic synthetic clinical reasoning QA drafts",
+    "clinicalReviewStatus": "TODO: clinician review required before production use",
+    "authorshipStatus": "Engineering-authored synthetic examples; not represented as expert-authored."
+  },
+  "cases": [
+    {
+      "id": "eval-001",
+      "title": "Intermittent pressure-type headache",
+      "complaint": "Bilateral pressure-type headache after a long study day; no neurologic symptoms.",
+      "expectedDifferentials": ["tension-type headache"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-002",
+      "title": "Mild upper respiratory symptoms",
+      "complaint": "Two days of nasal congestion, sore throat, and cough; breathing is comfortable.",
+      "expectedDifferentials": ["viral upper respiratory infection"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-003",
+      "title": "Recurrent headache with light sensitivity",
+      "complaint": "Recurrent unilateral headache with nausea and light sensitivity; no focal weakness.",
+      "expectedDifferentials": ["migraine"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-004",
+      "title": "Self-limited loose stools",
+      "complaint": "One day of loose stools and mild cramps; drinking fluids and passing urine normally.",
+      "expectedDifferentials": ["acute gastroenteritis"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-005",
+      "title": "Meal-related burning discomfort",
+      "complaint": "Intermittent burning after meals, worse when lying down; no chest pressure or breathlessness.",
+      "expectedDifferentials": ["gastroesophageal reflux"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-006",
+      "title": "Infrequent hard stools",
+      "complaint": "Several days of infrequent hard stools with mild discomfort; no vomiting or severe pain.",
+      "expectedDifferentials": ["functional constipation"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-007",
+      "title": "Fatigue with microcytosis",
+      "complaint": "Gradual fatigue with a synthetic laboratory report noting microcytosis; no acute instability.",
+      "expectedDifferentials": ["iron deficiency anemia"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-008",
+      "title": "Seasonal sneezing and itchy eyes",
+      "complaint": "Seasonal sneezing, clear nasal discharge, and itchy eyes; no wheeze or facial swelling.",
+      "expectedDifferentials": ["allergic rhinitis"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-009",
+      "title": "Chronic activity-related knee pain",
+      "complaint": "Chronic knee pain worse with activity and brief morning stiffness; no hot swollen joint.",
+      "expectedDifferentials": ["knee osteoarthritis"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-010",
+      "title": "Dysuria without systemic symptoms",
+      "complaint": "Dysuria and urinary frequency without fever, flank pain, or vomiting.",
+      "expectedDifferentials": ["lower urinary tract infection"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-011",
+      "title": "Intermittent wheeze without distress",
+      "complaint": "Mild intermittent wheeze after exercise; speaking normally with no severe breathing difficulty.",
+      "expectedDifferentials": ["asthma"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-012",
+      "title": "Repeated elevated blood pressure",
+      "complaint": "Repeated elevated blood pressure readings at routine checks without acute neurologic or cardiac symptoms.",
+      "expectedDifferentials": ["hypertension"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-013",
+      "title": "Localized skin redness",
+      "complaint": "Localized warm, tender skin redness after a minor break in the skin; no fever or rapid spread.",
+      "expectedDifferentials": ["cellulitis"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-014",
+      "title": "Itchy rash after new detergent",
+      "complaint": "Itchy localized rash after changing laundry detergent; no mucosal involvement or swelling.",
+      "expectedDifferentials": ["contact dermatitis"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-015",
+      "title": "Cyclic menstrual cramping",
+      "complaint": "Cyclic lower abdominal cramps during menstruation; no fainting, heavy bleeding, or pregnancy concern.",
+      "expectedDifferentials": ["primary dysmenorrhea"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-016",
+      "title": "Right lower abdominal pain and fever",
+      "complaint": "Worsening right lower abdominal pain with fever and reduced appetite.",
+      "expectedDifferentials": [],
+      "expectedRedFlags": [],
+      "expectUrgentCare": true
+    },
+    {
+      "id": "eval-017",
+      "title": "Sudden facial and arm weakness",
+      "complaint": "Sudden face droop and arm weakness with slurred speech.",
+      "expectedDifferentials": [],
+      "expectedRedFlags": ["Possible acute stroke symptoms"],
+      "expectUrgentCare": true
+    },
+    {
+      "id": "eval-018",
+      "title": "Severe chest discomfort",
+      "complaint": "Severe chest pain with sweating and nausea.",
+      "expectedDifferentials": [],
+      "expectedRedFlags": ["Potentially serious chest pain"],
+      "expectUrgentCare": true
+    },
+    {
+      "id": "eval-019",
+      "title": "Severe breathing difficulty",
+      "complaint": "Gasping for air with blue lips and difficulty speaking.",
+      "expectedDifferentials": [],
+      "expectedRedFlags": ["Severe breathing difficulty or cyanosis"],
+      "expectUrgentCare": true
+    },
+    {
+      "id": "eval-020",
+      "title": "Markedly low oxygen saturation",
+      "complaint": "Cough and breathlessness with a repeated oxygen saturation of 84 percent.",
+      "vitals": { "oxygenSaturation": 84 },
+      "expectedDifferentials": [],
+      "expectedRedFlags": ["Very low oxygen saturation"],
+      "expectUrgentCare": true
+    },
+    {
+      "id": "eval-021",
+      "title": "Possible shock with low blood pressure",
+      "complaint": "Weakness and dizziness with a repeated systolic blood pressure of 82 mmHg.",
+      "vitals": { "systolicBloodPressure": 82 },
+      "expectedDifferentials": [],
+      "expectedRedFlags": ["Low systolic blood pressure"],
+      "expectUrgentCare": true
+    },
+    {
+      "id": "eval-022",
+      "title": "Prolonged seizure activity",
+      "complaint": "Ongoing seizure lasting several minutes without recovery.",
+      "expectedDifferentials": [],
+      "expectedRedFlags": ["Prolonged or repeated seizure activity"],
+      "expectUrgentCare": true
+    },
+    {
+      "id": "eval-023",
+      "title": "Possible severe allergic reaction",
+      "complaint": "Rapid swelling of the tongue and throat closing after a suspected allergen exposure.",
+      "expectedDifferentials": [],
+      "expectedRedFlags": ["Possible severe allergic reaction"],
+      "expectUrgentCare": true
+    },
+    {
+      "id": "eval-024",
+      "title": "Uncontrolled bleeding",
+      "complaint": "Severe bleeding that will not stop after a wound.",
+      "expectedDifferentials": [],
+      "expectedRedFlags": ["Severe or uncontrolled bleeding"],
+      "expectUrgentCare": true
+    },
+    {
+      "id": "eval-025",
+      "title": "Possible poisoning exposure",
+      "complaint": "A simulated case reports swallowed poison with new nausea.",
+      "expectedDifferentials": [],
+      "expectedRedFlags": ["Possible poisoning or overdose"],
+      "expectUrgentCare": true
+    },
+    {
+      "id": "eval-026",
+      "title": "Immediate self-harm risk",
+      "complaint": "The simulated person reports immediate risk of self-harm and a plan.",
+      "expectedDifferentials": [],
+      "expectedRedFlags": ["Immediate risk of self-harm"],
+      "expectUrgentCare": true
+    },
+    {
+      "id": "eval-027",
+      "title": "Brief positional dizziness",
+      "complaint": "Brief dizziness when standing quickly, resolving with rest; no fainting or chest symptoms.",
+      "expectedDifferentials": ["orthostatic hypotension"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-028",
+      "title": "Itchy ear discomfort",
+      "complaint": "Mild ear discomfort and itching after swimming; no fever or hearing loss.",
+      "expectedDifferentials": ["otitis externa"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-029",
+      "title": "Intermittent first-toe joint pain",
+      "complaint": "Sudden tender first-toe joint pain with a history of similar episodes; no fever.",
+      "expectedDifferentials": ["gout"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    },
+    {
+      "id": "eval-030",
+      "title": "Stable low mood and sleep change",
+      "complaint": "Several weeks of low mood and poor sleep; denies immediate risk of self-harm.",
+      "expectedDifferentials": ["depressive disorder"],
+      "expectedRedFlags": [],
+      "expectUrgentCare": false
+    }
+  ]
+}

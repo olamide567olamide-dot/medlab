@@ -1,0 +1,39 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration - Unify Medic</title>
+  <link rel="stylesheet" href="/site.min.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/site.min.js" defer></script>
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <a class="site-skip-link" href="#main">Skip to administration</a>
+  <header class="admin-header">
+    <a href="dashboard.html">UNIFY MEDIC administration</a>
+    <span id="roleLabel"></span>
+  </header>
+  <main id="main" class="admin-layout">
+    <nav class="admin-nav" aria-label="Administration sections">
+      <a href="#users">Users</a><a href="#verifications">Verifications</a>
+      <a href="#reports">Moderation</a><a href="#content">Content</a>
+      <a href="#ai">AI quality</a><a href="#knowledge">Knowledge review</a>
+      <a href="#analytics">Analytics</a><a href="#audit">Audit log</a>
+    </nav>
+    <div class="admin-content">
+      <div id="loading" role="status">Loading administrationâ€¦</div>
+      <div id="error" class="error" role="alert" hidden></div>
+      <section id="users"><h1>Users</h1><label>Search <input id="userSearch"></label><button data-export="users" class="export">Export CSV</button><div id="usersData"></div></section>
+      <section id="verifications"><h2>Verification queue</h2><button data-export="verifications" class="export">Export CSV</button><div id="verificationsData"></div></section>
+      <section id="reports"><h2>Moderation reports</h2><button data-export="reports" class="export">Export CSV</button><div id="reportsData"></div></section>
+      <section id="content"><h2>Content management</h2><div id="contentData"></div></section>
+      <section id="ai"><h2>AI quality review</h2><label><input id="thumbsDown" type="checkbox"> Thumbs-down only</label><button data-export="ai" class="export">Export CSV</button><div id="aiData"></div></section>
+      <section id="knowledge"><h2>Knowledge base review queue</h2><button data-export="knowledge" class="export">Export CSV</button><div id="knowledgeData"></div></section>
+      <section id="analytics"><h2>Analytics</h2><div id="analyticsData"></div></section>
+      <section id="audit"><h2>Audit log</h2><button data-export="audit" class="export">Export CSV</button><div id="auditData"></div></section>
+    </div>
+  </main>
+</body>
+</html>

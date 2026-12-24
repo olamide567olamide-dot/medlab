@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Unify Medic Disease Diagnosis Assistant</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D5A76'/%3E%3Cpath d='M19 15v19a13 13 0 0 0 26 0V15' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M32 24v14M25 31h14' stroke='%23E8896B' stroke-width='4.6' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/site.min.css">
   <link rel="stylesheet" href="/case-builder.css">
-  <script src="/site.js" defer></script>
+  <script src="/site.min.js" defer></script>
   <script src="/case-builder.js" defer></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -163,7 +163,7 @@
 
 /* Optional: Add icon */
 .cta-button::before {
-    content: '←';
+    content: 'â†';
     font-size: 1.1rem;
     transition: transform 0.3s ease;
 }
@@ -470,7 +470,7 @@
     </nav>
     <main>
       <div id="homePage" class="page active">
-        <section class="hero"><div class="hero-inner"><div class="hero-copy"><span class="eyebrow">Clinical learning, made clearer</span><h1>Understand symptoms. Build clinical confidence.</h1><p>Use structured patient assessment and symptom-overlap reasoning as an educational reference for your next clinical learning session.</p><div class="hero-actions"><button class="btn btn-primary" type="button" onclick="goToPage('assessmentPage')">Start New Assessment</button><button class="btn btn-ghost" type="button" onclick="goToPage('libraryPage')">Browse Disease Library</button><button class="btn btn-ghost" type="button" onclick="window.location.href='dashboard.html'">← Back to Dashboard</button></div><div class="stat-row"><span class="stat-chip"><strong id="diseaseCount">0</strong> diseases</span><span class="stat-chip"><strong id="categoryCount">0</strong> categories</span><span class="stat-chip"><strong>AI-assisted</strong> symptom-overlap engine</span></div></div></div></section>
+        <section class="hero"><div class="hero-inner"><div class="hero-copy"><span class="eyebrow">Clinical learning, made clearer</span><h1>Understand symptoms. Build clinical confidence.</h1><p>Use structured patient assessment and symptom-overlap reasoning as an educational reference for your next clinical learning session.</p><div class="hero-actions"><button class="btn btn-primary" type="button" onclick="goToPage('assessmentPage')">Start New Assessment</button><button class="btn btn-ghost" type="button" onclick="goToPage('libraryPage')">Browse Disease Library</button><button class="btn btn-ghost" type="button" onclick="window.location.href='dashboard.html'">â† Back to Dashboard</button></div><div class="stat-row"><span class="stat-chip"><strong id="diseaseCount">0</strong> diseases</span><span class="stat-chip"><strong id="categoryCount">0</strong> categories</span><span class="stat-chip"><strong>AI-assisted</strong> symptom-overlap engine</span></div></div></div></section>
         <section class="section"><div class="section-inner"><h2 class="section-heading"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>How it works</h2><div class="steps"><article class="step-card"><span class="step-number">01</span><h3>Describe the case</h3><p>Share patient context and presenting symptoms in a structured form.</p></article><article class="step-card"><span class="step-number">02</span><h3>Review overlap</h3><p>Compare reported symptoms with the embedded educational disease reference.</p></article><article class="step-card"><span class="step-number">03</span><h3>Study the detail</h3><p>Open matched conditions for causes, symptoms, first aid and treatment context.</p></article></div><div class="feature-pills"><span class="pill">Educational reference tool</span><span class="pill">Not a substitute for care</span><span class="pill">Red-flag aware</span></div><div class="cta-card"><div><h3>Explore the reference library</h3><p>Search conditions by name, symptom, category and typical severity.</p></div><button class="btn btn-primary" type="button" onclick="goToPage('libraryPage')">Open Disease Library</button></div></div></section>
       </div>
       <div id="assessmentPage" class="page">
@@ -533,7 +533,7 @@
             <section class="case-step card-section" data-step="2" hidden>
               <h2 data-i18n="caseBuilder.steps.vitals">Vitals</h2>
               <div class="form-grid">
-                <div class="field"><label for="temperatureValue" data-i18n="caseBuilder.temperature">Temperature</label><div class="unit-input"><input type="number" id="temperatureValue" min="-58" max="140" step="0.1"><select id="temperatureUnit" aria-label="Temperature unit" data-i18n-aria-label="caseBuilder.temperatureUnit"><option value="C">°C</option><option value="F">°F</option></select></div></div>
+                <div class="field"><label for="temperatureValue" data-i18n="caseBuilder.temperature">Temperature</label><div class="unit-input"><input type="number" id="temperatureValue" min="-58" max="140" step="0.1"><select id="temperatureUnit" aria-label="Temperature unit" data-i18n-aria-label="caseBuilder.temperatureUnit"><option value="C">Â°C</option><option value="F">Â°F</option></select></div></div>
                 <div class="field"><label for="weightValue" data-i18n="caseBuilder.weight">Weight</label><div class="unit-input"><input type="number" id="weightValue" min="0.1" max="2204.62" step="0.1"><select id="weightUnit" aria-label="Weight unit" data-i18n-aria-label="caseBuilder.weightUnit"><option value="kg">kg</option><option value="lb">lb</option></select></div></div>
                 <div class="field"><label for="systolicBloodPressure" data-i18n="caseBuilder.systolic">Systolic blood pressure (mmHg)</label><input type="number" id="systolicBloodPressure" min="40" max="300"></div>
                 <div class="field"><label for="diastolicBloodPressure" data-i18n="caseBuilder.diastolic">Diastolic blood pressure (mmHg)</label><input type="number" id="diastolicBloodPressure" min="20" max="200"></div>
@@ -568,7 +568,7 @@
             <section class="case-step card-section" data-step="6" hidden>
               <h2 data-i18n="caseBuilder.steps.context">Context</h2>
               <div class="form-grid">
-                <div class="field"><label for="ageBand" data-i18n="caseBuilder.ageBand">Age band (not exact age)</label><select id="ageBand"><option value="not_specified">Not specified</option><option value="0_28_days">0–28 days</option><option value="1_12_months">1–12 months</option><option value="1_4_years">1–4 years</option><option value="5_12_years">5–12 years</option><option value="13_17_years">13–17 years</option><option value="18_64_years">18–64 years</option><option value="65_plus">65 years or older</option></select></div>
+                <div class="field"><label for="ageBand" data-i18n="caseBuilder.ageBand">Age band (not exact age)</label><select id="ageBand"><option value="not_specified">Not specified</option><option value="0_28_days">0â€“28 days</option><option value="1_12_months">1â€“12 months</option><option value="1_4_years">1â€“4 years</option><option value="5_12_years">5â€“12 years</option><option value="13_17_years">13â€“17 years</option><option value="18_64_years">18â€“64 years</option><option value="65_plus">65 years or older</option></select></div>
                 <div class="field"><label for="caseSex" data-i18n="caseBuilder.sex">Sex</label><select id="caseSex"><option value="not_specified">Not specified</option><option value="female">Female</option><option value="male">Male</option><option value="intersex">Intersex</option><option value="other">Other</option></select></div>
                 <div class="field"><label for="pregnancyStatus" data-i18n="caseBuilder.pregnancyStatus">Pregnancy status</label><select id="pregnancyStatus"><option value="not_specified">Not specified</option><option value="not_applicable">Not applicable</option><option value="pregnant">Pregnant</option><option value="not_pregnant">Not pregnant</option><option value="unknown">Unknown</option></select></div>
                 <div class="field"><label for="caseSetting" data-i18n="caseBuilder.setting">Setting</label><select id="caseSetting"><option value="not_specified">Not specified</option><option value="community">Community</option><option value="primary_care">Primary care</option><option value="outpatient">Outpatient</option><option value="hospital">Hospital</option><option value="emergency_department">Emergency department</option><option value="laboratory">Laboratory</option><option value="public_health">Public health</option><option value="other">Other</option></select></div>
@@ -671,7 +671,7 @@
         "Abnormal electrical activity in the brain"
       ],
       "symptoms": [
-        "Brief staring spells lasting 5–10 seconds",
+        "Brief staring spells lasting 5â€“10 seconds",
         "Subtle eye fluttering or lip smacking",
         "Sudden loss of awareness without falling"
       ],
@@ -911,7 +911,7 @@
       "image": "https://source.unsplash.com/400x300/?respiratory-distress"
     },
     {
-      "name": "Addison’s disease",
+      "name": "Addisonâ€™s disease",
       "category": "Endocrine",
       "causes": [
         "Autoimmune destruction of adrenal glands",
@@ -925,7 +925,7 @@
         "Low blood pressure",
         "Salt craving"
       ],
-      "description": "Addison’s disease is primary adrenal insufficiency resulting in inadequate production of cortisol and aldosterone.",
+      "description": "Addisonâ€™s disease is primary adrenal insufficiency resulting in inadequate production of cortisol and aldosterone.",
       "first_aid": [
         "In adrenal crisis: administer hydrocortisone if available and seek emergency care"
       ],
@@ -971,7 +971,7 @@
       "image": "https://source.unsplash.com/400x300/?adhd"
     },
     {
-      "name": "Adult-onset Still’s disease",
+      "name": "Adult-onset Stillâ€™s disease",
       "category": "Autoimmune/Rheumatological",
       "causes": [
         "Unknown; possible autoinflammatory mechanisms"
@@ -982,7 +982,7 @@
         "Joint pain and swelling",
         "Sore throat"
       ],
-      "description": "Adult-onset Still’s disease is a rare systemic inflammatory disorder resembling systemic juvenile idiopathic arthritis.",
+      "description": "Adult-onset Stillâ€™s disease is a rare systemic inflammatory disorder resembling systemic juvenile idiopathic arthritis.",
       "first_aid": [
         "Symptomatic relief with rest and antipyretics"
       ],
@@ -1201,7 +1201,7 @@
       "image": "https://source.unsplash.com/400x300/?alopecia"
     },
     {
-      "name": "Alzheimer’s disease",
+      "name": "Alzheimerâ€™s disease",
       "category": "Neurological",
       "causes": [
         "Accumulation of amyloid plaques and tau tangles",
@@ -1214,7 +1214,7 @@
         "Difficulty with language and problem-solving",
         "Behavioral changes"
       ],
-      "description": "Alzheimer’s disease is the most common cause of dementia, involving progressive neurodegeneration and cognitive decline.",
+      "description": "Alzheimerâ€™s disease is the most common cause of dementia, involving progressive neurodegeneration and cognitive decline.",
       "first_aid": [
         "Ensure safety in the environment to prevent wandering or falls"
       ],
@@ -1243,7 +1243,7 @@
         "Twitching (fasciculations)",
         "Difficulty speaking, swallowing, and breathing"
       ],
-      "description": "Amyotrophic lateral sclerosis (ALS), also known as Lou Gehrig’s disease, is a progressive neurodegenerative disorder affecting motor neurons.",
+      "description": "Amyotrophic lateral sclerosis (ALS), also known as Lou Gehrigâ€™s disease, is a progressive neurodegenerative disorder affecting motor neurons.",
       "first_aid": [
         "Assist with mobility and communication devices as needed"
       ],
@@ -1484,7 +1484,7 @@
         "Genetic and environmental factors (e.g., childhood trauma)"
       ],
       "symptoms": [
-        "Disregard for others’ rights",
+        "Disregard for othersâ€™ rights",
         "Deceitfulness and impulsivity",
         "Lack of remorse",
         "Irresponsibility"
@@ -1900,7 +1900,7 @@
       "image": "https://source.unsplash.com/400x300/?atherosclerosis"
     },
     {
-      "name": "Athlete’s foot",
+      "name": "Athleteâ€™s foot",
       "category": "Dermatological/Infectious",
       "causes": [
         "Fungal infection (dermatophytes)"
@@ -1909,7 +1909,7 @@
         "Itching, burning, and cracking between toes",
         "Scaling or blistering"
       ],
-      "description": "Athlete’s foot (tinea pedis) is a contagious fungal infection of the skin on the feet.",
+      "description": "Athleteâ€™s foot (tinea pedis) is a contagious fungal infection of the skin on the feet.",
       "first_aid": [
         "Keep feet dry and clean",
         "Wear breathable footwear"
@@ -2056,7 +2056,7 @@
       "name": "Autoimmune thyroiditis",
       "category": "Endocrine/Autoimmune",
       "causes": [
-        "Autoimmune destruction of thyroid tissue (Hashimoto’s thyroiditis)"
+        "Autoimmune destruction of thyroid tissue (Hashimotoâ€™s thyroiditis)"
       ],
       "symptoms": [
         "Hypothyroidism symptoms (fatigue, weight gain, cold intolerance)"
@@ -2195,7 +2195,7 @@
       "image": "https://source.unsplash.com/400x300/?muscular-dystrophy"
     },
     {
-      "name": "Behçet’s disease",
+      "name": "BehÃ§etâ€™s disease",
       "category": "Autoimmune/Vasculitis",
       "causes": [
         "Genetic predisposition (e.g., HLA-B51) combined with environmental triggers",
@@ -2207,7 +2207,7 @@
         "Skin lesions (e.g., erythema nodosum)",
         "Joint pain and arthritis"
       ],
-      "description": "Behçet’s disease is a chronic multisystem vasculitis causing recurrent inflammation of blood vessels, potentially affecting eyes, skin, joints, and internal organs.",
+      "description": "BehÃ§etâ€™s disease is a chronic multisystem vasculitis causing recurrent inflammation of blood vessels, potentially affecting eyes, skin, joints, and internal organs.",
       "first_aid": [
         "Symptomatic relief for ulcers and pain"
       ],
@@ -2224,7 +2224,7 @@
       "image": "https://source.unsplash.com/400x300/?behcets-disease"
     },
     {
-      "name": "Bell’s palsy",
+      "name": "Bellâ€™s palsy",
       "category": "Neurological",
       "causes": [
         "Inflammation and swelling of the facial nerve (cranial nerve VII)",
@@ -2236,7 +2236,7 @@
         "Difficulty closing one eye",
         "Altered taste or increased tearing"
       ],
-      "description": "Bell’s palsy is an acute peripheral facial nerve palsy causing temporary weakness or paralysis on one side of the face, typically resolving within weeks to months.",
+      "description": "Bellâ€™s palsy is an acute peripheral facial nerve palsy causing temporary weakness or paralysis on one side of the face, typically resolving within weeks to months.",
       "first_aid": [
         "Eye protection with lubricating drops or patching if unable to close the eye"
       ],
@@ -2333,7 +2333,7 @@
       "image": "https://source.unsplash.com/400x300/?bipolar-disorder"
     },
     {
-      "name": "Bird fancier’s lung",
+      "name": "Bird fancierâ€™s lung",
       "category": "Respiratory/Immunological",
       "causes": [
         "Hypersensitivity reaction to inhaled avian proteins from bird droppings or feathers"
@@ -2343,7 +2343,7 @@
         "Fatigue and weight loss in chronic cases",
         "Progressive dyspnea"
       ],
-      "description": "Bird fancier’s lung is a form of hypersensitivity pneumonitis caused by repeated inhalation of avian antigens, leading to lung inflammation and potential fibrosis.",
+      "description": "Bird fancierâ€™s lung is a form of hypersensitivity pneumonitis caused by repeated inhalation of avian antigens, leading to lung inflammation and potential fibrosis.",
       "first_aid": [
         "Immediate removal from exposure to birds and antigens"
       ],
@@ -3055,7 +3055,7 @@
         "Rapid breathing and confusion",
         "Oliguria (reduced urine output)"
       ],
-      "description": "Cardiogenic shock is a critical condition in which the heart fails to pump sufficient blood to meet the body’s needs, leading to organ hypoperfusion.",
+      "description": "Cardiogenic shock is a critical condition in which the heart fails to pump sufficient blood to meet the bodyâ€™s needs, leading to organ hypoperfusion.",
       "first_aid": [
         "Call emergency services immediately",
         "Keep the person lying down with legs elevated if tolerated",
@@ -3493,7 +3493,7 @@
       "image": "https://source.unsplash.com/400x300/?concussion"
     },
     {
-      "name": "Crohn’s disease",
+      "name": "Crohnâ€™s disease",
       "category": "Gastrointestinal/Autoimmune",
       "causes": [
         "Immune-mediated chronic inflammation with genetic and environmental contributions"
@@ -3503,7 +3503,7 @@
         "Weight loss and fatigue",
         "Fistulas or strictures in advanced cases"
       ],
-      "description": "Crohn’s disease is a type of inflammatory bowel disease that can affect any part of the gastrointestinal tract, causing transmural inflammation.",
+      "description": "Crohnâ€™s disease is a type of inflammatory bowel disease that can affect any part of the gastrointestinal tract, causing transmural inflammation.",
       "first_aid": [
         "Hydration and symptom relief during flares"
       ],
@@ -3521,7 +3521,7 @@
       "image": "https://source.unsplash.com/400x300/?crohns-disease"
     },
     {
-      "name": "Cushing’s syndrome",
+      "name": "Cushingâ€™s syndrome",
       "category": "Endocrine",
       "causes": [
         "Prolonged high cortisol levels from exogenous steroids or endogenous overproduction (pituitary adenoma or adrenal tumor)"
@@ -3532,7 +3532,7 @@
         "Hypertension and easy bruising",
         "Muscle weakness"
       ],
-      "description": "Cushing’s syndrome results from excessive glucocorticoid exposure, leading to characteristic metabolic and physical changes.",
+      "description": "Cushingâ€™s syndrome results from excessive glucocorticoid exposure, leading to characteristic metabolic and physical changes.",
       "first_aid": [
         "Not typically applicable"
       ],
@@ -3695,7 +3695,7 @@
         "Anticoagulants (e.g., heparin, low-molecular-weight heparin, direct oral anticoagulants such as rivaroxaban)"
       ],
       "treatment": [
-        "Anticoagulation therapy for 3–6 months or longer",
+        "Anticoagulation therapy for 3â€“6 months or longer",
         "Compression stockings",
         "Thrombolysis or thrombectomy in severe cases"
       ],
@@ -3732,7 +3732,7 @@
       "name": "Dementia",
       "category": "Neurological",
       "causes": [
-        "Neurodegenerative processes (e.g., Alzheimer’s disease, vascular dementia, Lewy body dementia)",
+        "Neurodegenerative processes (e.g., Alzheimerâ€™s disease, vascular dementia, Lewy body dementia)",
         "Multiple strokes or chronic conditions"
       ],
       "symptoms": [
@@ -3847,7 +3847,7 @@
       ],
       "symptoms": [
         "Muscle weakness (proximal)",
-        "Characteristic skin rash (heliotrope rash, Gottron’s papules)",
+        "Characteristic skin rash (heliotrope rash, Gottronâ€™s papules)",
         "Fatigue and difficulty swallowing"
       ],
       "description": "Dermatomyositis is an idiopathic inflammatory myopathy featuring muscle inflammation and distinctive skin manifestations.",
@@ -4007,7 +4007,7 @@
         "Peripheral edema",
         "Palpitations or arrhythmias"
       ],
-      "description": "Dilated cardiomyopathy involves enlargement and weakening of the heart’s ventricles, impairing pumping ability and often leading to heart failure.",
+      "description": "Dilated cardiomyopathy involves enlargement and weakening of the heartâ€™s ventricles, impairing pumping ability and often leading to heart failure.",
       "first_aid": [
         "Rest and seek medical attention for worsening symptoms"
       ],
@@ -4260,7 +4260,7 @@
       "symptoms": [
         "Progressive muscle weakness starting in early childhood",
         "Difficulty walking and frequent falls",
-        "Gowers’ sign and calf pseudohypertrophy"
+        "Gowersâ€™ sign and calf pseudohypertrophy"
       ],
       "description": "Duchenne muscular dystrophy is a severe progressive neuromuscular disorder caused by absence of dystrophin, leading to muscle degeneration and early loss of ambulation.",
       "first_aid": [
@@ -4285,7 +4285,7 @@
       ],
       "symptoms": [
         "Early: nausea, bloating, diarrhea, dizziness shortly after eating",
-        "Late: hypoglycemia with sweating and weakness 1–3 hours after meals"
+        "Late: hypoglycemia with sweating and weakness 1â€“3 hours after meals"
       ],
       "description": "Dumping syndrome occurs when food, especially sugar, moves too quickly from the stomach to the small intestine, causing osmotic and hormonal effects.",
       "first_aid": [
@@ -4737,7 +4737,7 @@
       "name": "Esophageal cancer",
       "category": "Oncological",
       "causes": [
-        "Chronic gastroesophageal reflux disease, smoking, alcohol use, or Barrett’s esophagus"
+        "Chronic gastroesophageal reflux disease, smoking, alcohol use, or Barrettâ€™s esophagus"
       ],
       "symptoms": [
         "Progressive dysphagia",
@@ -4815,17 +4815,17 @@
       "image": "https://source.unsplash.com/400x300/?fanconi-anemia"
     },
     {
-      "name": "Farmer’s lung",
+      "name": "Farmerâ€™s lung",
       "category": "Respiratory/Immunological",
       "causes": [
         "Hypersensitivity reaction to inhaled mold spores or thermophilic bacteria from moldy hay, grain, or crops"
       ],
       "symptoms": [
-        "Cough, shortness of breath, and fever occurring 4–8 hours after exposure",
+        "Cough, shortness of breath, and fever occurring 4â€“8 hours after exposure",
         "Fatigue, chills, and chest tightness",
         "Chronic form may lead to progressive dyspnea and weight loss"
       ],
-      "description": "Farmer’s lung is a type of hypersensitivity pneumonitis caused by repeated inhalation of organic dust containing mold or bacterial antigens, leading to lung inflammation.",
+      "description": "Farmerâ€™s lung is a type of hypersensitivity pneumonitis caused by repeated inhalation of organic dust containing mold or bacterial antigens, leading to lung inflammation.",
       "first_aid": [
         "Remove from exposure source immediately",
         "Rest and seek medical care for breathing difficulty"
@@ -5223,7 +5223,7 @@
       "symptoms": [
         "Itching, redness, scaling, or discharge depending on site (skin, nails, mucous membranes)"
       ],
-      "description": "Fungal infections range from superficial (e.g., athlete’s foot, thrush) to systemic in immunocompromised individuals.",
+      "description": "Fungal infections range from superficial (e.g., athleteâ€™s foot, thrush) to systemic in immunocompromised individuals.",
       "first_aid": [
         "Keep affected areas clean and dry"
       ],
@@ -5508,7 +5508,7 @@
       "name": "Goiter",
       "category": "Endocrine",
       "causes": [
-        "Iodine deficiency, autoimmune thyroiditis (Hashimoto’s), or Graves’ disease"
+        "Iodine deficiency, autoimmune thyroiditis (Hashimotoâ€™s), or Gravesâ€™ disease"
       ],
       "symptoms": [
         "Visible or palpable neck swelling",
@@ -5643,7 +5643,7 @@
         "Upper and lower respiratory tract involvement (sinusitis, lung nodules, hemoptysis)",
         "Glomerulonephritis and systemic symptoms"
       ],
-      "description": "Granulomatosis with polyangiitis (formerly Wegener’s granulomatosis) is a necrotizing vasculitis affecting small vessels, commonly involving the respiratory tract and kidneys.",
+      "description": "Granulomatosis with polyangiitis (formerly Wegenerâ€™s granulomatosis) is a necrotizing vasculitis affecting small vessels, commonly involving the respiratory tract and kidneys.",
       "first_aid": [
         "Seek urgent care for respiratory or renal symptoms"
       ],
@@ -5658,16 +5658,16 @@
       "image": "https://source.unsplash.com/400x300/?granulomatosis-with-polyangiitis"
     },
     {
-      "name": "Graves’ ophthalmopathy",
+      "name": "Gravesâ€™ ophthalmopathy",
       "category": "Endocrine/Ophthalmological",
       "causes": [
-        "Autoimmune inflammation associated with Graves’ disease (hyperthyroidism)"
+        "Autoimmune inflammation associated with Gravesâ€™ disease (hyperthyroidism)"
       ],
       "symptoms": [
         "Proptosis (bulging eyes), eyelid retraction, and diplopia",
         "Eye irritation, redness, or vision changes"
       ],
-      "description": "Graves’ ophthalmopathy is an autoimmune orbital disorder often occurring in patients with Graves’ disease, causing inflammation and swelling of eye tissues.",
+      "description": "Gravesâ€™ ophthalmopathy is an autoimmune orbital disorder often occurring in patients with Gravesâ€™ disease, causing inflammation and swelling of eye tissues.",
       "first_aid": [
         "Eye lubrication and protection from light"
       ],
@@ -5709,7 +5709,7 @@
       "image": "https://source.unsplash.com/400x300/?growth-hormone-deficiency"
     },
     {
-      "name": "Guillain-Barré syndrome",
+      "name": "Guillain-BarrÃ© syndrome",
       "category": "Neurological",
       "causes": [
         "Autoimmune attack on peripheral nerves, often triggered by infection (e.g., Campylobacter, viral illnesses)"
@@ -5719,7 +5719,7 @@
         "Tingling or numbness, areflexia",
         "Respiratory failure in severe cases"
       ],
-      "description": "Guillain-Barré syndrome is an acute inflammatory demyelinating polyneuropathy causing rapid-onset muscle weakness that can progress to paralysis.",
+      "description": "Guillain-BarrÃ© syndrome is an acute inflammatory demyelinating polyneuropathy causing rapid-onset muscle weakness that can progress to paralysis.",
       "first_aid": [
         "Monitor breathing and seek emergency care for progressive weakness"
       ],
@@ -5814,7 +5814,7 @@
       "name": "Hashimoto encephalopathy",
       "category": "Neurological/Autoimmune",
       "causes": [
-        "Autoimmune inflammation associated with Hashimoto’s thyroiditis"
+        "Autoimmune inflammation associated with Hashimotoâ€™s thyroiditis"
       ],
       "symptoms": [
         "Cognitive impairment, confusion, seizures, or stroke-like episodes",
@@ -5872,7 +5872,7 @@
         "Shortness of breath on exertion or lying flat",
         "Fatigue, leg swelling (edema), and rapid weight gain"
       ],
-      "description": "Heart failure is a clinical syndrome in which the heart cannot pump blood effectively to meet the body’s needs, leading to fluid retention and reduced organ perfusion.",
+      "description": "Heart failure is a clinical syndrome in which the heart cannot pump blood effectively to meet the bodyâ€™s needs, leading to fluid retention and reduced organ perfusion.",
       "first_aid": [
         "Sit upright and rest; seek urgent care for worsening symptoms"
       ],
@@ -6063,7 +6063,7 @@
       "image": "https://source.unsplash.com/400x300/?hemorrhoids"
     },
     {
-      "name": "Henoch-Schönlein purpura",
+      "name": "Henoch-SchÃ¶nlein purpura",
       "category": "Rheumatological/Vasculitis",
       "causes": [
         "Immune complex-mediated small-vessel vasculitis, often following upper respiratory infection"
@@ -6072,7 +6072,7 @@
         "Palpable purpuric rash on legs and buttocks",
         "Joint pain, abdominal pain, and renal involvement (hematuria)"
       ],
-      "description": "Henoch-Schönlein purpura is the most common vasculitis in children, characterized by IgA deposition in small vessels.",
+      "description": "Henoch-SchÃ¶nlein purpura is the most common vasculitis in children, characterized by IgA deposition in small vessels.",
       "first_aid": [
         "Rest and supportive care for joint or abdominal pain"
       ],
@@ -6180,7 +6180,7 @@
         "Direct-acting antivirals (e.g., sofosbuvir-based regimens)"
       ],
       "treatment": [
-        "Curative antiviral therapy (usually 8–12 weeks)",
+        "Curative antiviral therapy (usually 8â€“12 weeks)",
         "Regular liver function and fibrosis monitoring"
       ],
       "severity": "high",
@@ -6467,7 +6467,7 @@
       "image": "https://source.unsplash.com/400x300/?hormonal-imbalance"
     },
     {
-      "name": "Huntington’s disease",
+      "name": "Huntingtonâ€™s disease",
       "category": "Neurological/Genetic",
       "causes": [
         "Autosomal dominant mutation in the HTT gene causing expanded CAG repeats and toxic huntingtin protein accumulation"
@@ -6477,7 +6477,7 @@
         "Progressive cognitive decline and psychiatric symptoms (depression, irritability)",
         "Difficulty with coordination, swallowing, and speech"
       ],
-      "description": "Huntington’s disease is a progressive neurodegenerative disorder caused by a genetic mutation that leads to neuronal death, primarily in the basal ganglia, resulting in motor, cognitive, and psychiatric deterioration.",
+      "description": "Huntingtonâ€™s disease is a progressive neurodegenerative disorder caused by a genetic mutation that leads to neuronal death, primarily in the basal ganglia, resulting in motor, cognitive, and psychiatric deterioration.",
       "first_aid": [
         "Safety measures to prevent falls or injury from chorea"
       ],
@@ -6503,7 +6503,7 @@
         "Headache, nausea, vomiting, and altered mental status",
         "Enlarged head in infants, gait instability, or urinary incontinence in adults"
       ],
-      "description": "Hydrocephalus is the abnormal accumulation of cerebrospinal fluid within the brain’s ventricles, causing increased intracranial pressure and potential brain damage if untreated.",
+      "description": "Hydrocephalus is the abnormal accumulation of cerebrospinal fluid within the brainâ€™s ventricles, causing increased intracranial pressure and potential brain damage if untreated.",
       "first_aid": [
         "Seek immediate medical evaluation for signs of raised intracranial pressure"
       ],
@@ -6646,7 +6646,7 @@
         "Repeated inhalation of organic antigens (e.g., mold, bird proteins, or agricultural dusts)"
       ],
       "symptoms": [
-        "Acute: flu-like symptoms with cough and dyspnea 4–8 hours after exposure",
+        "Acute: flu-like symptoms with cough and dyspnea 4â€“8 hours after exposure",
         "Chronic: progressive shortness of breath and fatigue"
       ],
       "description": "Hypersensitivity pneumonitis is an immune-mediated interstitial lung disease triggered by inhaled antigens, which can progress to fibrosis if antigen exposure continues.",
@@ -6668,7 +6668,7 @@
       "name": "Hypersensitivity reactions",
       "category": "Immunological",
       "causes": [
-        "Immune-mediated responses to allergens, medications, or other triggers (types I–IV hypersensitivity)"
+        "Immune-mediated responses to allergens, medications, or other triggers (types Iâ€“IV hypersensitivity)"
       ],
       "symptoms": [
         "Vary by type: urticaria and anaphylaxis (type I), cytopenias (type II), serum sickness (type III), or delayed rashes (type IV)"
@@ -6740,7 +6740,7 @@
       "name": "Hyperthyroidism",
       "category": "Endocrine",
       "causes": [
-        "Graves’ disease (autoimmune), toxic nodular goiter, or thyroiditis"
+        "Gravesâ€™ disease (autoimmune), toxic nodular goiter, or thyroiditis"
       ],
       "symptoms": [
         "Weight loss despite increased appetite, heat intolerance, tremors, and palpitations",
@@ -6848,7 +6848,7 @@
       ],
       "description": "Hypoglycemia is abnormally low blood glucose that deprives the brain and body of energy, most commonly occurring in treated diabetes but also from other causes.",
       "first_aid": [
-        "Administer fast-acting carbohydrates (15–20 g) if conscious; glucagon if unconscious"
+        "Administer fast-acting carbohydrates (15â€“20 g) if conscious; glucagon if unconscious"
       ],
       "drugs": [
         "Glucagon for severe episodes"
@@ -6937,7 +6937,7 @@
       "name": "Hypothyroidism",
       "category": "Endocrine",
       "causes": [
-        "Autoimmune thyroiditis (Hashimoto’s), iodine deficiency, or post-surgical/radiation damage"
+        "Autoimmune thyroiditis (Hashimotoâ€™s), iodine deficiency, or post-surgical/radiation damage"
       ],
       "symptoms": [
         "Fatigue, weight gain, cold intolerance, constipation, and dry skin",
@@ -7045,7 +7045,7 @@
         "Recurrent gross hematuria, especially after upper respiratory infections",
         "Microscopic hematuria, proteinuria, and progressive renal impairment"
       ],
-      "description": "IgA nephropathy (Berger’s disease) is the most common primary glomerulonephritis worldwide, characterized by IgA deposits in the mesangium that can lead to chronic kidney disease.",
+      "description": "IgA nephropathy (Bergerâ€™s disease) is the most common primary glomerulonephritis worldwide, characterized by IgA deposits in the mesangium that can lead to chronic kidney disease.",
       "first_aid": [
         "Not typically applicable"
       ],
@@ -7071,7 +7071,7 @@
         "Recurrent or severe infections, poor wound healing",
         "Failure to thrive in children, opportunistic infections"
       ],
-      "description": "Immunodeficiency disorders impair the body’s ability to fight infections and may be congenital or acquired, leading to increased susceptibility to pathogens.",
+      "description": "Immunodeficiency disorders impair the bodyâ€™s ability to fight infections and may be congenital or acquired, leading to increased susceptibility to pathogens.",
       "first_aid": [
         "Strict infection prevention measures (hand hygiene, avoiding sick contacts)"
       ],
@@ -7429,7 +7429,7 @@
       ],
       "treatment": [
         "Urgent joint aspiration and drainage (arthroscopic or open)",
-        "Prolonged intravenous antibiotic therapy (typically 4–6 weeks)",
+        "Prolonged intravenous antibiotic therapy (typically 4â€“6 weeks)",
         "Physical therapy after infection control"
       ],
       "severity": "high",
@@ -7618,7 +7618,7 @@
       "name": "Kyphosis",
       "category": "Musculoskeletal",
       "causes": [
-        "Poor posture (postural kyphosis), Scheuermann’s disease, osteoporosis, or congenital anomalies"
+        "Poor posture (postural kyphosis), Scheuermannâ€™s disease, osteoporosis, or congenital anomalies"
       ],
       "symptoms": [
         "Excessive forward curvature of the upper back (hunchback appearance)",
@@ -7634,7 +7634,7 @@
       ],
       "treatment": [
         "Physical therapy and postural exercises",
-        "Bracing in growing children with Scheuermann’s disease",
+        "Bracing in growing children with Scheuermannâ€™s disease",
         "Surgical correction for severe or progressive deformity"
       ],
       "severity": "medium",
@@ -7723,7 +7723,7 @@
         "Hypopigmented or reddish skin patches with loss of sensation",
         "Nerve thickening, weakness, and deformities in advanced cases"
       ],
-      "description": "Leprosy (Hansen’s disease) is a chronic infectious disease affecting skin and peripheral nerves, potentially leading to permanent disability if untreated.",
+      "description": "Leprosy (Hansenâ€™s disease) is a chronic infectious disease affecting skin and peripheral nerves, potentially leading to permanent disability if untreated.",
       "first_aid": [
         "Not applicable"
       ],
@@ -7731,7 +7731,7 @@
         "Multidrug therapy (dapsone, rifampicin, and clofazimine)"
       ],
       "treatment": [
-        "WHO-recommended multidrug therapy for 6–12 months",
+        "WHO-recommended multidrug therapy for 6â€“12 months",
         "Physical therapy and reconstructive surgery for deformities",
         "Contact tracing and early detection"
       ],
@@ -8059,7 +8059,7 @@
         "Infection with Borrelia burgdorferi transmitted by Ixodes tick bites"
       ],
       "symptoms": [
-        "Erythema migrans (bull’s-eye rash)",
+        "Erythema migrans (bullâ€™s-eye rash)",
         "Fever, fatigue, headache, and joint pain",
         "Neurological or cardiac involvement in later stages"
       ],
@@ -8071,7 +8071,7 @@
         "Doxycycline, amoxicillin, or cefuroxime"
       ],
       "treatment": [
-        "Antibiotic therapy for 10–21 days depending on stage",
+        "Antibiotic therapy for 10â€“21 days depending on stage",
         "Symptom management for post-treatment Lyme disease syndrome"
       ],
       "severity": "medium",
@@ -8104,7 +8104,7 @@
       "name": "Malabsorption syndrome",
       "category": "Gastrointestinal",
       "causes": [
-        "Celiac disease, pancreatic insufficiency, Crohn’s disease, or short bowel syndrome"
+        "Celiac disease, pancreatic insufficiency, Crohnâ€™s disease, or short bowel syndrome"
       ],
       "symptoms": [
         "Chronic diarrhea, steatorrhea (fatty stools), weight loss, and fatigue",
@@ -8496,7 +8496,7 @@
         "Overlap syndrome with features of systemic lupus erythematosus, scleroderma, and polymyositis"
       ],
       "symptoms": [
-        "Raynaud’s phenomenon, arthritis, myositis, and esophageal dysmotility"
+        "Raynaudâ€™s phenomenon, arthritis, myositis, and esophageal dysmotility"
       ],
       "description": "Mixed connective tissue disease is an autoimmune overlap syndrome characterized by high titers of anti-U1-RNP antibodies and features of multiple connective tissue diseases.",
       "first_aid": [
@@ -8746,7 +8746,7 @@
         "Oral terbinafine or itraconazole for severe cases"
       ],
       "treatment": [
-        "Topical or systemic antifungal therapy (often 3–6 months or longer)",
+        "Topical or systemic antifungal therapy (often 3â€“6 months or longer)",
         "Nail debridement or laser therapy in resistant cases"
       ],
       "severity": "low",
@@ -8786,7 +8786,7 @@
         "Excessive daytime sleepiness, cataplexy (sudden loss of muscle tone)",
         "Sleep paralysis and hypnagogic hallucinations"
       ],
-      "description": "Narcolepsy is a chronic neurological disorder that affects the brain’s ability to regulate sleep-wake cycles, leading to excessive daytime sleepiness and disrupted nighttime sleep.",
+      "description": "Narcolepsy is a chronic neurological disorder that affects the brainâ€™s ability to regulate sleep-wake cycles, leading to excessive daytime sleepiness and disrupted nighttime sleep.",
       "first_aid": [
         "Ensure safety during episodes of cataplexy or sudden sleep attacks"
       ],
@@ -8906,7 +8906,7 @@
         "Autosomal dominant mutations in NF1 or NF2 genes"
       ],
       "symptoms": [
-        "Multiple café-au-lait spots, neurofibromas, and learning disabilities (NF1)",
+        "Multiple cafÃ©-au-lait spots, neurofibromas, and learning disabilities (NF1)",
         "Bilateral acoustic neuromas and hearing loss (NF2)"
       ],
       "description": "Neurofibromatosis refers to a group of genetic disorders that cause tumors to grow on nerve tissue, with NF1 being the most common form.",
@@ -9088,7 +9088,7 @@
       "treatment": [
         "Supportive care focused on hydration and electrolyte replacement",
         "Isolation and strict hygiene measures to prevent spread",
-        "Self-limiting in most healthy individuals within 1–3 days"
+        "Self-limiting in most healthy individuals within 1â€“3 days"
       ],
       "severity": "medium",
       "image": "https://source.unsplash.com/400x300/?norovirus"
@@ -9328,7 +9328,7 @@
         "Intravenous antibiotics (e.g., vancomycin or nafcillin) tailored by culture"
       ],
       "treatment": [
-        "Prolonged antibiotic therapy (often 4–6 weeks or longer)",
+        "Prolonged antibiotic therapy (often 4â€“6 weeks or longer)",
         "Surgical debridement and drainage of abscesses"
       ],
       "severity": "high",
@@ -9360,7 +9360,7 @@
       "image": "https://source.unsplash.com/400x300/?osteoporosis"
     },
     {
-      "name": "Paget’s disease",
+      "name": "Pagetâ€™s disease",
       "category": "Musculoskeletal",
       "causes": [
         "Disordered bone remodeling with accelerated osteoclast and osteoblast activity; exact cause unknown, possible viral or genetic factors"
@@ -9369,7 +9369,7 @@
         "Bone pain, deformities (e.g., bowed legs, enlarged skull)",
         "Fractures, hearing loss, and warmth over affected bones"
       ],
-      "description": "Paget’s disease of bone is a chronic disorder characterized by focal areas of excessive bone turnover, leading to enlarged and weakened bones.",
+      "description": "Pagetâ€™s disease of bone is a chronic disorder characterized by focal areas of excessive bone turnover, leading to enlarged and weakened bones.",
       "first_aid": [
         "Not applicable"
       ],
@@ -9507,7 +9507,7 @@
       "image": "https://source.unsplash.com/400x300/?paranoia"
     },
     {
-      "name": "Parkinson’s disease",
+      "name": "Parkinsonâ€™s disease",
       "category": "Neurological",
       "causes": [
         "Degeneration of dopaminergic neurons in the substantia nigra, with genetic and environmental contributions"
@@ -9515,7 +9515,7 @@
       "symptoms": [
         "Resting tremor, bradykinesia (slowness of movement), muscle rigidity, and postural instability"
       ],
-      "description": "Parkinson’s disease is a progressive neurodegenerative disorder characterized by motor symptoms due to loss of dopamine-producing cells.",
+      "description": "Parkinsonâ€™s disease is a progressive neurodegenerative disorder characterized by motor symptoms due to loss of dopamine-producing cells.",
       "first_aid": [
         "Assist with mobility and prevent falls"
       ],
@@ -9899,7 +9899,7 @@
         "Pituitary adenomas, trauma, surgery, or autoimmune hypophysitis"
       ],
       "symptoms": [
-        "Hormonal deficiencies (e.g., hypothyroidism, adrenal insufficiency) or excess (e.g., acromegaly, Cushing’s)"
+        "Hormonal deficiencies (e.g., hypothyroidism, adrenal insufficiency) or excess (e.g., acromegaly, Cushingâ€™s)"
       ],
       "description": "Pituitary disorders include tumors and other conditions that disrupt the production or regulation of pituitary hormones, affecting multiple endocrine systems.",
       "first_aid": [
@@ -9925,7 +9925,7 @@
       "symptoms": [
         "Herald patch followed by widespread oval, scaly pink patches in a Christmas-tree distribution on the trunk"
       ],
-      "description": "Pityriasis rosea is a self-limited skin rash that typically resolves within 6–12 weeks without scarring.",
+      "description": "Pityriasis rosea is a self-limited skin rash that typically resolves within 6â€“12 weeks without scarring.",
       "first_aid": [
         "Moisturizers and mild topical steroids for itching"
       ],
@@ -10633,16 +10633,16 @@
       "image": "https://source.unsplash.com/400x300/?rabies"
     },
     {
-      "name": "Raynaud’s disease",
+      "name": "Raynaudâ€™s disease",
       "category": "Vascular",
       "causes": [
         "Abnormal vasospasm of small arteries, often idiopathic (primary) or secondary to autoimmune diseases (e.g., scleroderma)"
       ],
       "symptoms": [
-        "Episodic color changes in fingers or toes (white → blue → red) triggered by cold or stress",
+        "Episodic color changes in fingers or toes (white â†’ blue â†’ red) triggered by cold or stress",
         "Numbness, tingling, or pain during attacks"
       ],
-      "description": "Raynaud’s disease (or Raynaud’s phenomenon) is a condition in which small blood vessels in the extremities constrict excessively in response to cold or emotional stress, reducing blood flow.",
+      "description": "Raynaudâ€™s disease (or Raynaudâ€™s phenomenon) is a condition in which small blood vessels in the extremities constrict excessively in response to cold or emotional stress, reducing blood flow.",
       "first_aid": [
         "Move to a warm environment, gently warm the affected areas, and avoid further cold exposure"
       ],
@@ -11069,7 +11069,7 @@
       "name": "Sarcoidosis (systemic form)",
       "category": "Autoimmune/Granulomatous",
       "causes": [
-        "Same as sarcoidosis – immune-mediated granulomatous inflammation"
+        "Same as sarcoidosis â€“ immune-mediated granulomatous inflammation"
       ],
       "symptoms": [
         "Multi-organ involvement including lungs, heart, nervous system, and kidneys"
@@ -11240,7 +11240,7 @@
       "symptoms": [
         "Fever or hypothermia, tachycardia, tachypnea, and altered mental status"
       ],
-      "description": "Sepsis is a life-threatening condition caused by the body’s extreme response to infection, resulting in widespread inflammation and organ failure.",
+      "description": "Sepsis is a life-threatening condition caused by the bodyâ€™s extreme response to infection, resulting in widespread inflammation and organ failure.",
       "first_aid": [
         "Call emergency services immediately; monitor vital signs"
       ],
@@ -11263,7 +11263,7 @@
       "symptoms": [
         "Often asymptomatic in small defects; heart murmur, fatigue, or cyanosis in larger defects"
       ],
-      "description": "Septal defect refers to a hole in the wall (septum) separating the heart’s chambers, most commonly atrial (ASD) or ventricular (VSD) septal defects.",
+      "description": "Septal defect refers to a hole in the wall (septum) separating the heartâ€™s chambers, most commonly atrial (ASD) or ventricular (VSD) septal defects.",
       "first_aid": [
         "Not applicable for stable cases"
       ],
@@ -11307,9 +11307,9 @@
         "Type III hypersensitivity reaction to foreign proteins (e.g., medications or antitoxins)"
       ],
       "symptoms": [
-        "Fever, rash, arthralgia, and lymphadenopathy 1–2 weeks after exposure"
+        "Fever, rash, arthralgia, and lymphadenopathy 1â€“2 weeks after exposure"
       ],
-      "description": "Serum sickness is an immune complex-mediated hypersensitivity reaction that typically occurs 7–14 days after exposure to a foreign protein.",
+      "description": "Serum sickness is an immune complex-mediated hypersensitivity reaction that typically occurs 7â€“14 days after exposure to a foreign protein.",
       "first_aid": [
         "Discontinue the offending agent and seek medical evaluation"
       ],
@@ -11399,7 +11399,7 @@
       "name": "Short bowel syndrome",
       "category": "Gastrointestinal",
       "causes": [
-        "Surgical resection of large portions of the small intestine (e.g., due to Crohn’s disease, ischemia, or trauma)"
+        "Surgical resection of large portions of the small intestine (e.g., due to Crohnâ€™s disease, ischemia, or trauma)"
       ],
       "symptoms": [
         "Severe diarrhea, malabsorption, dehydration, and weight loss"
@@ -11423,7 +11423,7 @@
       "name": "Short gut syndrome",
       "category": "Gastrointestinal",
       "causes": [
-        "Same as short bowel syndrome – extensive loss of small intestine function"
+        "Same as short bowel syndrome â€“ extensive loss of small intestine function"
       ],
       "symptoms": [
         "Chronic diarrhea, malnutrition, and dependence on parenteral nutrition"
@@ -11515,7 +11515,7 @@
       "image": "https://source.unsplash.com/400x300/?sinusitis"
     },
     {
-      "name": "Sjögren’s syndrome",
+      "name": "SjÃ¶grenâ€™s syndrome",
       "category": "Autoimmune",
       "causes": [
         "Autoimmune attack on exocrine glands, often with other connective tissue diseases"
@@ -11523,7 +11523,7 @@
       "symptoms": [
         "Dry eyes (keratoconjunctivitis sicca), dry mouth (xerostomia), and fatigue"
       ],
-      "description": "Sjögren’s syndrome is a chronic autoimmune disorder primarily affecting moisture-producing glands, leading to dryness of the eyes and mouth.",
+      "description": "SjÃ¶grenâ€™s syndrome is a chronic autoimmune disorder primarily affecting moisture-producing glands, leading to dryness of the eyes and mouth.",
       "first_aid": [
         "Artificial tears and saliva substitutes for symptomatic relief"
       ],
@@ -12534,7 +12534,7 @@
       "name": "Toxic megacolon",
       "category": "Gastrointestinal/Emergency",
       "causes": [
-        "Complication of ulcerative colitis, Crohn’s disease, or infectious colitis (e.g., C. difficile)"
+        "Complication of ulcerative colitis, Crohnâ€™s disease, or infectious colitis (e.g., C. difficile)"
       ],
       "symptoms": [
         "Severe abdominal distension, pain, fever, and signs of systemic toxicity"
@@ -12844,7 +12844,7 @@
       "name": "Vertigo",
       "category": "Neurological",
       "causes": [
-        "Benign paroxysmal positional vertigo (BPPV), vestibular neuritis, Meniere’s disease, or central causes"
+        "Benign paroxysmal positional vertigo (BPPV), vestibular neuritis, Meniereâ€™s disease, or central causes"
       ],
       "symptoms": [
         "Spinning sensation, imbalance, nausea, and nystagmus"
@@ -13052,7 +13052,7 @@
       "image": "https://source.unsplash.com/400x300/?west-nile-virus"
     },
     {
-      "name": "Whipple’s disease",
+      "name": "Whippleâ€™s disease",
       "category": "Infectious/Gastrointestinal",
       "causes": [
         "Infection with the bacterium Tropheryma whipplei"
@@ -13060,7 +13060,7 @@
       "symptoms": [
         "Chronic diarrhea, weight loss, arthralgia, and abdominal pain"
       ],
-      "description": "Whipple’s disease is a rare systemic bacterial infection that primarily affects the small intestine but can involve multiple organs, including joints and the central nervous system.",
+      "description": "Whippleâ€™s disease is a rare systemic bacterial infection that primarily affects the small intestine but can involve multiple organs, including joints and the central nervous system.",
       "first_aid": [
         "Not applicable"
       ],
@@ -13100,7 +13100,7 @@
       "image": "https://source.unsplash.com/400x300/?whooping-cough"
     },
     {
-      "name": "Wilson’s disease",
+      "name": "Wilsonâ€™s disease",
       "category": "Genetic/Hepatic",
       "causes": [
         "Autosomal recessive mutations in the ATP7B gene impairing copper excretion"
@@ -13108,7 +13108,7 @@
       "symptoms": [
         "Liver disease (hepatitis, cirrhosis), neurological symptoms (tremor, dystonia), and Kayser-Fleischer rings in the eyes"
       ],
-      "description": "Wilson’s disease is an inherited disorder of copper metabolism leading to toxic copper accumulation in the liver, brain, and other organs.",
+      "description": "Wilsonâ€™s disease is an inherited disorder of copper metabolism leading to toxic copper accumulation in the liver, brain, and other organs.",
       "first_aid": [
         "Not applicable"
       ],
@@ -13748,11 +13748,11 @@
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Bedbug_bites.jpg/800px-Bedbug_bites.jpg"
     },
     {
-      "name": "Behçet's disease",
+      "name": "BehÃ§et's disease",
       "category": "Rheumatological",
       "causes": ["Autoimmune vasculitis"],
       "symptoms": ["Recurrent oral and genital ulcers, uveitis"],
-      "description": "Behçet's disease is a chronic vasculitis causing recurrent ulcers and multi-system inflammation.",
+      "description": "BehÃ§et's disease is a chronic vasculitis causing recurrent ulcers and multi-system inflammation.",
       "first_aid": ["Not applicable"],
       "drugs": ["Colchicine, corticosteroids"],
       "treatment": ["Immunosuppressive therapy"],
@@ -18164,11 +18164,11 @@
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Myopia.jpg/800px-Myopia.jpg"
     },
     {
-      "name": "Ménière's disease",
+      "name": "MÃ©niÃ¨re's disease",
       "category": "Otolaryngological",
       "causes": ["Abnormal fluid in the inner ear"],
       "symptoms": ["Vertigo, tinnitus, hearing loss"],
-      "description": "Ménière's disease is a disorder of the inner ear causing vertigo and hearing loss.",
+      "description": "MÃ©niÃ¨re's disease is a disorder of the inner ear causing vertigo and hearing loss.",
       "first_aid": ["Rest during attacks"],
       "drugs": ["Betahistine or diuretics"],
       "treatment": ["Medication and lifestyle changes"],
@@ -19736,11 +19736,11 @@
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Sinusitis.jpg/800px-Sinusitis.jpg"
     },
     {
-      "name": "Sjögren's syndrome",
+      "name": "SjÃ¶gren's syndrome",
       "category": "Rheumatological",
       "causes": ["Autoimmune disorder"],
       "symptoms": ["Dry mouth, dry eyes"],
-      "description": "Sjögren's syndrome is an autoimmune disorder affecting moisture-producing glands.",
+      "description": "SjÃ¶gren's syndrome is an autoimmune disorder affecting moisture-producing glands.",
       "first_aid": ["Not applicable"],
       "drugs": ["Artificial tears and saliva substitutes"],
       "treatment": ["Symptomatic relief and immunosuppressants"],
@@ -21135,12 +21135,12 @@
           : 1;
       const ageBandLabels = {
         not_specified: 'Age not specified',
-        '0_28_days': '0–28 days',
-        '1_12_months': '1–12 months',
-        '1_4_years': '1–4 years',
-        '5_12_years': '5–12 years',
-        '13_17_years': '13–17 years',
-        '18_64_years': '18–64 years',
+        '0_28_days': '0â€“28 days',
+        '1_12_months': '1â€“12 months',
+        '1_4_years': '1â€“4 years',
+        '5_12_years': '5â€“12 years',
+        '13_17_years': '13â€“17 years',
+        '18_64_years': '18â€“64 years',
         '65_plus': '65 years or older'
       };
       currentPatientData = {

@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UNIFY🌍MEDIC - Diagnosis Report</title>
-  <link rel="stylesheet" href="/site.css">
-  <script src="/site.js" defer></script>
+  <title>UNIFYðŸŒMEDIC - Diagnosis Report</title>
+  <link rel="stylesheet" href="/site.min.css">
+  <script src="/site.min.js" defer></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: white; min-height: 100vh; padding: 20px; }
@@ -133,18 +133,18 @@
 <body>
   <div class="container">
       <header>
-      <h1>UNIFY🌎MEDIC🩺</h1>
-      <h2>⚕️ Clinical Case Assessment Report 🧬</h2>
-      <p>💊 AI-Powered Clinical Reasoning & Decision Support Platform 🩺</p>
+      <h1>UNIFYðŸŒŽMEDICðŸ©º</h1>
+      <h2>âš•ï¸ Clinical Case Assessment Report ðŸ§¬</h2>
+      <p>ðŸ’Š AI-Powered Clinical Reasoning & Decision Support Platform ðŸ©º</p>
     </header>
 
     <main>
       <!-- Buttons Section -->
       <div class="margin-bottom-30">
         <div class="button-group">
-          <button class="btn-secondary" onclick="goBackToDiagnosis()">← Back to Diagnosis Form</button>
-          <button class="btn-primary" onclick="window.print()" style="background: linear-gradient(135deg,  #2b7a9d 0%,  #2b7a9d 100%); color: white;">🖨️ Print Clinical Reasoning Report</button>
-          <button class="btn-primary" onclick="downloadPDF()" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">📥 Download Clinical Reasoning Report (PDF)</button>
+          <button class="btn-secondary" onclick="goBackToDiagnosis()">â† Back to Diagnosis Form</button>
+          <button class="btn-primary" onclick="window.print()" style="background: linear-gradient(135deg,  #2b7a9d 0%,  #2b7a9d 100%); color: white;">ðŸ–¨ï¸ Print Clinical Reasoning Report</button>
+          <button class="btn-primary" onclick="downloadPDF()" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">ðŸ“¥ Download Clinical Reasoning Report (PDF)</button>
         </div>
         <p id="pdfExportStatus" role="status" aria-live="polite"></p>
       </div>
@@ -198,7 +198,7 @@
       const reportContent = document.getElementById('reportContent');
       reportContent.innerHTML = `
         <div class="error-message">
-          <h2>❌ No Diagnosis Report Found</h2>
+          <h2>âŒ No Diagnosis Report Found</h2>
           <p>Please complete a diagnosis first to view your report.</p>
           <div class="button-group" style="margin-top: 30px; justify-content: center;">
             <button class="btn-primary" onclick="goBackToDiagnosis()">Return to Diagnosis Form</button>
@@ -217,8 +217,8 @@
 
       let reportHTML = `
         <div class="results-header">
-          <h1>UNIFY🌎MEDIC🩺</h1>
-          <h2>📊 Our AI assists healthcare students and professionals in developing evidence-based clinical reasoning by analyzing patient information, generating differential diagnoses, explaining supporting and opposing clinical findings, identifying red-flag features, and guiding users through the clinical decision-making process.</h2>
+          <h1>UNIFYðŸŒŽMEDICðŸ©º</h1>
+          <h2>ðŸ“Š Our AI assists healthcare students and professionals in developing evidence-based clinical reasoning by analyzing patient information, generating differential diagnoses, explaining supporting and opposing clinical findings, identifying red-flag features, and guiding users through the clinical decision-making process.</h2>
           <h3 style="margin-top: 15px; color: #0d5a7a;">Clinical Reasoning Report Generated On ${diagnosisData.timestamp}</h3>
           <div class="patient-info">
             <div class="info-item">
@@ -226,15 +226,15 @@
               <div class="result-highlight">Simulated / de-identified case</div>
             </div>
             <div class="info-item">
-              <div class="info-label">📅 Age & Gender</div>
+              <div class="info-label">ðŸ“… Age & Gender</div>
               <div class="result-highlight">${patientData.age} years old, ${escapeHtml(patientData.gender)}</div>
             </div>
             <div class="info-item">
-              <div class="info-label">🔍 Presenting Symptoms</div>
+              <div class="info-label">ðŸ” Presenting Symptoms</div>
               <div class="result-highlight">${symptoms.length} reported</div>
             </div>
             <div class="info-item">
-              <div class="info-label">⏱️ Duration</div>
+              <div class="info-label">â±ï¸ Duration</div>
               <div class="result-highlight">${patientData.duration} days</div>
             </div>
           </div>
@@ -244,7 +244,7 @@
       // Reported Symptoms Section
       reportHTML += `
         <div class="detail-section">
-          <h3>🩹 Reported Symptoms</h3>
+          <h3>ðŸ©¹ Reported Symptoms</h3>
           <ul>
             ${symptoms.map(symptom => `<li>${escapeHtml(symptom)}</li>`).join('')}
           </ul>
@@ -253,7 +253,7 @@
 
       reportHTML += `
         <div class="detail-section">
-          <h3>🗂️ Clinical Scenario</h3>
+          <h3>ðŸ—‚ï¸ Clinical Scenario</h3>
           <p>A ${patientData.age}-year-old ${escapeHtml(patientData.gender.toLowerCase())} patient presents after ${patientData.duration} days of symptoms, including ${symptoms.map(symptom => escapeHtml(symptom)).join(', ')}.</p>
           <p>This presentation is described as a 100% match found for the leading diagnosis, while keeping other possible conditions under consideration.</p>
         </div>
@@ -265,7 +265,7 @@
 
       // Display Perfect Matches
       if (perfectMatches.length > 0) {
-        reportHTML += `<h2 style="color: #047857; font-size: 1.8em; margin: 40px 0 30px 0; font-weight: 700;">✓ 100% Match Found</h2>`;
+        reportHTML += `<h2 style="color: #047857; font-size: 1.8em; margin: 40px 0 30px 0; font-weight: 700;">âœ“ 100% Match Found</h2>`;
         reportHTML += `<div class="disease-cards">`;
         perfectMatches.forEach(disease => {
           reportHTML += createDiseaseCard(disease);
@@ -276,9 +276,9 @@
       // Display Other Matches
       if (otherMatches.length > 0) {
         reportHTML += `<div id="otherConditionsContainer" style="margin-top: 30px;">`;
-        reportHTML += `<button id="toggleOtherConditions" class="btn-secondary" style="width: 100%; padding: 15px 20px; margin-bottom: 20px; text-align: center; font-size: 1.05em;">📋 View Other Possible Conditions ▼</button>`;
+        reportHTML += `<button id="toggleOtherConditions" class="btn-secondary" style="width: 100%; padding: 15px 20px; margin-bottom: 20px; text-align: center; font-size: 1.05em;">ðŸ“‹ View Other Possible Conditions â–¼</button>`;
         reportHTML += `<div id="otherConditionsContent" style="display: none;">`;
-        reportHTML += `<h2 style="color: #0d5a7a; font-size: 1.8em; margin: 40px 0 30px 0; font-weight: 700;">📋 Other Possible Conditions</h2>`;
+        reportHTML += `<h2 style="color: #0d5a7a; font-size: 1.8em; margin: 40px 0 30px 0; font-weight: 700;">ðŸ“‹ Other Possible Conditions</h2>`;
         reportHTML += `<div class="disease-cards">`;
         otherMatches.forEach(disease => {
           reportHTML += createDiseaseCard(disease);
@@ -305,7 +305,7 @@
         toggleButton.addEventListener('click', function() {
           const isVisible = otherConditionsContent.style.display !== 'none';
           otherConditionsContent.style.display = isVisible ? 'none' : 'block';
-          toggleButton.textContent = isVisible ? '📋 View Other Possible Conditions ▼' : '📋 Hide Other Possible Conditions ▲';
+          toggleButton.textContent = isVisible ? 'ðŸ“‹ View Other Possible Conditions â–¼' : 'ðŸ“‹ Hide Other Possible Conditions â–²';
         });
       }
     }
@@ -313,11 +313,11 @@
     function createDiseaseCard(disease) {
       const severityClass = disease.severity ? disease.severity.toLowerCase() : 'low';
       const severityEmoji = {
-        'low': '🟢',
-        'medium': '🟡',
-        'high': '🔴'
+        'low': 'ðŸŸ¢',
+        'medium': 'ðŸŸ¡',
+        'high': 'ðŸ”´'
       };
-      const emoji = severityEmoji[severityClass] || '⚪';
+      const emoji = severityEmoji[severityClass] || 'âšª';
 
       return `
         <div class="disease-card">
@@ -329,45 +329,45 @@
           <p style="color: #4a7a95; margin: 15px 0; font-size: 0.95em; line-height: 1.6;">${escapeHtml(disease.description || 'No description available')}</p>
           
           <div style="color: #0da5c0; font-weight: 700; margin-top: 15px; padding-top: 15px; border-top: 2px solid #b3e5fc; font-size: 1em;">
-            🎯 Match Score: <span style="font-size: 1.1em; color: #0d5a7a;">${disease.matchPercentage}%</span>
+            ðŸŽ¯ Match Score: <span style="font-size: 1.1em; color: #0d5a7a;">${disease.matchPercentage}%</span>
             <br><small style="color: #4a7a95; font-weight: 400;">(${disease.matchCount} matching symptoms)</small>
           </div>
 
           <!-- Expandable Details -->
           <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #b3e5fc;">
-            <button class="btn-secondary" onclick="toggleDetails('details-${escapeHtml(disease.name)}')" style="width: 100%; padding: 10px 20px; font-size: 0.95em;">📖 View Full Details</button>
+            <button class="btn-secondary" onclick="toggleDetails('details-${escapeHtml(disease.name)}')" style="width: 100%; padding: 10px 20px; font-size: 0.95em;">ðŸ“– View Full Details</button>
             <div id="details-${escapeHtml(disease.name)}" style="display: none; margin-top: 15px;">
               ${disease.causes && disease.causes.length > 0 ? `
                 <div class="detail-section">
-                  <h4 style="font-size: 1.1em;">🔬 Known Causes</h4>
+                  <h4 style="font-size: 1.1em;">ðŸ”¬ Known Causes</h4>
                   <ul>${disease.causes.map(cause => `<li>${escapeHtml(cause)}</li>`).join('')}</ul>
                 </div>
               ` : ''}
               
               ${disease.symptoms && disease.symptoms.length > 0 ? `
                 <div class="detail-section">
-                  <h4 style="font-size: 1.1em;">🩹 Common Symptoms</h4>
+                  <h4 style="font-size: 1.1em;">ðŸ©¹ Common Symptoms</h4>
                   <ul>${disease.symptoms.map(symptom => `<li>${escapeHtml(symptom)}</li>`).join('')}</ul>
                 </div>
               ` : ''}
               
               ${disease.first_aid && disease.first_aid.length > 0 ? `
                 <div class="detail-section">
-                  <h4 style="font-size: 1.1em;">🆘 First Aid Measures</h4>
+                  <h4 style="font-size: 1.1em;">ðŸ†˜ First Aid Measures</h4>
                   <ol>${disease.first_aid.map(aid => `<li>${escapeHtml(aid)}</li>`).join('')}</ol>
                 </div>
               ` : ''}
               
               ${disease.drugs && disease.drugs.length > 0 ? `
                 <div class="detail-section">
-                  <h4 style="font-size: 1.1em;">💊 Common Medications</h4>
+                  <h4 style="font-size: 1.1em;">ðŸ’Š Common Medications</h4>
                   <ul>${disease.drugs.map(drug => `<li>${escapeHtml(drug)}</li>`).join('')}</ul>
                 </div>
               ` : ''}
               
               ${disease.treatment && disease.treatment.length > 0 ? `
                 <div class="detail-section">
-                  <h4 style="font-size: 1.1em;">🏥 Recommended Treatments</h4>
+                  <h4 style="font-size: 1.1em;">ðŸ¥ Recommended Treatments</h4>
                   <ol>${disease.treatment.map(treatment => `<li>${escapeHtml(treatment)}</li>`).join('')}</ol>
                 </div>
               ` : ''}
@@ -380,33 +380,33 @@
     function displayNoMatchesFound(patientData, symptoms) {
       const reportHTML = `
         <div class="results-header">
-          <h1>UNIFY🌎MEDIC🩺</h1>
-          <h2>📊 Diagnosis Report Analysis 📈📉</h2>
+          <h1>UNIFYðŸŒŽMEDICðŸ©º</h1>
+          <h2>ðŸ“Š Diagnosis Report Analysis ðŸ“ˆðŸ“‰</h2>
           <div class="patient-info">
             <div class="info-item">
               <div class="info-label">Case</div>
               <div class="result-highlight">Simulated / de-identified case</div>
             </div>
             <div class="info-item">
-              <div class="info-label">📅 Age & Gender</div>
+              <div class="info-label">ðŸ“… Age & Gender</div>
               <div class="result-highlight">${patientData.age} years old, ${escapeHtml(patientData.gender)}</div>
             </div>
             <div class="info-item">
-              <div class="info-label">🔍 Presenting Symptoms</div>
+              <div class="info-label">ðŸ” Presenting Symptoms</div>
               <div class="result-highlight">${symptoms.length} reported</div>
             </div>
           </div>
         </div>
 
         <div class="detail-section">
-          <h3>🩹 Reported Symptoms</h3>
+          <h3>ðŸ©¹ Reported Symptoms</h3>
           <ul>
             ${symptoms.map(symptom => `<li>${escapeHtml(symptom)}</li>`).join('')}
           </ul>
         </div>
 
         <div style="text-align: center; padding: 60px 40px; background: linear-gradient(135deg, #e3f9ff 0%, #f0f9ff 100%); border-radius: 15px; margin-top: 30px; border: 2px solid #b3e5fc;">
-          <p style="font-size: 1.3em; color: #0d5a7a; margin-bottom: 15px;">❌ No Matching Diseases Found</p>
+          <p style="font-size: 1.3em; color: #0d5a7a; margin-bottom: 15px;">âŒ No Matching Diseases Found</p>
           <p style="color: #1a5f7a; font-size: 1.05em; margin-bottom: 20px;">
             <strong>The reported symptoms do not match any diseases in our database.</strong>
           </p>
@@ -474,9 +474,9 @@
   </script>
   <!-- Floating Action Button -->
   <a href="imedic_ai (1).html" class="fab" title="Click to get more information from verified source">
-    <span class="fab-text"><strong>UNIFY🌎Medic AI</strong></span>
+    <span class="fab-text"><strong>UNIFYðŸŒŽMedic AI</strong></span>
     <i class="fas fa-brain"></i>
-    <span class="fab-arrow">↓</span>
+    <span class="fab-arrow">â†“</span>
   </a>
 </body>
 </html>

@@ -1,0 +1,108 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinical reasoning - Unify Medic</title>
+  <link rel="stylesheet" href="/site.min.css">
+  <link rel="stylesheet" href="/reasoning.css">
+  <script src="/site.min.js" defer></script>
+  <script src="/reasoning.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to clinical reasoning</a>
+  <header class="reasoning-header">
+    <a href="index.html" class="brand" aria-label="Unify Medic home">UNIFYðŸŒŽMEDIC</a>
+    <div class="header-actions">
+      <button id="copyButton" type="button" class="button secondary">Copy</button>
+      <button id="printButton" type="button" class="button secondary">Print</button>
+      <button id="pdfButton" type="button" class="button secondary">Download PDF</button>
+    </div>
+  </header>
+
+  <main id="main" class="reasoning-main">
+    <div id="loadingState" class="state-panel" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>Preparing clinical reasoningâ€¦</p>
+    </div>
+    <div id="errorState" class="state-panel error" role="alert" hidden>
+      <h1>Reasoning unavailable</h1>
+      <p id="errorMessage"></p>
+      <a class="button" href="disease_diagnosis_app%20front%203a.html">Return to case builder</a>
+    </div>
+
+    <article id="report" hidden>
+      <section id="redFlagsSection" class="red-flags" aria-labelledby="redFlagsHeading" hidden>
+        <h1 id="redFlagsHeading">Red flags</h1>
+        <ul id="redFlagsList"></ul>
+      </section>
+
+      <section class="case-summary" aria-labelledby="summaryHeading">
+        <p class="eyebrow">Clinical reasoning report</p>
+        <h1 id="summaryHeading">Case summary</h1>
+        <p id="caseSummary"></p>
+      </section>
+
+      <section aria-labelledby="differentialsHeading">
+        <h2 id="differentialsHeading">Ranked differentials</h2>
+        <div id="differentials" class="differentials"></div>
+      </section>
+
+      <section aria-labelledby="nextStepsHeading">
+        <h2 id="nextStepsHeading">Suggested next steps</h2>
+        <ul id="nextSteps" class="check-list"></ul>
+        <h3>Discipline-specific actions</h3>
+        <ul id="disciplineActions" class="check-list"></ul>
+      </section>
+
+      <section aria-labelledby="uncertaintyHeading">
+        <h2 id="uncertaintyHeading">Uncertainty</h2>
+        <div class="uncertainty">
+          <span id="uncertaintyIndicator" class="uncertainty-indicator">Unknown</span>
+          <p id="uncertaintyText"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="changeHeading">
+        <h2 id="changeHeading">What would change the assessment</h2>
+        <ul id="assessmentChanges" class="check-list"></ul>
+      </section>
+
+      <section aria-labelledby="sourcesHeading">
+        <h2 id="sourcesHeading">Sources</h2>
+        <ul id="sourcesList" class="sources"></ul>
+      </section>
+
+      <aside class="disclaimer" aria-label="Medical disclaimer">
+        <strong>Educational decision support</strong>
+        <p>This is not a substitute for professional judgment or a diagnosis. Never use this output for emergencies. Seek local urgent care or emergency services when needed.</p>
+      </aside>
+
+      <section class="feedback-actions" aria-labelledby="feedbackHeading">
+        <h2 id="feedbackHeading">Was this reasoning useful?</h2>
+        <div class="button-row">
+          <button id="thumbsUp" type="button" class="button secondary" aria-pressed="false">Thumbs up</button>
+          <button id="thumbsDown" type="button" class="button secondary" aria-pressed="false">Thumbs down</button>
+          <button id="saveCase" type="button" class="button">Save to my cases</button>
+          <button id="reportUnsafe" type="button" class="button danger">Report wrong or unsafe answer</button>
+        </div>
+        <p id="actionStatus" role="status" aria-live="polite"></p>
+      </section>
+    </article>
+  </main>
+
+  <dialog id="feedbackDialog" aria-labelledby="feedbackDialogTitle">
+    <form id="feedbackForm" method="dialog">
+      <h2 id="feedbackDialogTitle">Feedback</h2>
+      <label for="feedbackReason">Reason</label>
+      <textarea id="feedbackReason" name="reason" maxlength="2000" required></textarea>
+      <div class="dialog-actions">
+        <button type="button" id="feedbackCancel" class="button secondary">Cancel</button>
+        <button type="submit" class="button">Submit feedback</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="text/plain" data-consent="functional" data-src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>

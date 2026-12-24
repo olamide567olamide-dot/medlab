@@ -76,7 +76,7 @@ function createAIService({
     };
   }
 
-  async function askClinicalAI({ role, caseData, question, locale = 'en', userId }) {
+  async function askClinicalAI({ role, caseData, question, locale = 'en', userId, region }) {
     if (containsPotentialIdentifier({ question, caseData })) {
       throw new AIServiceError(
         422,
@@ -129,7 +129,7 @@ function createAIService({
       `${parsedQuestion}\n${JSON.stringify(normalizedCase)}`,
       {
         discipline: normalizedCase.discipline,
-        countryRegion: normalizedCase.context.countryRegion || null,
+        countryRegion: region || normalizedCase.context.countryRegion || null,
         status: 'published',
         locale,
         limit: 5
@@ -144,6 +144,9 @@ function createAIService({
       '',
       `Authenticated user role: ${role || 'unspecified'}.`,
       `Respond in locale: ${locale}.`,
+      `Prefer guidance relevant to region/country: ${region || normalizedCase.context.countryRegion || 'global/unspecified'}.`,
+      'Use International Nonproprietary Names (INNs) for drug names. Local brand names are optional and must be clearly labelled as local brands.',
+      'Answer in the user language indicated by the locale. Keep clinical terms precise; do not silently translate drug names.',
       'Return one JSON object only. Do not include markdown or extra fields.',
       'Required keys: summary, rankedDifferentials, redFlags, suggestedNextInvestigations, disciplineSpecificActions, uncertaintyLevel, whatWouldChangeAssessment, sourcesUsed.',
       'Each rankedDifferentials item must contain name, reasoningFor, and reasoningAgainst.',

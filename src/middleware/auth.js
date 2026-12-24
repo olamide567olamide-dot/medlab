@@ -8,6 +8,7 @@ function requireAuth(authService) {
       if (!user) {
         return res.status(401).json({ error: 'Authentication is required.' });
       }
+      res.setHeader('Cache-Control', 'no-store');
       req.auth = user;
       req.sessionToken = token;
       return next();

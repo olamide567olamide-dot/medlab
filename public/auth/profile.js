@@ -6,6 +6,17 @@
     element.textContent = text;
     element.classList.toggle('error', isError);
   }
+  function translate(key, fallback, values = {}) {
+    let message = window.unifyI18n?.t(key) || fallback;
+    Object.entries(values).forEach(([name, value]) => {
+      message = message.replace(`{${name}}`, value);
+    });
+    return message;
+  }
+  function formatDate(value) {
+    return window.unifyI18n?.formatDate(value, { dateStyle: 'medium', timeStyle: 'short' })
+      || new Date(value).toLocaleString();
+  }
 
   async function api(url, options = {}) {
     const response = await fetch(url, {
@@ -32,7 +43,17 @@
     $('country').value = (profile.country || '').trim();
     $('institution').value = profile.institution || '';
     $('language').value = profile.language || 'en';
+    $('region').value = profile.region || '';
+    $('dataRegion').value = profile.data_region || 'global';
     $('units').value = profile.units || 'metric';
+    const deletionScheduled = Boolean(profile.deletion_requested_at);
+    $('deletionStatus').textContent = deletionScheduled
+      ? translate('privacy.deletionRequested', 'Deletion requested. Removal is scheduled after the 30-day grace period (requested {date}).', {
+        date: formatDate(profile.deletion_requested_at)
+      })
+      : translate('privacy.deletionNone', 'No account deletion is scheduled.');
+    $('cancelDeletionButton').hidden = !deletionScheduled;
+    $('requestDeletionButton').hidden = deletionScheduled;
     $('accountSummary').textContent = `${profile.email} · ${profile.role}`;
     $('totpStatus').textContent = profile.totp_enabled
       ? 'Two-factor authentication is enabled.'
@@ -116,6 +137,8 @@
           country: $('country').value,
           institution: $('institution').value,
           language: $('language').value,
+          region: $('region').value,
+          dataRegion: $('dataRegion').value,
           units: $('units').value
         })
       });
@@ -168,6 +191,77 @@
       $('totpSetupArea').hidden = true;
     } catch (error) {
       showMessage($('totpMessage'), error.message, true);
+    }
+  });
+
+  $('exportDataButton').addEventListener('click', async () => {
+    showMessage($('privacyMessage'), '');
+    try {
+      const response = await fetch('/api/privacy/export', { credentials: 'same-origin' });
+      if (!response.ok) {
+        const result = await response.json();
+        if (response.status === 401) location.replace('login.html');
+        throw new Error(result.error || 'Your data export could not be created.');
+      }
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'unify-medic-data-export.json';
+      link.click();
+      URL.revokeObjectURL(url);
+      showMessage($('privacyMessage'), translate(
+        'privacy.exportSuccess',
+        'Your data export has been downloaded.'
+      ));
+    } catch (error) {
+      showMessage($('privacyMessage'), error.message, true);
+    }
+  });
+
+  $('requestDeletionButton').addEventListener('click', async () => {
+    const confirmed = window.confirm(
+      translate(
+        'privacy.deletionConfirmation',
+        'Schedule account deletion? Your account will be removed after 30 days. You may cancel during this period.'
+      )
+    );
+    if (!confirmed) return;
+    try {
+      const result = await api('/api/privacy/deletion', {
+        method: 'POST',
+        body: JSON.stringify({ confirm: true })
+      });
+      $('deletionStatus').textContent = translate(
+        'privacy.deletionScheduled',
+        'Deletion scheduled for {date}. You may cancel during the 30-day grace period.',
+        { date: formatDate(result.scheduledFor) }
+      );
+      $('requestDeletionButton').hidden = true;
+      $('cancelDeletionButton').hidden = false;
+      showMessage($('privacyMessage'), translate(
+        'privacy.deletionQueued',
+        'Account deletion scheduled; you can cancel during the 30-day grace period.'
+      ));
+    } catch (error) {
+      showMessage($('privacyMessage'), error.message, true);
+    }
+  });
+
+  $('cancelDeletionButton').addEventListener('click', async () => {
+    try {
+      await api('/api/privacy/deletion', { method: 'DELETE' });
+      $('deletionStatus').textContent = translate(
+        'privacy.deletionNone',
+        'No account deletion is scheduled.'
+      );
+      $('requestDeletionButton').hidden = false;
+      $('cancelDeletionButton').hidden = true;
+      showMessage($('privacyMessage'), translate(
+        'privacy.deletionCancelled',
+        'Scheduled account deletion cancelled.'
+      ));
+    } catch (error) {
+      showMessage($('privacyMessage'), error.message, true);
     }
   });
 

@@ -92,16 +92,16 @@ const loginLimit = rateLimit({
   legacyHeaders: false
 });
 
-function cookieOptions(nodeEnv) {
+function cookieOptions() {
   return {
     httpOnly: true,
-    secure: nodeEnv === 'production',
+    secure: true,
     sameSite: 'lax',
     path: '/'
   };
 }
 
-function createAuthRouter({ authService, config }) {
+function createAuthRouter({ authService }) {
   const router = express.Router();
   const requireUser = requireAuth(authService);
 
@@ -118,7 +118,7 @@ function createAuthRouter({ authService, config }) {
     const session = await authService.login(req.validatedBody);
     const maxAge = Math.max(0, session.expiresAt.getTime() - Date.now());
     res.cookie(SESSION_COOKIE_NAME, session.token, {
-      ...cookieOptions(config.nodeEnv),
+      ...cookieOptions(),
       maxAge
     });
     res.json({ user: session.user });
@@ -126,7 +126,7 @@ function createAuthRouter({ authService, config }) {
 
   router.post('/logout', async (req, res) => {
     await authService.logout(req.cookies[SESSION_COOKIE_NAME]);
-    res.clearCookie(SESSION_COOKIE_NAME, cookieOptions(config.nodeEnv));
+    res.clearCookie(SESSION_COOKIE_NAME, cookieOptions());
     res.status(204).end();
   });
 
@@ -134,7 +134,7 @@ function createAuthRouter({ authService, config }) {
     const session = await authService.refresh(req.cookies[SESSION_COOKIE_NAME]);
     const maxAge = Math.max(0, session.expiresAt.getTime() - Date.now());
     res.cookie(SESSION_COOKIE_NAME, session.token, {
-      ...cookieOptions(config.nodeEnv),
+      ...cookieOptions(),
       maxAge
     });
     res.json({ user: session.user });

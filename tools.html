@@ -1,0 +1,56 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinical tools - Unify Medic</title>
+  <link rel="stylesheet" href="/site.min.css">
+  <link rel="stylesheet" href="/tools/tools.css">
+  <script src="/site.min.js" defer></script>
+  <script src="/tools/calculators.js" defer></script>
+  <script src="/tools/tools.js" defer></script>
+</head>
+<body>
+  <a class="site-skip-link" href="#main">Skip to calculators</a>
+  <header class="tools-header">
+    <a href="dashboard.html">UNIFY MEDIC</a>
+    <span id="offlineStatus" role="status">Checking offline availabilityâ€¦</span>
+  </header>
+  <main id="main" class="tools-main">
+    <h1>Clinical calculators and references</h1>
+    <p>Educational tools. Verify all inputs and use local/current clinical protocols. Offline use requires one successful page load.</p>
+
+    <label for="toolSelect">Choose a tool</label>
+    <select id="toolSelect">
+      <option value="bmi">BMI</option>
+      <option value="bsa">Body surface area</option>
+      <option value="gcs">Glasgow Coma Scale</option>
+      <option value="qsofa">qSOFA</option>
+      <option value="curb65">CURB-65</option>
+      <option value="wells">Wells DVT</option>
+      <option value="chadsvasc">CHA2DS2-VASc</option>
+      <option value="egfr">eGFR CKD-EPI</option>
+      <option value="anion">Anion gap</option>
+      <option value="calcium">Corrected calcium</option>
+      <option value="dose">Weight-based dose</option>
+      <option value="fluid">Fluid calculator</option>
+      <option value="convert">Unit converter</option>
+      <option value="lab">Lab reference lookup</option>
+    </select>
+
+    <form id="toolForm" novalidate></form>
+    <section id="result" class="result" aria-live="polite" hidden>
+      <h2>Result</h2>
+      <p id="resultValue"></p>
+      <h3>Interpretation</h3>
+      <p id="interpretation"></p>
+      <h3>Steps</h3>
+      <ol id="steps"></ol>
+      <h3>Warnings</h3>
+      <ul id="warnings"></ul>
+      <h3>Source and version note</h3>
+      <p id="source"></p>
+    </section>
+  </main>
+</body>
+</html>

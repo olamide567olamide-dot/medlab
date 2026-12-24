@@ -10,7 +10,7 @@ migration creates a new schema and does not drop or rename existing objects.
 | Table | Purpose |
 | --- | --- |
 | `users` | Account name/email, password hash, account status, assigned role, login lockout state, optional encrypted TOTP secret, and consent/verification times. |
-| `profiles` | Optional user discipline, level, country, institution, language, and unit preferences. |
+| `profiles` | Optional user discipline, level, country, institution, language, unit, guideline-region, and preferred data-region settings. The data-region value is a deployment preference; it does not route or move stored data by itself. |
 | `verifications` | Hashed, expiring email, password-reset, or professional verification tokens. |
 | `cases` | Current version of a teaching case, limited to de-identified scenario content. |
 | `case_versions` | Immutable-by-convention snapshots of case revisions. |
@@ -31,8 +31,25 @@ migration creates a new schema and does not drop or rename existing objects.
 | `nursing_content` | Nursing frameworks and care content linked to a source record. |
 | `public_health_content` | Public-health content linked to a source record. |
 | `knowledge_passages` | Split text passages, PostgreSQL full-text vectors, and pgvector embeddings. |
+| `learning_tracks` | Published or draft discipline learning tracks and difficulty levels. |
+| `learning_cases` | Editable simulated cases, unfolding steps, expert reasoning, and sources. |
+| `quiz_questions` | Editable quiz bank questions, explanations, sources, and difficulty. |
+| `learning_attempts` | User-owned case and quiz attempts, scores, and sourced feedback. |
+| `learning_certificates` | Track completion records and optional accreditation identifiers. |
+| `community_spaces` | Discipline/topic community spaces. |
+| `community_posts` | Community discussions, with hidden/deleted moderation states. |
+| `community_comments` | Nested post comments and moderation states. |
+| `community_reactions` | Member reactions on posts or comments. |
+| `community_follows` | Space/post follow subscriptions. |
+| `community_case_rooms` | Invite-based multidisciplinary rooms over de-identified cases. |
+| `community_case_room_members` | Accepted/invited room members and role perspectives. |
+| `community_case_contributions` | Discipline-specific room contributions. |
+| `community_reports` | Reports on posts, comments or contributions. |
+| `community_moderation_actions` | Hide, warn and ban actions by moderators/admins. |
+| `community_appeals` | Appeals against moderation actions. |
 | `auth_sessions` | Hashed opaque session tokens with expiry and revocation state. |
 | `verification_requests` | Student ID or professional licence submissions, encrypted at rest and reviewable only by admins. |
+| `newsletter_subscriptions` | Email newsletter consent and confirmation state; confirmation tokens are stored only as hashes and expire after 24 hours. |
 
 All application tables use UUID primary keys and `timestamptz` timestamps.
 PostgreSQL stores `timestamptz` instants in UTC. Foreign keys are indexed where
@@ -88,10 +105,52 @@ validate and de-identify free text before it is stored or sent to an AI service.
 Passwords belong only in `users.password_hash` after secure password hashing.
 Verification tokens belong only as hashes. Database connection details belong
 in the local `.env` file and must never be placed in frontend assets.
+Newsletter addresses are stored only after an explicit consent checkbox is
+submitted; a separate email confirmation is required before the address is
+confirmed. The application stores only a hash of the confirmation token.
 Student ID and licence numbers are AES-256-GCM encrypted using
 `APP_ENCRYPTION_KEY`; the key must be backed up securely and rotated with a
 planned data re-encryption process. The first admin role must be assigned by a
 trusted database operator; public registration never accepts a role.
+
+## Privacy operations
+
+Migration `010_privacy_compliance.sql` adds a region preference, a 30-day
+account-deletion request timestamp, and encrypted-payload columns for private
+case and AI-session content. New private case payloads and AI-session questions
+and answers use AES-256-GCM with `APP_ENCRYPTION_KEY`; compatibility columns for
+new writes contain placeholders rather than case narratives. Verification
+documents and TOTP secrets are also encrypted by the application. Database
+backups must be protected separately, and the encryption key must not be
+stored in the database or frontend.
+
+After applying migration 010 to an existing database, run
+`npm run privacy:encrypt-existing` once before returning the database to normal
+service. It encrypts existing private cases, case versions, and AI-session
+questions/answers, clears their plaintext compatibility fields, and prints
+counts only. Back up the database and encryption key first. Do not discard the
+key: encrypted data cannot be recovered without it.
+
+`/api/privacy/export` returns the authenticated user's account data as JSON and
+records an access event in `audit_logs`. `/api/privacy/deletion` schedules
+deletion after 30 days; the account owner can cancel during the grace period.
+The retention task deletes private draft cases older than
+`DRAFT_RETENTION_DAYS` and anonymizes old AI-session text after
+`AI_SESSION_ANONYMIZE_DAYS` (both default to 365 days). Schedule
+`npm run privacy:retention` with the deployment's trusted scheduler and monitor
+its exit status. The task records aggregate counts, not case content.
+
+Session cookies are always `Secure`, `HttpOnly`, and `SameSite=Lax`; local
+development should use localhost or HTTPS. The selected `profiles.data_region`
+is stored for future deployment routing only. Hosting, backup, processor, and
+transfer location must be enforced by infrastructure configuration and
+verified independently; selecting a region in the profile does not provide
+data residency.
+
+See `docs/breach-response-checklist.md`,
+`docs/data-protection-impact-assessment-template.md`, and
+`docs/compliance-checklist.md`. They are operational drafts marked TODO for
+legal review, not legal advice or claims of compliance.
 
 ## Setup
 

@@ -539,6 +539,20 @@
     }
   }
 
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      if (event.data?.type !== 'CLEAR_PRIVATE_DATA') return;
+      try {
+        localStorage.removeItem(storageKey);
+        authenticatedUserId = null;
+        currentCaseId = null;
+        showStatus(translate('localDraftCleared', 'Local case draft cleared after sign out.'));
+      } catch {
+        showStatus(translate('localDraftClearFailed', 'Sign out succeeded, but this browser could not clear the local case draft.'));
+      }
+    });
+  }
+
   function populateCaseList(cases) {
     const select = getElement('savedCaseSelect');
     const selected = currentCaseId;
@@ -570,6 +584,21 @@
       if (!response.ok) {
         authState = 'unavailable';
         showStatus(body.error || 'Saved cases could not be loaded.');
+        return;
+      }
+      const identityResponse = await fetch('/api/auth/me', {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      });
+      if (!identityResponse.ok) {
+        authState = 'guest';
+        return;
+      }
+      const identity = await identityResponse.json();
+      authenticatedUserId = identity.user?.id || null;
+      if (!authenticatedUserId) {
+        authState = 'unavailable';
+        showStatus('Your account could not be verified. Draft sync is disabled.');
         return;
       }
       authState = 'authenticated';
@@ -636,6 +665,17 @@
       showStatus(translate('savedToAccount', 'Case draft saved to your account.'));
       return true;
     } catch {
+      if (authState === 'authenticated' && authenticatedUserId && navigator.serviceWorker?.controller) {
+        navigator.serviceWorker.controller.postMessage({
+          type: 'QUEUE_CASE_DRAFT',
+          endpoint: url,
+          method,
+          accountId: authenticatedUserId,
+          data: caseData
+        });
+        showStatus(translate('draftQueued', 'Draft queued and will sync when online.'));
+        return false;
+      }
       showStatus(translate('serverUnavailable', 'Server connection unavailable. Your draft remains on this device.'));
       return false;
     }
@@ -794,6 +834,7 @@
   let rowSequence = 0;
   let templateDrafts = {};
   let currentCaseId = null;
+  let authenticatedUserId = null;
   let savedCases = [];
   let authState = 'checking';
   let dirtySinceLoad = false;

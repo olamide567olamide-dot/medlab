@@ -9,6 +9,31 @@
   --site-white: #fff;
 }
 
+.low-data-toggle {
+  position: fixed;
+  z-index: 2999;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+  border: 2px solid var(--site-teal);
+  border-radius: 999px;
+  background: var(--site-white);
+  color: var(--site-ink);
+  padding: 0.65rem 0.85rem;
+  font-weight: 700;
+}
+
+html[data-low-data="true"] img,
+html[data-low-data="true"] picture,
+html[data-low-data="true"] video { display: none !important; }
+html[data-low-data="true"] { --site-paper: #fff; }
+
+html[dir="rtl"] { text-align: start; }
+[dir="rtl"] .site-policy-links,
+[dir="rtl"] .navbar-menu,
+[dir="rtl"] .mobile-nav-panel { direction: rtl; }
+[dir="rtl"] .site-consent-actions,
+[dir="rtl"] .site-consent-dialog-actions { flex-direction: row-reverse; }
+
 .site-skip-link {
   position: fixed;
   z-index: 3000;

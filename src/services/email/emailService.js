@@ -63,6 +63,24 @@ function createEmailService(config) {
         html: `<p>${message}</p>`
       });
     },
+    sendCommunityNotification(email, name, subject) {
+      const safeName = escapeHtml(name || 'Member');
+      return send({
+        to: email,
+        subject,
+        text: `Hello ${name || 'Member'}, there is a new reply or mention in Unify Medic community.`,
+        html: `<p>Hello ${safeName},</p><p>There is a new reply or mention in a Unify Medic community discussion.</p>`
+      });
+    },
+    sendNewsletterConfirmation(email, token) {
+      const link = `${config.appBaseUrl}/index.html?newsletterToken=${encodeURIComponent(token)}#newsletter-confirmation`;
+      return send({
+        to: email,
+        subject: 'Confirm your Unify Medic newsletter signup',
+        text: `Confirm your newsletter signup using this link: ${link}\nThis link expires in 24 hours. If you did not request this, ignore this email.`,
+        html: `<p>Confirm your newsletter signup by <a href="${link}">reviewing and confirming your request</a>.</p><p>This link expires in 24 hours. If you did not request this, ignore this email.</p>`
+      });
+    },
     sendContactMessage({ name, email, category, message }) {
       const safeName = escapeHtml(name);
       const safeEmail = escapeHtml(email);

@@ -19,10 +19,24 @@ function collectText(value, output = []) {
   return output;
 }
 
+function hasAffirmativeMatch(text, pattern) {
+  const matcher = new RegExp(pattern.source, `${pattern.flags}g`);
+  let match = matcher.exec(text);
+  while (match) {
+    const prefix = text.slice(Math.max(0, match.index - 80), match.index);
+    const clause = prefix.split(/[\r\n.!?;]|,\s*(?:but|however)\b|\b(?:but|however)\b/i).pop() || '';
+    if (!/\b(?:no|not|denies?|denied|without|negative for)\b(?:\s+\w+){0,5}\s*$/i.test(clause)) {
+      return true;
+    }
+    match = matcher.exec(text);
+  }
+  return false;
+}
+
 function detectEmergencyRedFlags(caseData, question) {
-  const text = collectText(caseData).concat(question).join(' ');
+  const texts = collectText(caseData).concat(question);
   const detected = redFlagPatterns
-    .filter(([pattern]) => pattern.test(text))
+    .filter(([pattern]) => texts.some((text) => hasAffirmativeMatch(text, pattern)))
     .map(([, description]) => description);
   const vitals = caseData.vitals || {};
   const oxygen = vitals.oxygenSaturation;

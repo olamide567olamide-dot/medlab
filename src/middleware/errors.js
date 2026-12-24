@@ -1,3 +1,5 @@
+const { captureServerError } = require('../services/monitoring/sentry');
+
 function notFound(req, res) {
   res.status(404).json({ error: 'Not found.' });
 }
@@ -14,6 +16,7 @@ function errorHandler(error, req, res, next) {
 
   if (status >= 500) {
     console.error('Request failed.', { requestId: req.id, code });
+    captureServerError(error, req.id, code);
   }
 
   return res.status(status).json({

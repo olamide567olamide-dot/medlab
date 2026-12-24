@@ -162,6 +162,7 @@ class MemoryAuthRepository {
       institution: user.institution,
       language: user.language,
       units: user.units || 'metric',
+      dataRegion: user.dataRegion || 'global',
       verification_status: user.verification_status
     };
   }
@@ -273,6 +274,22 @@ function setup() {
   return { app: createApp({ authService, config }), repository, emails, authService };
 }
 
+function secureTestAgent(app) {
+  let cookie;
+  const call = (method, path) => {
+    const current = request(app)[method](path);
+    if (cookie) current.set('Cookie', cookie);
+    return current;
+  };
+  return {
+    get: (path) => call('get', path),
+    post: (path) => call('post', path),
+    patch: (path) => call('patch', path),
+    setCookie(value) { cookie = value.split(';')[0]; },
+    clearCookie() { cookie = null; }
+  };
+}
+
 const signup = (email = 'learner@example.test') => ({
   name: 'Amina Learner',
   email,
@@ -294,7 +311,7 @@ async function createVerifiedAccount(state, email) {
 
 test('registers, verifies, logs in, rotates refresh sessions, and logs out', async () => {
   const state = setup();
-  const agent = request.agent(state.app);
+  const agent = secureTestAgent(state.app);
 
   const registration = await agent.post('/api/auth/register').send(signup());
   assert.equal(registration.status, 202);
@@ -309,10 +326,12 @@ test('registers, verifies, logs in, rotates refresh sessions, and logs out', asy
 
   const login = await agent.post('/api/auth/login')
     .send({ email: 'learner@example.test', password: 'Clinical123', remember: true });
+  agent.setCookie(login.headers['set-cookie'][0]);
   assert.equal(login.status, 200);
   assert.equal(login.body.user.email, 'learner@example.test');
   assert.equal(JSON.stringify(login.body).includes('token'), false);
   assert.match(login.headers['set-cookie'][0], /HttpOnly/);
+  assert.match(login.headers['set-cookie'][0], /Secure/);
   assert.match(login.headers['set-cookie'][0], /SameSite=Lax/);
   assert.equal((await agent.get('/api/auth/me')).body.user.role, 'student');
   const updatedProfile = await agent.patch('/api/profile').send({
@@ -322,18 +341,22 @@ test('registers, verifies, logs in, rotates refresh sessions, and logs out', asy
     country: 'GB',
     institution: 'Updated Institute',
     language: 'en-GB',
-    units: 'imperial'
+    units: 'imperial',
+    dataRegion: 'eu'
   });
   assert.equal(updatedProfile.status, 200);
   assert.equal(updatedProfile.body.profile.discipline, 'nursing');
   assert.equal(updatedProfile.body.profile.units, 'imperial');
+  assert.equal(updatedProfile.body.profile.dataRegion, 'eu');
 
   const refresh = await agent.post('/api/auth/refresh');
+  agent.setCookie(refresh.headers['set-cookie'][0]);
   assert.equal(refresh.status, 200);
   assert.equal((await agent.get('/api/auth/me')).status, 200);
   assert.equal([...state.repository.sessions.values()].filter((session) => session.revokedAt).length, 1);
 
   assert.equal((await agent.post('/api/auth/logout')).status, 204);
+  agent.clearCookie();
   assert.equal((await agent.get('/api/auth/me')).status, 401);
 });
 
@@ -356,7 +379,7 @@ test('registration and reset requests use non-enumerating responses', async () =
 test('password reset tokens expire, are single-use, and revoke prior sessions', async () => {
   const state = setup();
   const user = await createVerifiedAccount(state, 'reset@example.test');
-  const agent = request.agent(state.app);
+  const agent = secureTestAgent(state.app);
   await agent.post('/api/auth/login').send({ email: user.email, password: 'Clinical123' });
 
   const requested = await agent.post('/api/auth/password/reset-request').send({ email: user.email });
@@ -388,8 +411,10 @@ test('locks an account after repeated failed logins', async () => {
 test('requires MFA after enrollment and restricts verification reviews to admins', async () => {
   const state = setup();
   const user = await createVerifiedAccount(state, 'verified@example.test');
-  const agent = request.agent(state.app);
-  await agent.post('/api/auth/login').send({ email: user.email, password: 'Clinical123' });
+  const agent = secureTestAgent(state.app);
+  const initialLogin = await agent.post('/api/auth/login')
+    .send({ email: user.email, password: 'Clinical123' });
+  agent.setCookie(initialLogin.headers['set-cookie'][0]);
 
   const submitted = await agent.post('/api/profile/verification-requests')
     .send({ documentType: 'student_id', identifier: 'STUDENT-12345' });
@@ -404,14 +429,17 @@ test('requires MFA after enrollment and restricts verification reviews to admins
   assert.equal((await agent.post('/api/auth/totp/enable').send({ code })).status, 200);
 
   await agent.post('/api/auth/logout');
+  agent.clearCookie();
   const mfaPrompt = await agent.post('/api/auth/login')
     .send({ email: user.email, password: 'Clinical123' });
   assert.equal(mfaPrompt.status, 401);
   assert.equal(mfaPrompt.body.mfaRequired, true);
 
   const mfaCode = speakeasy.totp({ secret: secret.body.secret, encoding: 'base32' });
-  assert.equal((await agent.post('/api/auth/login')
-    .send({ email: user.email, password: 'Clinical123', code: mfaCode })).status, 200);
+  const mfaLogin = await agent.post('/api/auth/login')
+    .send({ email: user.email, password: 'Clinical123', code: mfaCode });
+  agent.setCookie(mfaLogin.headers['set-cookie'][0]);
+  assert.equal(mfaLogin.status, 200);
 
   user.role = 'admin';
   const adminRequests = await agent.get('/api/profile/admin/verification-requests');
@@ -448,6 +476,11 @@ test('serves the existing and new pages and rejects unlisted origins', async () 
     assert.equal((await request(state.app).get(page)).status, 200);
   }
   assert.equal((await request(state.app).get('/auth/signup.js')).status, 200);
+  const deletionPreflight = await request(state.app).options('/api/privacy/deletion')
+    .set('Origin', 'http://localhost:3000')
+    .set('Access-Control-Request-Method', 'DELETE');
+  assert.equal(deletionPreflight.status, 204);
+  assert.match(deletionPreflight.headers['access-control-allow-methods'], /DELETE/);
   assert.equal((await request(state.app).get('/health')
     .set('Origin', 'https://unlisted.example')).status, 403);
 });
