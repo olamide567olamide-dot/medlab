@@ -20,7 +20,14 @@ if (!['postgres:', 'postgresql:'].includes(parsedConnection.protocol)) {
   throw new Error('DATABASE_URL must use the postgres:// or postgresql:// protocol.');
 }
 
-const pool = new Pool({ connectionString });
+const poolConfig = { connectionString };
+if (parsedConnection.searchParams.get('sslmode') === 'require') {
+  parsedConnection.searchParams.delete('sslmode');
+  poolConfig.connectionString = parsedConnection.toString();
+  poolConfig.ssl = { rejectUnauthorized: true };
+}
+
+const pool = new Pool(poolConfig);
 
 pool.on('error', (error) => {
   console.error('Unexpected idle PostgreSQL client error.', {

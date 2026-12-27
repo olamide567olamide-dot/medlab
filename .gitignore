@@ -3,6 +3,10 @@ config.js
 .env.*
 !.env.example
 node_modules/
+*.log
 data/private/
 test-results/
+.lighthouse-before
+.lighthouse-after
+.axe-after
 playwright-report/

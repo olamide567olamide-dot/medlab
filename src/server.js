@@ -195,7 +195,6 @@ async function start() {
   const config = loadConfig();
   initializeSentry(config);
   const pool = require('./services/db/pool');
-  await pool.query('SELECT 1');
 
   const repository = new PgAuthRepository(pool);
   const emailService = createEmailService(config);
@@ -230,9 +229,16 @@ async function start() {
     aiService
   });
 
-  return app.listen(config.port, () => {
+  const server = app.listen(config.port, '0.0.0.0', () => {
     console.log(`Unify Medic server listening on port ${config.port}.`);
   });
+  try {
+    await pool.query('SELECT 1');
+  } catch (error) {
+    server.close();
+    throw error;
+  }
+  return server;
 }
 
 if (require.main === module) {

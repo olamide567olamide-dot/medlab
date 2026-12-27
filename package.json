@@ -4,6 +4,9 @@
   "description": "Unify Medical AI landing page and static frontend.",
   "private": true,
   "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
