@@ -8,9 +8,20 @@
   <link rel="stylesheet" href="/admin.css">
   <script src="/site.min.js" defer></script>
   <script src="/admin.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
 </head>
+
 <body>
-  <a class="site-skip-link" href="#main">Skip to administration</a>
+<header class="site-header"><div class="container"><a href="index.html" class="brand" aria-label="Unify Medic home"><span class="brand-word">Unify<span>Medic</span></span></a><nav aria-label="Main"><ul class="nav-links"><li><a href="dashboard.html">Dashboard</a></li><li><a href="diagnosis.html">Assistant</a></li><li><a href="case-new.html">New case</a></li><li><a href="practice.html">Practice</a></li><li><a href="tools.html">Tools</a></li></ul></nav><a class="nav-cta" id="navCta" href="login.html">Log in</a></div></header>
+
+<section class="page-hero"><div class="container"><h1>Administration - Unify Medic</h1></div></section>
+
+<main class="container section">
+<a class="site-skip-link" href="#main">Skip to administration</a>
   <header class="admin-header">
     <a href="dashboard.html">UNIFY MEDIC administration</a>
     <span id="roleLabel"></span>
@@ -34,6 +45,11 @@
       <section id="analytics"><h2>Analytics</h2><div id="analyticsData"></div></section>
       <section id="audit"><h2>Audit log</h2><button data-export="audit" class="export">Export CSV</button><div id="auditData"></div></section>
     </div>
-  </main>
+  </div>
+</main>
+<footer class="site-footer"><div class="container"><p class="disclaimer-line">Unify Medic is for education and clinical decision support. It does not replace professional medical judgment and is not for emergencies.</p><p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></p></div></footer>
 </body>
+
 </html>
+
+

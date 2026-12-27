@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New case - Unify Medic</title>
+<meta name="description" content="Build a structured, de-identified case.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand" aria-label="Unify Medic home"><svg class="brand-mark" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><defs><linearGradient id="um-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B7A9D"/><stop offset="1" stop-color="#0E3B47"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#um-bg)"/><path d="M19 15v19a13 13 0 0 0 26 0V15" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="15" r="4.2" fill="#8FE0D3"/><circle cx="45" cy="15" r="4.2" fill="#8FE0D3"/><path d="M32 24v14M25 31h14" stroke="#E8896B" stroke-width="4.6" stroke-linecap="round"/></svg><span class="brand-word">Unify<span>Medic</span></span></a>
+    <nav aria-label="Main"><ul class="nav-links"><li><a href="dashboard.html">Dashboard</a></li><li><a href="diagnosis.html">Assistant</a></li><li><a href="case-new.html" aria-current="page">New case</a></li><li><a href="practice.html">Practice</a></li><li><a href="tools.html">Tools</a></li></ul></nav>
+    <a class="nav-cta" id="navCta" href="login.html">Log in</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Case builder</span>
+    <h1>Build a structured case</h1>
+    <p>Enter the case step by step. Nothing that could identify a patient belongs here.</p>
+  </div>
+</section>
+
+<main class="container section">
+  <div class="callout callout-warn"><strong>Do not enter anything that identifies a patient</strong>No names, phone numbers, addresses, ID numbers or exact birth dates. Use age bands. Your draft is saved only in this browser.</div>
+  <div class="panel">
+    <ol class="stepper" id="stepper" aria-label="Case builder steps"></ol>
+    <div class="progress" role="progressbar" aria-label="Case builder progress" aria-valuemin="0" aria-valuemax="100"><span id="progressBar"></span></div>
+    <div id="draftNote" class="callout" role="status" hidden style="margin-top:1rem"><strong>Draft restored</strong>We loaded the draft saved in this browser.</div>
+    <form id="caseForm" novalidate style="margin-top:1.5rem">
+      <section data-step><h2 class="section-title">Presenting complaint</h2>
+        <div class="field"><label for="f_complaint">What brought the patient in? <span class="hint">required</span></label><textarea id="f_complaint" name="complaint" rows="3" aria-describedby="err-complaint" required></textarea>
+<div class="field-error" id="err-complaint" data-error-for="complaint"></div><div class="callout callout-warn" data-warn-for="complaint" role="alert" hidden></div></div>
+        <div class="field"><label for="f_duration">How long has it been going on? <span class="hint">for example 3 days</span></label><input type="text" id="f_duration" name="duration" autocomplete="off">
+<div class="callout callout-warn" data-warn-for="duration" role="alert" hidden></div></div>
+        <div class="field"><label for="f_setting">Setting</label><select id="f_setting" name="setting"><option value="">Select</option><option value="primary">Primary care</option><option value="emergency">Emergency</option><option value="ward">Ward</option><option value="community">Community</option><option value="other">Other</option></select></div>
+      </section>
+      <section data-step hidden><h2 class="section-title">History</h2>
+        <div class="field"><label for="f_history">History of the present illness</label><textarea id="f_history" name="history" rows="4" aria-describedby="err-history"></textarea>
+<div class="field-error" id="err-history" data-error-for="history"></div><div class="callout callout-warn" data-warn-for="history" role="alert" hidden></div></div><div class="field"><label for="f_pmh">Past medical history</label><textarea id="f_pmh" name="pmh" rows="3" aria-describedby="err-pmh"></textarea>
+<div class="field-error" id="err-pmh" data-error-for="pmh"></div><div class="callout callout-warn" data-warn-for="pmh" role="alert" hidden></div></div><div class="field"><label for="f_medicines">Current medicines <span class="hint">names only</span></label><textarea id="f_medicines" name="medicines" rows="3" aria-describedby="err-medicines"></textarea>
+<div class="field-error" id="err-medicines" data-error-for="medicines"></div><div class="callout callout-warn" data-warn-for="medicines" role="alert" hidden></div></div><div class="field"><label for="f_allergies">Allergies</label><textarea id="f_allergies" name="allergies" rows="2" aria-describedby="err-allergies"></textarea>
+<div class="field-error" id="err-allergies" data-error-for="allergies"></div><div class="callout callout-warn" data-warn-for="allergies" role="alert" hidden></div></div>
+      </section>
+      <section data-step hidden><h2 class="section-title">Vital signs</h2>
+        <div class="form-grid">
+          <div class="field"><label for="f_temp">Temperature</label><div class="inline-fields" style="grid-template-columns:2fr 1fr"><input type="number" id="f_temp" name="temp" step="any" inputmode="decimal" aria-describedby="err-temp"><select name="tempUnit" aria-label="Temperature unit"><option value="c">Â°C</option><option value="f">Â°F</option></select></div><div class="field-error" id="err-temp" data-error-for="temp"></div></div>
+          <div class="field"><label for="f_hr">Heart rate <span class="hint">beats/min</span></label><input type="number" id="f_hr" name="hr" step="any" inputmode="decimal" aria-describedby="err-hr"><div class="field-error" id="err-hr" data-error-for="hr"></div></div><div class="field"><label for="f_rr">Respiratory rate <span class="hint">breaths/min</span></label><input type="number" id="f_rr" name="rr" step="any" inputmode="decimal" aria-describedby="err-rr"><div class="field-error" id="err-rr" data-error-for="rr"></div></div><div class="field"><label for="f_spo2">SpO2 <span class="hint">%</span></label><input type="number" id="f_spo2" name="spo2" step="any" inputmode="decimal" aria-describedby="err-spo2"><div class="field-error" id="err-spo2" data-error-for="spo2"></div></div>
+          <div class="field"><label for="f_sbp">Systolic BP <span class="hint">mmHg</span></label><input type="number" id="f_sbp" name="sbp" step="any" inputmode="decimal" aria-describedby="err-sbp"><div class="field-error" id="err-sbp" data-error-for="sbp"></div></div><div class="field"><label for="f_dbp">Diastolic BP <span class="hint">mmHg</span></label><input type="number" id="f_dbp" name="dbp" step="any" inputmode="decimal" aria-describedby="err-dbp"><div class="field-error" id="err-dbp" data-error-for="dbp"></div></div>
+          <div class="field"><label for="f_weight">Weight</label><div class="inline-fields" style="grid-template-columns:2fr 1fr"><input type="number" id="f_weight" name="weight" step="any" inputmode="decimal" aria-describedby="err-weight"><select name="weightUnit" aria-label="Weight unit"><option value="kg">kg</option><option value="lb">lb</option></select></div><div class="field-error" id="err-weight" data-error-for="weight"></div></div><div class="field"><label for="f_height">Height</label><div class="inline-fields" style="grid-template-columns:2fr 1fr"><input type="number" id="f_height" name="height" step="any" inputmode="decimal" aria-describedby="err-height"><select name="heightUnit" aria-label="Height unit"><option value="cm">cm</option><option value="in">in</option></select></div><div class="field-error" id="err-height" data-error-for="height"></div></div>
+        </div>
+      </section>
+      <section data-step hidden><h2 class="section-title">Examination and tests</h2>
+        <div class="field"><label for="f_exam">Examination findings</label><textarea id="f_exam" name="exam" rows="4" aria-describedby="err-exam"></textarea>
+<div class="field-error" id="err-exam" data-error-for="exam"></div><div class="callout callout-warn" data-warn-for="exam" role="alert" hidden></div></div><div class="field"><label for="f_tests">Investigations and results <span class="hint">with units</span></label><textarea id="f_tests" name="tests" rows="4" aria-describedby="err-tests"></textarea>
+<div class="field-error" id="err-tests" data-error-for="tests"></div><div class="callout callout-warn" data-warn-for="tests" role="alert" hidden></div></div>
+      </section>
+      <section data-step hidden><h2 class="section-title">Context</h2>
+        <div class="form-grid">
+          <div class="field"><label for="f_ageBand">Age band</label><select id="f_ageBand" name="ageBand"><option value="">Select</option><option value="newborn">Newborn (0 to 28 days)</option><option value="infant">Infant (1 to 11 months)</option><option value="child">Child (1 to 11 years)</option><option value="adolescent">Adolescent (12 to 17 years)</option><option value="adult">Adult (18 to 64 years)</option><option value="older">Older adult (65 and over)</option></select></div><div class="field"><label for="f_sex">Sex</label><select id="f_sex" name="sex"><option value="">Select</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other or unknown</option></select></div>
+        </div>
+        <div class="field-error" data-error-for="ageBand"></div><div class="field-error" data-error-for="sex"></div>
+        <div style="margin-top:1rem"><div class="field"><label for="f_pregnancy">Pregnancy</label><select id="f_pregnancy" name="pregnancy"><option value="not_applicable">Not applicable</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select></div></div>
+      </section>
+      <section data-step hidden><h2 class="section-title">Review your case</h2>
+        <p class="muted">Check the details. Values are shown in metric units.</p>
+        <p id="reviewEmpty" class="empty-state" hidden>Nothing entered yet.</p>
+        <dl id="reviewList"></dl>
+        <div class="callout" style="margin-top:1rem"><strong>AI reasoning is not connected yet</strong>The next page shows a sample of how results will look. It is not an assessment of this case.</div>
+        <div class="btn-row" style="margin-top:1rem">
+          <button class="btn btn-sm" type="button" id="continueBtn">Continue to reasoning preview</button>
+          <button class="btn btn-sm btn-secondary" type="button" id="copyBtn">Copy summary</button>
+        </div>
+        <p id="copyNote" class="muted" role="status" hidden>Copied.</p>
+      </section>
+      <div class="btn-row" style="margin-top:1.5rem;justify-content:space-between">
+        <div class="btn-row"><button class="btn btn-sm btn-secondary" type="button" id="backBtn" hidden>Back</button><button class="btn btn-sm" type="button" id="nextBtn">Next</button></div>
+        <button class="link-btn" type="button" id="clearBtn">Clear draft</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="disclaimer-line">Unify Medic is for education and clinical decision support. It does not replace professional medical judgment and is not for emergencies.</p>
+    <p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="medical-disclaimer.html">Medical disclaimer</a> &middot; <a href="ai-use-policy.html">AI use</a> &middot; <a href="trust-and-safety.html">Trust &amp; safety</a></p>
+  </div>
+</footer>
+<script src="js/nav.js" defer></script>
+<script src="js/case-new.js" defer></script>
+</body>
+</html>
+

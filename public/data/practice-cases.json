@@ -1,0 +1,133 @@
+{
+  "note": "Simulated teaching cases. Draft content: a clinician must review it and add exact source editions or links before launch.",
+  "cases": [
+    {
+      "id": "peds-pneumonia", "track": "medicine_surgery", "level": "Beginner", "minutes": 5,
+      "title": "Fast breathing in a 2-year-old",
+      "summary": "A drowsy toddler with cough, fever and low oxygen saturation.",
+      "source": "WHO Pocket Book of Hospital Care for Children",
+      "steps": [
+        { "title": "Assessment",
+          "text": "A 2-year-old girl has had fever and cough for 3 days. She is drowsy but can be woken. Respiratory rate is 52 breaths per minute, there is lower chest wall indrawing, and SpO2 is 88% on room air.",
+          "question": "Which finding is the most urgent to act on?",
+          "choices": [
+            { "text": "SpO2 of 88% with chest indrawing", "correct": true, "feedback": "Hypoxia (SpO2 below 90%) with chest indrawing means severe pneumonia. It threatens life and needs oxygen and admission." },
+            { "text": "Fever of 38.5 °C", "feedback": "Fever is common and treatable, but it is not what threatens her life right now." },
+            { "text": "Cough for 3 days", "feedback": "The length of the cough helps with the history, but it does not decide urgency." }
+          ] },
+        { "title": "First action",
+          "text": "She is breathing fast and her lips look slightly blue.",
+          "question": "What should you do first?",
+          "choices": [
+            { "text": "Start oxygen and reassess her breathing", "correct": true, "feedback": "Treat hypoxia first. Oxygen is given when SpO2 is below 90%, and you then reassess." },
+            { "text": "Send her for a chest X-ray before any treatment", "feedback": "Do not delay oxygen for imaging. The diagnosis is clinical and she is unstable." },
+            { "text": "Give oral antibiotics and send her home", "feedback": "Severe pneumonia with hypoxia needs hospital care, not home treatment." }
+          ] },
+        { "title": "Ongoing care",
+          "text": "She is now on oxygen and her SpO2 is 94%.",
+          "question": "Which plan fits severe pneumonia?",
+          "choices": [
+            { "text": "Admit her, give injectable antibiotics per the local guideline, monitor oxygen saturation and keep up fluids and feeding", "correct": true, "feedback": "This follows standard severe pneumonia care. Always check the exact drugs and doses in your national guideline." },
+            { "text": "Give salbutamol only and review in a week", "feedback": "Salbutamol does not treat pneumonia, and a week is far too long for a child with hypoxia." },
+            { "text": "Give cough syrup and stop oxygen once she looks comfortable", "feedback": "Cough syrup has no place here, and oxygen should be stopped only when saturation stays safe without it." }
+          ] }
+      ]
+    },
+    {
+      "id": "post-op-deterioration", "track": "nursing", "level": "Intermediate", "minutes": 5,
+      "title": "Rising heart rate after surgery",
+      "summary": "Recognise deterioration on day 1 after abdominal surgery and escalate clearly.",
+      "source": "Hospital early warning score and escalation protocol (for example NEWS2)",
+      "steps": [
+        { "title": "Recognise",
+          "text": "A 45-year-old woman is on day 1 after abdominal surgery. Her heart rate has risen from 88 to 118, blood pressure has fallen from 118/76 to 92/58, respiratory rate is 24, she is restless, her hands are cool and her abdomen is firm and distended.",
+          "question": "What does this pattern suggest?",
+          "choices": [
+            { "text": "She is deteriorating: possible internal bleeding or shock", "correct": true, "feedback": "A rising heart rate, falling blood pressure, fast breathing, restlessness and a distended abdomen after surgery need urgent action." },
+            { "text": "A normal pain response that only needs analgesia", "feedback": "Pain can raise the heart rate, but low blood pressure with a distended abdomen points to something more serious." },
+            { "text": "Anxiety: reassure her and recheck in 4 hours", "feedback": "Waiting 4 hours could be dangerous. Do not label changes as anxiety until serious causes are excluded." }
+          ] },
+        { "title": "Act",
+          "text": "You have confirmed the readings.",
+          "question": "What is your priority?",
+          "choices": [
+            { "text": "Stay with her, check airway, breathing and circulation, call for urgent medical review and prepare oxygen and IV access as your protocol allows", "correct": true, "feedback": "Call for help early and keep assessing. Prepare what the team will need." },
+            { "text": "Give pain relief and document it", "feedback": "Treating pain alone ignores the signs of shock." },
+            { "text": "Wait for the next scheduled observations", "feedback": "Deterioration should be escalated immediately, not at the next round." }
+          ] },
+        { "title": "Communicate",
+          "text": "The doctor answers the phone.",
+          "question": "Which SBAR report is best?",
+          "choices": [
+            { "text": "Situation: her observations are deteriorating and her abdomen is distended. Background: day 1 after abdominal surgery. Assessment: I think she may be bleeding. Recommendation: please review her now.", "correct": true, "feedback": "A clear SBAR names the problem, the context, your concern and the action you want." },
+            { "text": "She is fine but a bit restless.", "feedback": "This understates the problem and gives no numbers." },
+            { "text": "Her blood pressure is 92/58.", "feedback": "One number without context or a request does not get the right response." }
+          ] }
+      ]
+    },
+    {
+      "id": "pseudohyperkalaemia", "track": "medical_lab_science", "level": "Intermediate", "minutes": 5,
+      "title": "A potassium of 6.8 mmol/L",
+      "summary": "Decide what to do with a result that does not fit the picture.",
+      "source": "Laboratory pre-analytical guidance (your local SOP)",
+      "steps": [
+        { "title": "Interpret",
+          "text": "A routine sample from a well outpatient shows potassium 6.8 mmol/L. All other results are normal. After centrifuging, the serum looks pink, and the sample travelled for 6 hours at room temperature before it was separated.",
+          "question": "What is the most likely explanation?",
+          "choices": [
+            { "text": "Haemolysis and delayed separation causing a falsely high potassium", "correct": true, "feedback": "Haemolysis and delay release potassium from cells, so the result can be falsely raised (pseudohyperkalaemia)." },
+            { "text": "A true severe hyperkalaemia, to be released without comment", "feedback": "Possible, but the pink serum, delay and normal remaining results make a sample problem more likely." },
+            { "text": "A calibration fault affecting every test", "feedback": "The other results are normal, so a fault affecting everything is unlikely." }
+          ] },
+        { "title": "Laboratory action",
+          "text": "The result is above your critical limit.",
+          "question": "What should the laboratory do?",
+          "choices": [
+            { "text": "Flag the sample as haemolysed, request a fresh sample and phone the requester about the critical, unexpected result", "correct": true, "feedback": "Comment on the sample quality, ask for a recollection and communicate directly." },
+            { "text": "Release 6.8 as a normal result", "feedback": "It is not normal, and a haemolysed sample must be reported as such." },
+            { "text": "Dilute the same tube and repeat the test", "feedback": "Dilution does not fix haemolysis. The sample needs to be recollected." }
+          ] },
+        { "title": "Advice",
+          "text": "The clinician asks what to do about the result.",
+          "question": "What is the best laboratory advice?",
+          "choices": [
+            { "text": "Correlate with symptoms and an ECG, and confirm on a fresh, correctly handled sample before treating a result that looks inconsistent. If the patient is unwell, treat urgently.", "correct": true, "feedback": "Laboratory results are interpreted together with the patient. An unwell patient is always treated without waiting." },
+            { "text": "Always treat immediately with insulin and glucose, whatever the patient looks like", "feedback": "Treatment depends on the whole clinical picture, not on one result from a poor sample." },
+            { "text": "Ignore the result because the sample was poor", "feedback": "Do not ignore it. Repeat it properly and keep the patient in view." }
+          ] }
+      ]
+    },
+    {
+      "id": "watery-diarrhoea-cluster", "track": "public_health", "level": "Intermediate", "minutes": 5,
+      "title": "A cluster of watery diarrhoea in a village",
+      "summary": "Respond to a possible outbreak: treat, investigate and prevent spread.",
+      "source": "WHO and national guidance on acute watery diarrhoea and cholera outbreaks",
+      "steps": [
+        { "title": "First response",
+          "text": "A health worker reports 12 people with acute watery diarrhoea in one village over 3 days. Two are severely dehydrated.",
+          "question": "What should happen first?",
+          "choices": [
+            { "text": "Treat the sick by dehydration status (ORS, IV fluids for severe cases), notify the district health team and start an investigation", "correct": true, "feedback": "Treat and report at the same time. Do not wait for laboratory confirmation to act." },
+            { "text": "Wait for laboratory confirmation before doing anything", "feedback": "Delay costs lives in a possible outbreak." },
+            { "text": "Close the village market immediately without investigating", "feedback": "Control measures should be guided by what the investigation finds." }
+          ] },
+        { "title": "Describe",
+          "text": "The district team arrives to investigate.",
+          "question": "Which tool best describes the outbreak?",
+          "choices": [
+            { "text": "A line list built on a clear case definition (person, place, time)", "correct": true, "feedback": "A line list shows who is affected, where and when, and helps find the source." },
+            { "text": "A press release to the media", "feedback": "Communication matters, but it does not describe the outbreak." },
+            { "text": "Waiting for national statistics", "feedback": "National data comes too late to guide the local response." }
+          ] },
+        { "title": "Control",
+          "text": "Cases are rising and many people use the same stream for drinking water.",
+          "question": "Which actions best reduce spread?",
+          "choices": [
+            { "text": "Safe water (chlorination or boiling), ORS points, handwashing and safe food messages, and active case finding", "correct": true, "feedback": "This combines treatment, water safety, hygiene and finding more cases." },
+            { "text": "Give antibiotics to everyone in the village as prevention", "feedback": "Mass antibiotics are not the standard response and can cause harm and resistance." },
+            { "text": "Stop all water collection from every source", "feedback": "People need water. Provide safe water rather than removing all supply." }
+          ] }
+      ]
+    }
+  ]
+}

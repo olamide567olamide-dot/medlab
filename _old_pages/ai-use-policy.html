@@ -1,0 +1,65 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Unify Medic's current reference and matching features work, including their sources and limitations.">
+  <title data-i18n="pages.ai.title">AI use policy</title>
+  <link rel="stylesheet" href="/legal.css">
+  <link rel="stylesheet" href="/site.min.css">
+  <script src="/site.min.js" defer></script>
+</head>
+<body>
+  <a class="site-skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
+  <div class="legal-shell">
+    <header class="legal-header">
+      <a class="legal-brand" href="index.html" data-i18n="common.home">Unify Medic home</a>
+      <span class="legal-eyebrow" data-i18n="common.draftLabel">Draft for legal review</span>
+    </header>
+    <main class="legal-card" id="main">
+      <p class="legal-eyebrow" data-i18n="common.draftLabel">Draft for legal review</p>
+      <h1 data-i18n="pages.ai.title">AI use policy</h1>
+      <p class="legal-updated" data-i18n="common.effectiveDate">Effective date: to be confirmed after legal review.</p>
+      <aside class="legal-draft" role="note" data-i18n="common.draftNotice">TODO: legal review. This placeholder is not final legal advice or a binding policy. A qualified lawyer must review, adapt to the jurisdictions where Unify Medic operates, and approve this text before publication.</aside>
+      <p data-i18n="pages.ai.intro">This page describes the current browser-based reference and matching features. TODO: legal review â€” confirm the deployed product, providers, model versions, and data flows before publication.</p>
+      <section aria-labelledby="ai-how-heading">
+        <h2 id="ai-how-heading" data-i18n="pages.ai.howHeading">How the current assistant works</h2>
+        <p data-i18n="pages.ai.howBody">The current reference assistant compares a question with a fixed set of topic keywords and stored educational text. A match-strength score reflects keyword overlap, not clinical confidence or a validated probability. The case assessment page uses symptom matching against an embedded reference list. These features do not establish a diagnosis.</p>
+      </section>
+      <section aria-labelledby="ai-sources-heading">
+        <h2 id="ai-sources-heading" data-i18n="pages.ai.sourcesHeading">Data sources</h2>
+        <p data-i18n="pages.ai.sourcesBody">The interface presents links to WHO, CDC and CDC Data, Mayo Clinic, NHS, and Taiwan's National Health Insurance Administration (NHI). For a low-match question, an optional English Wikipedia API lookup may provide a summary when functional consent is enabled. Availability, currency, relevance, and source quality can vary; links are suggestions, not endorsements or a guarantee of verification.</p>
+      </section>
+      <section aria-labelledby="ai-limits-heading">
+        <h2 id="ai-limits-heading" data-i18n="pages.ai.limitsHeading">Limitations and safe use</h2>
+        <p data-i18n="pages.ai.limitsBody">The reference content may be incomplete, outdated, or biased and may omit local guidelines, patient-specific factors, uncertainty, or red flags. Never enter real patient identifiers. Do not rely on a match score for triage or treatment. A qualified professional must check primary sources and exercise independent judgment.</p>
+      </section>
+      <section aria-labelledby="ai-report-heading">
+        <h2 id="ai-report-heading" data-i18n="pages.ai.reportHeading">Report a wrong or unsafe answer</h2>
+        <p data-i18n="pages.ai.reportBody">Use the Contact form and choose Wrong answer or Safety concern. Include the page, the non-identifying text that was wrong, and a source that supports your concern. Do not include patient names, dates, record numbers, or other identifying details.</p>
+        <p><a href="contact.html" data-i18n="common.contact">Contact</a></p>
+      </section>
+    </main>
+    <footer class="legal-footer">
+      <nav aria-label="Legal, safety and contact links" data-i18n-aria-label="common.footerLabel">
+        <strong data-i18n="common.footerIntro">Unify Medic information and policies</strong>
+        <ul class="legal-links">
+          <li><a href="terms.html" data-i18n="common.terms">Terms</a></li>
+          <li><a href="privacy.html" data-i18n="common.privacy">Privacy</a></li>
+          <li><a href="cookies.html" data-i18n="common.cookies">Cookies and consent</a></li>
+          <li><a href="medical-disclaimer.html" data-i18n="common.medicalDisclaimer">Medical disclaimer</a></li>
+          <li><a href="ai-use-policy.html" data-i18n="common.aiUse">AI use policy</a></li>
+          <li><a href="trust-and-safety.html" data-i18n="common.trust">Trust and safety</a></li>
+          <li><a href="contact.html" data-i18n="common.contact">Contact</a></li>
+        </ul>
+        <p><a href="cookies.html#preferences" data-open-cookie-settings data-i18n="common.cookieSettings">Cookie settings</a></p>
+      </nav>
+      <label class="legal-language" for="site-language" data-i18n="common.language">Language
+        <select class="site-language-select" id="site-language" aria-label="Language" data-i18n-aria-label="common.language">
+          <option value="en">English</option>
+        </select>
+      </label>
+    </footer>
+  </div>
+</body>
+</html>

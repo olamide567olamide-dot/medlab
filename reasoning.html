@@ -1,108 +1,88 @@
-﻿<!doctype html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clinical reasoning - Unify Medic</title>
-  <link rel="stylesheet" href="/site.min.css">
-  <link rel="stylesheet" href="/reasoning.css">
-  <script src="/site.min.js" defer></script>
-  <script src="/reasoning.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasoning results - Unify Medic</title>
+<meta name="description" content="Review structured clinical reasoning for a case.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to clinical reasoning</a>
-  <header class="reasoning-header">
-    <a href="index.html" class="brand" aria-label="Unify Medic home">UNIFYðŸŒŽMEDIC</a>
-    <div class="header-actions">
-      <button id="copyButton" type="button" class="button secondary">Copy</button>
-      <button id="printButton" type="button" class="button secondary">Print</button>
-      <button id="pdfButton" type="button" class="button secondary">Download PDF</button>
-    </div>
-  </header>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand" aria-label="Unify Medic home"><svg class="brand-mark" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><defs><linearGradient id="um-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B7A9D"/><stop offset="1" stop-color="#0E3B47"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#um-bg)"/><path d="M19 15v19a13 13 0 0 0 26 0V15" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="15" r="4.2" fill="#8FE0D3"/><circle cx="45" cy="15" r="4.2" fill="#8FE0D3"/><path d="M32 24v14M25 31h14" stroke="#E8896B" stroke-width="4.6" stroke-linecap="round"/></svg><span class="brand-word">Unify<span>Medic</span></span></a>
+    <nav aria-label="Main"><ul class="nav-links"><li><a href="dashboard.html">Dashboard</a></li><li><a href="diagnosis.html">Assistant</a></li><li><a href="case-new.html" aria-current="page">New case</a></li><li><a href="practice.html">Practice</a></li><li><a href="tools.html">Tools</a></li></ul></nav>
+    <a class="nav-cta" id="navCta" href="login.html">Log in</a>
+  </div>
+</header>
 
-  <main id="main" class="reasoning-main">
-    <div id="loadingState" class="state-panel" role="status" aria-live="polite">
-      <span class="spinner" aria-hidden="true"></span>
-      <p>Preparing clinical reasoningâ€¦</p>
-    </div>
-    <div id="errorState" class="state-panel error" role="alert" hidden>
-      <h1>Reasoning unavailable</h1>
-      <p id="errorMessage"></p>
-      <a class="button" href="disease_diagnosis_app%20front%203a.html">Return to case builder</a>
-    </div>
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Results</span>
+    <h1>Clinical reasoning results</h1>
+    <p>Ranked possibilities, red flags and next steps by discipline, with the uncertainty and sources shown.</p>
+  </div>
+</section>
 
-    <article id="report" hidden>
-      <section id="redFlagsSection" class="red-flags" aria-labelledby="redFlagsHeading" hidden>
-        <h1 id="redFlagsHeading">Red flags</h1>
-        <ul id="redFlagsList"></ul>
-      </section>
-
-      <section class="case-summary" aria-labelledby="summaryHeading">
-        <p class="eyebrow">Clinical reasoning report</p>
-        <h1 id="summaryHeading">Case summary</h1>
-        <p id="caseSummary"></p>
-      </section>
-
-      <section aria-labelledby="differentialsHeading">
-        <h2 id="differentialsHeading">Ranked differentials</h2>
-        <div id="differentials" class="differentials"></div>
-      </section>
-
-      <section aria-labelledby="nextStepsHeading">
-        <h2 id="nextStepsHeading">Suggested next steps</h2>
-        <ul id="nextSteps" class="check-list"></ul>
-        <h3>Discipline-specific actions</h3>
-        <ul id="disciplineActions" class="check-list"></ul>
-      </section>
-
-      <section aria-labelledby="uncertaintyHeading">
-        <h2 id="uncertaintyHeading">Uncertainty</h2>
-        <div class="uncertainty">
-          <span id="uncertaintyIndicator" class="uncertainty-indicator">Unknown</span>
-          <p id="uncertaintyText"></p>
-        </div>
-      </section>
-
-      <section aria-labelledby="changeHeading">
-        <h2 id="changeHeading">What would change the assessment</h2>
-        <ul id="assessmentChanges" class="check-list"></ul>
-      </section>
-
-      <section aria-labelledby="sourcesHeading">
-        <h2 id="sourcesHeading">Sources</h2>
-        <ul id="sourcesList" class="sources"></ul>
-      </section>
-
-      <aside class="disclaimer" aria-label="Medical disclaimer">
-        <strong>Educational decision support</strong>
-        <p>This is not a substitute for professional judgment or a diagnosis. Never use this output for emergencies. Seek local urgent care or emergency services when needed.</p>
-      </aside>
-
-      <section class="feedback-actions" aria-labelledby="feedbackHeading">
-        <h2 id="feedbackHeading">Was this reasoning useful?</h2>
-        <div class="button-row">
-          <button id="thumbsUp" type="button" class="button secondary" aria-pressed="false">Thumbs up</button>
-          <button id="thumbsDown" type="button" class="button secondary" aria-pressed="false">Thumbs down</button>
-          <button id="saveCase" type="button" class="button">Save to my cases</button>
-          <button id="reportUnsafe" type="button" class="button danger">Report wrong or unsafe answer</button>
-        </div>
-        <p id="actionStatus" role="status" aria-live="polite"></p>
-      </section>
-    </article>
-  </main>
-
-  <dialog id="feedbackDialog" aria-labelledby="feedbackDialogTitle">
-    <form id="feedbackForm" method="dialog">
-      <h2 id="feedbackDialogTitle">Feedback</h2>
-      <label for="feedbackReason">Reason</label>
-      <textarea id="feedbackReason" name="reason" maxlength="2000" required></textarea>
-      <div class="dialog-actions">
-        <button type="button" id="feedbackCancel" class="button secondary">Cancel</button>
-        <button type="submit" class="button">Submit feedback</button>
+<main class="container section">
+  <div class="callout callout-warn"><strong>Preview only</strong>This is sample output that shows how results will look. It is not an assessment of your case, and the AI service is not connected yet.</div>
+  <div class="layout-side">
+    <aside class="panel">
+      <h2 id="summaryHeading">Sample case</h2>
+      <dl id="caseSummary">
+        <div style="padding:.6rem 0"><dt style="font-weight:600">Presenting complaint</dt><dd>Adult with 3 days of fever, productive cough and pleuritic chest pain.</dd></div>
+        <div style="padding:.6rem 0;border-top:1px solid var(--line)"><dt style="font-weight:600">Vital signs</dt><dd>Temp 38.6 Â°C, HR 104/min, RR 24/min, BP 118/74 mmHg, SpO2 94%</dd></div>
+      </dl>
+      <a class="btn btn-sm btn-secondary" href="case-new.html" style="margin-top:.75rem">Edit case</a>
+    </aside>
+    <div class="stack">
+      <div class="callout callout-danger"><strong>Red flags to check now</strong>SpO2 below 92%, confusion, respiratory rate of 30 or more, low blood pressure, coughing blood, or sudden severe breathlessness need urgent senior review.</div>
+      <div class="panel"><h2>Ranked possibilities</h2>
+        <div class="table-wrap"><table class="data"><thead><tr><th>#</th><th>Condition</th><th>Supports</th><th>Argues against</th><th>Likelihood</th></tr></thead><tbody>
+          <tr><td>1</td><td><strong>Community-acquired pneumonia</strong></td><td>Fever, productive cough, pleuritic pain, fast breathing</td><td>No chest examination or imaging yet</td><td><span class="tag tag-high">Higher</span></td></tr>
+          <tr><td>2</td><td><strong>Acute bronchitis</strong></td><td>Cough and fever</td><td>Pleuritic pain and fast breathing are less typical</td><td><span class="tag tag-medium">Medium</span></td></tr>
+          <tr><td>3</td><td><strong>Pulmonary embolism</strong></td><td>Pleuritic chest pain, fast heart rate</td><td>Fever and productive cough are less typical; check risk factors</td><td><span class="tag tag-low">Lower</span></td></tr>
+          <tr><td>4</td><td><strong>Influenza or viral lower respiratory infection</strong></td><td>Fever and cough</td><td>Localised pleuritic pain</td><td><span class="tag tag-low">Lower</span></td></tr>
+        </tbody></table></div>
       </div>
-    </form>
-  </dialog>
+      <div class="panel"><h2>Uncertainty</h2>
+        <div class="progress" role="progressbar" aria-label="Confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span style="width:55%"></span></div>
+        <p style="margin-top:.5rem"><strong>Moderate.</strong> Examination and imaging are missing. These would change the assessment: a chest X-ray showing consolidation, a low oxygen saturation, or signs of a clot.</p>
+      </div>
+      <div class="panel"><h2>Suggested next steps by discipline</h2>
+        <div class="grid grid-2" style="margin-top:.75rem">
+          <div><span class="tag">Medicine &amp; Surgery</span><p>Assess severity with CURB-65, request a chest X-ray, and consider a PE risk score if pain is pleuritic and risk factors exist.</p></div>
+          <div><span class="tag">Nursing</span><p>Monitor vital signs and an early warning score, give oxygen per protocol, support fluids and comfort, and use infection precautions.</p></div>
+          <div><span class="tag">Laboratory</span><p>Blood count, inflammatory markers and cultures per local policy. Flag unexpected or critical results by phone.</p></div>
+          <div><span class="tag">Public Health</span><p>Check vaccination status, local circulation of influenza and other notifiable respiratory infections, and contacts at risk.</p></div>
+        </div>
+      </div>
+      <div class="panel"><h2>Sources</h2>
+        <ol><li>TODO: add guideline, edition and link for each statement above.</li><li>TODO: add the knowledge base record ids used.</li></ol>
+      </div>
+      <div class="panel"><h2>Was this helpful?</h2>
+        <div class="btn-row"><button class="btn btn-sm btn-secondary" id="upBtn" type="button" aria-pressed="false">Helpful</button><button class="btn btn-sm btn-secondary" id="downBtn" type="button" aria-pressed="false">Not helpful</button><button class="btn btn-sm btn-secondary" id="reportBtn" type="button">Report a wrong or unsafe answer</button><button class="btn btn-sm" id="printBtn" type="button">Print or save as PDF</button></div>
+        <p id="thanks" class="callout" role="status" hidden style="margin-top:1rem"></p>
+        <div id="reportBox" hidden style="margin-top:1rem"><label for="reportText" style="font-weight:600">What was wrong or unsafe?</label><textarea id="reportText" rows="3"></textarea><button class="btn btn-sm" id="reportSend" type="button" style="margin-top:.75rem">Send report</button></div>
+      </div>
+      <div class="callout callout-warn"><strong>Educational use only</strong>Decision support for professionals and students. Not a diagnosis, not for emergencies, and it does not replace professional judgment.</div>
+    </div>
+  </div>
+</main>
 
-  <script type="text/plain" data-consent="functional" data-src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<footer class="site-footer">
+  <div class="container">
+    <p class="disclaimer-line">Unify Medic is for education and clinical decision support. It does not replace professional medical judgment and is not for emergencies.</p>
+    <p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="medical-disclaimer.html">Medical disclaimer</a> &middot; <a href="ai-use-policy.html">AI use</a> &middot; <a href="trust-and-safety.html">Trust &amp; safety</a></p>
+  </div>
+</footer>
+<script src="js/nav.js" defer></script>
+<script src="js/reasoning.js" defer></script>
 </body>
 </html>
+

@@ -1,56 +1,64 @@
-﻿<!doctype html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clinical tools - Unify Medic</title>
-  <link rel="stylesheet" href="/site.min.css">
-  <link rel="stylesheet" href="/tools/tools.css">
-  <script src="/site.min.js" defer></script>
-  <script src="/tools/calculators.js" defer></script>
-  <script src="/tools/tools.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical tools - Unify Medic</title>
+<meta name="description" content="Validated clinical calculators and unit converters.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <a class="site-skip-link" href="#main">Skip to calculators</a>
-  <header class="tools-header">
-    <a href="dashboard.html">UNIFY MEDIC</a>
-    <span id="offlineStatus" role="status">Checking offline availabilityâ€¦</span>
-  </header>
-  <main id="main" class="tools-main">
-    <h1>Clinical calculators and references</h1>
-    <p>Educational tools. Verify all inputs and use local/current clinical protocols. Offline use requires one successful page load.</p>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand" aria-label="Unify Medic home"><svg class="brand-mark" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><defs><linearGradient id="um-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B7A9D"/><stop offset="1" stop-color="#0E3B47"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#um-bg)"/><path d="M19 15v19a13 13 0 0 0 26 0V15" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="15" r="4.2" fill="#8FE0D3"/><circle cx="45" cy="15" r="4.2" fill="#8FE0D3"/><path d="M32 24v14M25 31h14" stroke="#E8896B" stroke-width="4.6" stroke-linecap="round"/></svg><span class="brand-word">Unify<span>Medic</span></span></a>
+    <nav aria-label="Main"><ul class="nav-links"><li><a href="dashboard.html">Dashboard</a></li><li><a href="diagnosis.html">Assistant</a></li><li><a href="case-new.html">New case</a></li><li><a href="practice.html">Practice</a></li><li><a href="tools.html" aria-current="page">Tools</a></li></ul></nav>
+    <a class="nav-cta" id="navCta" href="login.html">Log in</a>
+  </div>
+</header>
 
-    <label for="toolSelect">Choose a tool</label>
-    <select id="toolSelect">
-      <option value="bmi">BMI</option>
-      <option value="bsa">Body surface area</option>
-      <option value="gcs">Glasgow Coma Scale</option>
-      <option value="qsofa">qSOFA</option>
-      <option value="curb65">CURB-65</option>
-      <option value="wells">Wells DVT</option>
-      <option value="chadsvasc">CHA2DS2-VASc</option>
-      <option value="egfr">eGFR CKD-EPI</option>
-      <option value="anion">Anion gap</option>
-      <option value="calcium">Corrected calcium</option>
-      <option value="dose">Weight-based dose</option>
-      <option value="fluid">Fluid calculator</option>
-      <option value="convert">Unit converter</option>
-      <option value="lab">Lab reference lookup</option>
-    </select>
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Tools</span>
+    <h1>Clinical tools and calculators</h1>
+    <p>Scores, body measures, kidney and laboratory calculations, and unit conversion in one place.</p>
+  </div>
+</section>
 
-    <form id="toolForm" novalidate></form>
-    <section id="result" class="result" aria-live="polite" hidden>
-      <h2>Result</h2>
-      <p id="resultValue"></p>
-      <h3>Interpretation</h3>
-      <p id="interpretation"></p>
-      <h3>Steps</h3>
-      <ol id="steps"></ol>
-      <h3>Warnings</h3>
-      <ul id="warnings"></ul>
-      <h3>Source and version note</h3>
-      <p id="source"></p>
-    </section>
-  </main>
+<main class="container section">
+  <div class="callout callout-warn"><strong>Check before you act</strong>Calculators support, and never replace, clinical judgment. Confirm important results against your guideline and local protocol.</div>
+  <div class="tabs" role="tablist" aria-label="Tool groups"><button class="tab" type="button" role="tab" id="tab-scores" aria-controls="panel-scores" aria-selected="false">Scores</button><button class="tab" type="button" role="tab" id="tab-body" aria-controls="panel-body" aria-selected="false">Body measures</button><button class="tab" type="button" role="tab" id="tab-labs" aria-controls="panel-labs" aria-selected="false">Labs and kidney</button><button class="tab" type="button" role="tab" id="tab-convert" aria-controls="panel-convert" aria-selected="false">Unit converter</button></div>
+  <div id="panel-scores" role="tabpanel" aria-labelledby="tab-scores" class="tabpanel" hidden><div class="grid grid-3"><div class="panel"><h3>Glasgow Coma Scale</h3>
+<form id="gcsForm" novalidate><div class="field"><label for="g_e">Eye opening</label><select id="g_e" name="eye"><option value="">Select</option><option value="4">4 Spontaneous</option><option value="3">3 To voice</option><option value="2">2 To pain</option><option value="1">1 None</option></select></div><div class="field"><label for="g_v">Verbal response</label><select id="g_v" name="verbal"><option value="">Select</option><option value="5">5 Oriented</option><option value="4">4 Confused</option><option value="3">3 Words only</option><option value="2">2 Sounds only</option><option value="1">1 None</option></select></div><div class="field"><label for="g_m">Motor response</label><select id="g_m" name="motor"><option value="">Select</option><option value="6">6 Obeys commands</option><option value="5">5 Localises pain</option><option value="4">4 Withdraws from pain</option><option value="3">3 Flexion to pain</option><option value="2">2 Extension to pain</option><option value="1">1 None</option></select></div><div class="btn-row"><button class="btn btn-sm" type="submit">Calculate</button><button class="btn btn-sm btn-secondary" type="reset">Clear</button></div></form><div id="gcsResult" class="result-box" role="status" aria-live="polite" hidden style="margin-top:1rem"></div></div><div class="panel"><h3>qSOFA</h3><p class="muted" style="font-size:.88rem;margin-bottom:.75rem">Quick bedside screen for higher risk from suspected infection.</p>
+<form id="qsofaForm" novalidate><div class="field"><label for="q_rr">Respiratory rate <span class="hint">breaths/min</span></label><input type="number" id="q_rr" name="rr" step="any" inputmode="decimal"></div><div class="field"><label for="q_sbp">Systolic BP <span class="hint">mmHg</span></label><input type="number" id="q_sbp" name="sbp" step="any" inputmode="decimal"></div><label class="check"><input type="checkbox" name="mental"> Altered mentation (GCS below 15)</label><div class="btn-row"><button class="btn btn-sm" type="submit">Calculate</button><button class="btn btn-sm btn-secondary" type="reset">Clear</button></div></form><div id="qsofaResult" class="result-box" role="status" aria-live="polite" hidden style="margin-top:1rem"></div></div><div class="panel"><h3>CURB-65</h3><p class="muted" style="font-size:.88rem;margin-bottom:.75rem">Severity of community-acquired pneumonia.</p>
+<form id="curbForm" novalidate><div class="field"><label for="c_age">Age <span class="hint">years</span></label><input type="number" id="c_age" name="age" step="any" inputmode="decimal"></div><div class="field"><label for="c_rr">Respiratory rate</label><input type="number" id="c_rr" name="rr" step="any" inputmode="decimal"></div><div class="field"><label for="c_sbp">Systolic BP</label><input type="number" id="c_sbp" name="sbp" step="any" inputmode="decimal"></div><div class="field"><label for="c_dbp">Diastolic BP</label><input type="number" id="c_dbp" name="dbp" step="any" inputmode="decimal"></div><div class="inline-fields"><div class="field"><label for="c_urea">Urea</label><input type="number" id="c_urea" name="urea" step="any" inputmode="decimal"></div><div class="field"><label for="c_uu">Unit</label><select id="c_uu" name="ureaUnit"><option value="mmol">mmol/L</option><option value="bun">BUN mg/dL</option></select></div></div><label class="check"><input type="checkbox" name="confusion"> New confusion</label><div class="btn-row"><button class="btn btn-sm" type="submit">Calculate</button><button class="btn btn-sm btn-secondary" type="reset">Clear</button></div></form><div id="curbResult" class="result-box" role="status" aria-live="polite" hidden style="margin-top:1rem"></div></div></div></div>
+  <div id="panel-body" role="tabpanel" aria-labelledby="tab-body" class="tabpanel" hidden><div class="grid grid-2"><div class="panel"><h3>BMI and body surface area</h3><p class="muted" style="font-size:.88rem;margin-bottom:.75rem">For adults. Children need age and sex growth centiles.</p>
+<form id="bmiForm" novalidate><div class="inline-fields"><div class="field"><label for="b_w">Weight</label><input type="number" id="b_w" name="weight" step="any" inputmode="decimal"></div><div class="field"><label for="b_wu">Unit</label><select id="b_wu" name="wu"><option value="kg">kg</option><option value="lb">lb</option></select></div></div><div class="inline-fields"><div class="field"><label for="b_h">Height</label><input type="number" id="b_h" name="height" step="any" inputmode="decimal"></div><div class="field"><label for="b_hu">Unit</label><select id="b_hu" name="hu"><option value="cm">cm</option><option value="in">in</option></select></div></div><div class="btn-row"><button class="btn btn-sm" type="submit">Calculate</button><button class="btn btn-sm btn-secondary" type="reset">Clear</button></div></form><div id="bmiResult" class="result-box" role="status" aria-live="polite" hidden style="margin-top:1rem"></div></div></div></div>
+  <div id="panel-labs" role="tabpanel" aria-labelledby="tab-labs" class="tabpanel" hidden><div class="grid grid-3"><div class="panel"><h3>eGFR (CKD-EPI 2021)</h3><p class="muted" style="font-size:.88rem;margin-bottom:.75rem">Estimated kidney function in adults.</p>
+<form id="egfrForm" novalidate><div class="inline-fields"><div class="field"><label for="e_cr">Creatinine</label><input type="number" id="e_cr" name="scr" step="any" inputmode="decimal"></div><div class="field"><label for="e_cu">Unit</label><select id="e_cu" name="scrUnit"><option value="mgdl">mg/dL</option><option value="umol">Âµmol/L</option></select></div></div><div class="field"><label for="e_age">Age <span class="hint">18 or more</span></label><input type="number" id="e_age" name="age" step="any" inputmode="decimal"></div><div class="field"><label for="e_sex">Sex</label><select id="e_sex" name="sex"><option value="">Select</option><option value="female">Female</option><option value="male">Male</option></select></div><div class="btn-row"><button class="btn btn-sm" type="submit">Calculate</button><button class="btn btn-sm btn-secondary" type="reset">Clear</button></div></form><div id="egfrResult" class="result-box" role="status" aria-live="polite" hidden style="margin-top:1rem"></div></div><div class="panel"><h3>Anion gap</h3><p class="muted" style="font-size:.88rem;margin-bottom:.75rem">Na minus (Cl + HCO3). Ranges differ between laboratories.</p>
+<form id="gapForm" novalidate><div class="field"><label for="a_na">Sodium <span class="hint">mmol/L</span></label><input type="number" id="a_na" name="na" step="any" inputmode="decimal"></div><div class="field"><label for="a_cl">Chloride <span class="hint">mmol/L</span></label><input type="number" id="a_cl" name="cl" step="any" inputmode="decimal"></div><div class="field"><label for="a_hc">Bicarbonate <span class="hint">mmol/L</span></label><input type="number" id="a_hc" name="hco3" step="any" inputmode="decimal"></div><div class="btn-row"><button class="btn btn-sm" type="submit">Calculate</button><button class="btn btn-sm btn-secondary" type="reset">Clear</button></div></form><div id="gapResult" class="result-box" role="status" aria-live="polite" hidden style="margin-top:1rem"></div></div><div class="panel"><h3>Corrected calcium</h3>
+<form id="calciumForm" novalidate><div class="field"><label for="k_sys">Units</label><select id="k_sys" name="system"><option value="conv">mg/dL and g/dL</option><option value="si">mmol/L and g/L</option></select></div><div class="field"><label for="k_ca">Total calcium <span class="hint"><span id="caUnit">mg/dL</span></span></label><input type="number" id="k_ca" name="ca" step="any" inputmode="decimal"></div><div class="field"><label for="k_alb">Albumin <span class="hint"><span id="albUnit">g/dL</span></span></label><input type="number" id="k_alb" name="alb" step="any" inputmode="decimal"></div><div class="btn-row"><button class="btn btn-sm" type="submit">Calculate</button><button class="btn btn-sm btn-secondary" type="reset">Clear</button></div></form><div id="calciumResult" class="result-box" role="status" aria-live="polite" hidden style="margin-top:1rem"></div></div></div></div>
+  <div id="panel-convert" role="tabpanel" aria-labelledby="tab-convert" class="tabpanel" hidden><div class="grid grid-2"><div class="panel" style="max-width:560px"><h3>Unit converter</h3><form id="convForm" novalidate>
+<div class="field"><label for="v_kind">Measurement</label><select id="v_kind" name="kind"></select></div>
+<div class="field"><label for="v_dir">Direction</label><select id="v_dir" name="dir"><option value="ab"></option><option value="ba"></option></select></div>
+<div class="field"><label for="v_val">Value</label><input type="number" id="v_val" name="value" step="any" inputmode="decimal"></div>
+<div class="btn-row"><button class="btn btn-sm" type="submit">Convert</button><button class="btn btn-sm btn-secondary" type="reset">Clear</button></div></form>
+<div id="convResult" class="result-box" role="status" aria-live="polite" hidden style="margin-top:1rem"></div></div></div></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="disclaimer-line">Unify Medic is for education and clinical decision support. It does not replace professional medical judgment and is not for emergencies.</p>
+    <p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="medical-disclaimer.html">Medical disclaimer</a> &middot; <a href="ai-use-policy.html">AI use</a> &middot; <a href="trust-and-safety.html">Trust &amp; safety</a></p>
+  </div>
+</footer>
+<script src="js/nav.js" defer></script>
+<script src="js/clinical-formulas.js" defer></script>
+<script src="js/tools.js" defer></script>
 </body>
 </html>
+

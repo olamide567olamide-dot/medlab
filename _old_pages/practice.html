@@ -1,0 +1,89 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice - Unify Medic</title>
+  <link rel="stylesheet" href="/site.min.css">
+  <link rel="stylesheet" href="/practice.css">
+  <script src="/site.min.js" defer></script>
+  <script src="/practice.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to practice</a>
+  <header class="practice-header">
+    <a href="dashboard.html" aria-label="Unify Medic dashboard">UNIFY MEDIC</a>
+  </header>
+  <main id="main" class="practice-main">
+    <h1>Clinical practice</h1>
+    <p>Simulated learning cases. Content is educational and must not replace professional judgment.</p>
+
+    <div class="filters" aria-label="Practice filters">
+      <label>Discipline
+        <select id="disciplineFilter">
+          <option value="">All disciplines</option>
+          <option>medicine and surgery</option>
+          <option>nursing</option>
+          <option>medical laboratory science</option>
+          <option>public health</option>
+          <option>pharmacy</option>
+        </select>
+      </label>
+      <label>Difficulty
+        <select id="difficultyFilter">
+          <option value="">All levels</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="loading" class="loading" role="status" aria-live="polite">Loading learning contentâ€¦</div>
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <section aria-labelledby="tracksHeading">
+      <h2 id="tracksHeading">Tracks</h2>
+      <div id="tracks" class="cards"></div>
+    </section>
+
+    <section aria-labelledby="casesHeading">
+      <h2 id="casesHeading">Simulated cases</h2>
+      <div id="cases" class="cards"></div>
+    </section>
+
+    <section aria-labelledby="quizHeading">
+      <h2 id="quizHeading">Quiz bank</h2>
+      <div id="quizzes" class="cards"></div>
+    </section>
+
+    <section aria-labelledby="historyHeading">
+      <h2 id="historyHeading">Attempt history</h2>
+      <div id="attemptHistory" class="history"></div>
+    </section>
+
+    <section aria-labelledby="certificateHeading">
+      <h2 id="certificateHeading">Certificate</h2>
+      <p>Completion certificates are a learning record, not proof of accreditation.</p>
+      <a id="certificateLink" class="button" href="certificate.html">Open certificate template</a>
+    </section>
+  </main>
+
+  <dialog id="caseDialog" aria-labelledby="caseDialogTitle">
+    <div class="dialog-header">
+      <h2 id="caseDialogTitle">Practice case</h2>
+      <button id="closeCase" type="button" class="button secondary">Close</button>
+    </div>
+    <div id="caseProgress" class="stepper" aria-label="Case progress"></div>
+    <div id="caseContent"></div>
+  </dialog>
+
+  <dialog id="quizDialog" aria-labelledby="quizDialogTitle">
+    <div class="dialog-header">
+      <h2 id="quizDialogTitle">Quiz</h2>
+      <button id="closeQuiz" type="button" class="button secondary">Close</button>
+    </div>
+    <form id="quizForm"></form>
+  </dialog>
+</body>
+</html>
