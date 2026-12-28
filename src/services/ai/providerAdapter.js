@@ -102,6 +102,115 @@ class OpenAICompatibleProvider {
   }
 }
 
+function retryAfterMilliseconds(value) {
+  const fallback = 500;
+  if (typeof value !== 'string' || !value.trim()) return fallback;
+
+  const seconds = Number(value);
+  if (Number.isFinite(seconds) && seconds >= 0) {
+    return Math.min(seconds * 1000, 2147483647);
+  }
+
+  const timestamp = Date.parse(value);
+  if (!Number.isFinite(timestamp)) return fallback;
+  return Math.min(Math.max(0, timestamp - Date.now()), 2147483647);
+}
+
+class GroqProvider {
+  constructor({
+    baseUrl = 'https://api.groq.com/openai/v1',
+    apiKey,
+    timeoutMs = 30000,
+    fetchImpl = globalThis.fetch,
+    sleepImpl = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))
+  }) {
+    if (typeof fetchImpl !== 'function') {
+      throw new Error('A Fetch-compatible implementation is required for the Groq provider.');
+    }
+    if (!apiKey || !apiKey.trim()) {
+      throw new Error('GROQ_API_KEY is required when AI_PROVIDER=groq.');
+    }
+    this.baseUrl = baseUrl.replace(/\/+$/, '');
+    this.apiKey = apiKey;
+    this.timeoutMs = timeoutMs;
+    this.fetch = fetchImpl;
+    this.sleep = sleepImpl;
+  }
+
+  async generate({ model, systemPrompt, userPrompt }) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), this.timeoutMs);
+      let retryDelay;
+      try {
+        const response = await this.fetch(`${this.baseUrl}/chat/completions`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${this.apiKey}`
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            model,
+            messages: [
+              { role: 'system', content: systemPrompt },
+              { role: 'user', content: userPrompt }
+            ],
+            response_format: { type: 'json_object' },
+            temperature: 0.2
+          })
+        });
+
+        if (response.status === 401) {
+          throw new AIProviderError('Groq authentication failed. Check GROQ_API_KEY.');
+        }
+        if (response.status === 429) {
+          if (attempt === 0) {
+            retryDelay = retryAfterMilliseconds(response.headers?.get?.('retry-after'));
+          } else {
+            throw new AIProviderError('Groq is rate-limited. Please wait before trying again.', {
+              retryable: true
+            });
+          }
+        } else if (!response.ok) {
+          throw new AIProviderError('Groq could not complete the request.', {
+            retryable: response.status >= 500
+          });
+        } else {
+          let payload;
+          try {
+            payload = await response.json();
+          } catch {
+            throw new AIProviderError('Groq returned an invalid response.');
+          }
+          const content = payload?.choices?.[0]?.message?.content;
+          if (typeof content !== 'string') {
+            throw new AIProviderError('Groq returned an invalid response.');
+          }
+          return {
+            content,
+            modelName: model,
+            modelVersion: typeof payload.model === 'string' ? payload.model : model
+          };
+        }
+      } catch (error) {
+        if (error instanceof AIProviderError) throw error;
+        if (error?.name === 'AbortError') {
+          throw new AIProviderError('Groq request timed out. Please try again.');
+        }
+        throw new AIProviderError('Groq is unavailable right now. Please try again later.');
+      } finally {
+        clearTimeout(timeout);
+      }
+
+      if (retryDelay !== undefined) await this.sleep(retryDelay);
+    }
+    throw new AIProviderError('Groq is rate-limited. Please wait before trying again.', {
+      retryable: true
+    });
+  }
+}
+
 function createProviderAdapter(config, options = {}) {
   if (config.aiProvider === 'mock') return new MockAIProvider(config.aiModel);
   if (config.aiProvider === 'openai-compatible') {
@@ -113,6 +222,14 @@ function createProviderAdapter(config, options = {}) {
       ...options
     });
   }
+  if (config.aiProvider === 'groq') {
+    return new GroqProvider({
+      baseUrl: config.groqBaseUrl,
+      apiKey: config.groqApiKey,
+      timeoutMs: 30000,
+      ...options
+    });
+  }
   throw new Error('The configured AI provider is not supported.');
 }
 
@@ -120,5 +237,6 @@ module.exports = {
   AIProviderError,
   MockAIProvider,
   OpenAICompatibleProvider,
+  GroqProvider,
   createProviderAdapter
 };

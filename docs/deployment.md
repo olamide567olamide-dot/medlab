@@ -50,6 +50,18 @@ content unreadable. Restrict access and retain a protected recovery copy.
 Set a real hosted AI provider for production; the application rejects the mock
 provider in production. Keep all AI credentials server-side.
 
+### Using Groq
+
+In Render, set `AI_PROVIDER=groq` and `GROQ_API_KEY` to a Groq API key.
+`GROQ_MODEL` is optional and defaults to `openai/gpt-oss-120b`;
+`GROQ_BASE_URL` defaults to `https://api.groq.com/openai/v1`. The provider uses
+Groq chat completions and makes no network call during startup.
+
+Groq chat does not provide this app's embeddings. Groq mode uses the existing
+local hash embedding implementation for retrieval. Re-ingest the knowledge
+corpus with `npm run knowledge:reingest` when switching embedding models so
+stored vectors match the active retrieval provider.
+
 ## Release sequence
 
 1. Deploy and test staging against its own database.

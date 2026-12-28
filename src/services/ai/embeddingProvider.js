@@ -122,6 +122,13 @@ function createEmbeddingProvider(config, options = {}) {
       provider: config.aiProvider
     });
   }
+  if (config.aiProvider === 'groq') {
+    return new MockEmbeddingProvider({
+      model: config.aiEmbeddingModel,
+      dimensions: config.aiEmbeddingDimensions,
+      provider: 'groq-local-hash'
+    });
+  }
   if (config.aiProvider === 'openai-compatible') {
     return new OpenAICompatibleEmbeddingProvider({
       baseUrl: config.aiBaseUrl,

@@ -18,13 +18,22 @@ function positiveInteger(name, fallback) {
 
 function loadAIConfig(nodeEnv = process.env.NODE_ENV || 'development') {
   const aiProvider = (process.env.AI_PROVIDER || 'mock').trim();
-  if (!['mock', 'openai-compatible'].includes(aiProvider)) {
-    throw new Error('AI_PROVIDER must be mock or openai-compatible.');
+  if (!['mock', 'openai-compatible', 'groq'].includes(aiProvider)) {
+    throw new Error('AI_PROVIDER must be mock, openai-compatible, or groq.');
   }
   if (nodeEnv === 'production' && aiProvider === 'mock') {
     throw new Error('AI_PROVIDER must use a configured model provider in production.');
   }
-  const aiModel = (process.env.AI_MODEL || (aiProvider === 'mock' ? 'unify-medic-mock-v1' : '')).trim();
+  const groqApiKey = (process.env.GROQ_API_KEY || '').trim();
+  if (aiProvider === 'groq' && !groqApiKey) {
+    throw new Error('GROQ_API_KEY is required when AI_PROVIDER=groq.');
+  }
+  const groqModel = (process.env.GROQ_MODEL || '').trim() || 'openai/gpt-oss-120b';
+  const groqBaseUrl = (process.env.GROQ_BASE_URL || '').trim().replace(/\/+$/, '')
+    || 'https://api.groq.com/openai/v1';
+  const aiModel = aiProvider === 'groq'
+    ? groqModel
+    : (process.env.AI_MODEL || (aiProvider === 'mock' ? 'unify-medic-mock-v1' : '')).trim();
   if (!aiModel) {
     throw new Error('AI_MODEL is required when using a hosted AI provider.');
   }
@@ -52,13 +61,31 @@ function loadAIConfig(nodeEnv = process.env.NODE_ENV || 'development') {
       throw new Error('AI_API_KEY is required for the OpenAI hosted endpoint.');
     }
   }
+  if (aiProvider === 'groq') {
+    let parsedGroqBaseUrl;
+    try {
+      parsedGroqBaseUrl = new URL(groqBaseUrl);
+    } catch {
+      throw new Error('GROQ_BASE_URL must be a valid HTTP(S) URL.');
+    }
+    if (!['http:', 'https:'].includes(parsedGroqBaseUrl.protocol)
+      || parsedGroqBaseUrl.username
+      || parsedGroqBaseUrl.password
+      || parsedGroqBaseUrl.search
+      || parsedGroqBaseUrl.hash) {
+      throw new Error('GROQ_BASE_URL must be an HTTP(S) base URL without credentials, query, or fragment.');
+    }
+    if (nodeEnv === 'production' && parsedGroqBaseUrl.protocol !== 'https:') {
+      throw new Error('GROQ_BASE_URL must use HTTPS in production.');
+    }
+  }
   const aiTimeoutMs = positiveInteger('AI_TIMEOUT_MS', 20000);
   const aiMaxRetries = Number(process.env.AI_MAX_RETRIES || 2);
   if (!Number.isInteger(aiMaxRetries) || aiMaxRetries < 0 || aiMaxRetries > 5) {
     throw new Error('AI_MAX_RETRIES must be an integer between 0 and 5.');
   }
   const aiEmbeddingModel = (process.env.AI_EMBEDDING_MODEL
-    || (aiProvider === 'mock' ? 'local-hash-1536-v1' : 'text-embedding-3-small')).trim();
+    || (['mock', 'groq'].includes(aiProvider) ? 'local-hash-1536-v1' : 'text-embedding-3-small')).trim();
   const aiEmbeddingDimensions = Number(process.env.AI_EMBEDDING_DIMENSIONS || 1536);
   if (!aiEmbeddingModel || !Number.isInteger(aiEmbeddingDimensions)
     || aiEmbeddingDimensions <= 0 || aiEmbeddingDimensions > 2000) {
@@ -70,6 +97,8 @@ function loadAIConfig(nodeEnv = process.env.NODE_ENV || 'development') {
     aiModel,
     aiApiKey,
     aiBaseUrl,
+    groqApiKey,
+    groqBaseUrl,
     aiTimeoutMs,
     aiMaxRetries,
     aiEmbeddingModel,
