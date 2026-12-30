@@ -9,6 +9,54 @@
   --site-white: #fff;
 }
 
+.pwa-install-control {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.75rem 0;
+}
+
+.pwa-install-button,
+.pwa-install-dismiss {
+  min-height: 2.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--site-teal);
+  border-radius: 0.6rem;
+  background: var(--site-teal);
+  color: var(--site-white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pwa-install-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--site-line);
+  border-radius: 0.75rem;
+  background: var(--site-white);
+  color: var(--site-ink);
+  box-shadow: 0 0.4rem 1.2rem rgb(14 59 71 / 16%);
+}
+
+.pwa-install-dismiss {
+  flex: none;
+  background: var(--site-white);
+  color: var(--site-teal);
+}
+
+.pwa-install-button[hidden] {
+  display: none !important;
+}
+
+.pwa-install-button:focus-visible,
+.pwa-install-dismiss:focus-visible {
+  outline: 3px solid var(--site-coral);
+  outline-offset: 3px;
+}
+
 .low-data-toggle {
   position: fixed;
   z-index: 2999;

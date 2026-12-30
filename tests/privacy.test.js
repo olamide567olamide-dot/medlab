@@ -190,8 +190,12 @@ test('offline cache policy never caches APIs or returns an app page for API fail
   const origin = 'https://unifymedic.example';
   const get = { method: 'GET', mode: 'navigate' };
   assert.equal(shouldCacheRequest(get, new URL(`${origin}/index.html`), origin, cachePaths), true);
+  assert.equal(shouldCacheRequest(get, new URL(`${origin}/index.html?token=private`), origin, cachePaths), false);
+  assert.equal(shouldCacheRequest({ method: 'POST', mode: 'navigate' }, new URL(`${origin}/index.html`), origin, cachePaths), false);
   assert.equal(shouldCacheRequest(get, new URL(`${origin}/v1/cases`), origin, cachePaths), false);
   assert.equal(shouldCacheRequest(get, new URL(`${origin}/api/profile`), origin, cachePaths), false);
+  assert.equal(shouldCacheRequest({ method: 'GET', destination: 'script' }, new URL(`${origin}/service-worker.js`), origin, cachePaths), false);
+  assert.equal(shouldCacheRequest({ method: 'GET', destination: 'script' }, new URL(`${origin}/app.js`), origin, cachePaths), true);
   assert.equal(offlineFallback(get, new URL(`${origin}/v1/cases`), origin, cachePaths), null);
   assert.equal(offlineFallback(get, new URL(`${origin}/tools.html`), origin, cachePaths), '/tools.html');
 });

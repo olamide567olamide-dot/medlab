@@ -510,10 +510,81 @@
     });
   }
 
-  async function initialize() {
+  function initializePwaInstall() {
+    if (!document.querySelector('link[rel="manifest"][href="/manifest.webmanifest"]')) return;
+
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+      try {
+        navigator.serviceWorker.register('/service-worker.js').catch((error) => {
+          window.console.warn('Service worker registration failed.', error);
+        });
+      } catch (error) {
+        window.console.warn('Service worker registration failed.', error);
+      }
     }
+
+    const standalone = navigator.standalone === true
+      || (typeof window.matchMedia === 'function'
+        && window.matchMedia('(display-mode: standalone)').matches);
+    if (standalone) return;
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const control = document.createElement('div');
+    control.className = 'pwa-install-control';
+    const target = document.querySelector('main, [role="main"]') || document.body;
+    let promptEvent = null;
+
+    function show(element) {
+      if (!control.isConnected) target.insertBefore(control, target.firstChild);
+      if (!control.contains(element)) control.append(element);
+    }
+
+    if (isIOS) {
+      const hint = createElement('div', 'pwa-install-hint');
+      hint.setAttribute('role', 'status');
+      hint.setAttribute('aria-live', 'polite');
+      hint.append(document.createTextNode('Tap Share, then Add to Home Screen.'));
+      const dismiss = createElement('button', 'pwa-install-dismiss', 'Dismiss');
+      dismiss.type = 'button';
+      dismiss.setAttribute('aria-label', 'Dismiss Add to Home Screen instructions');
+      dismiss.addEventListener('click', () => control.remove());
+      hint.append(dismiss);
+      show(hint);
+      return;
+    }
+
+    const button = createElement('button', 'pwa-install-button', 'Install app');
+    button.type = 'button';
+    button.hidden = true;
+    button.addEventListener('click', async () => {
+      if (!promptEvent) return;
+      const currentPrompt = promptEvent;
+      promptEvent = null;
+      button.disabled = true;
+      try {
+        await currentPrompt.prompt();
+        const choice = await currentPrompt.userChoice;
+        if (choice.outcome === 'accepted') control.remove();
+        else button.hidden = true;
+      } catch (error) {
+        window.console.warn('App installation prompt failed.', error);
+        button.hidden = true;
+      } finally {
+        button.disabled = false;
+      }
+    });
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      promptEvent = event;
+      button.hidden = false;
+      show(button);
+    });
+    window.addEventListener('appinstalled', () => control.remove());
+  }
+
+  async function initialize() {
+    initializePwaInstall();
     const lowDataKey = 'unify-medic-low-data';
     const lowData = document.createElement('button');
     lowData.type = 'button';

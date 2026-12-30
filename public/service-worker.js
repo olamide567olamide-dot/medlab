@@ -1,26 +1,46 @@
 importScripts('/service-worker-cache-policy.js');
 
-const CACHE = 'unify-medic-shell-v3';
 const { shouldCacheRequest, offlineFallback } = self.UnifyMedicCachePolicy;
+const CACHE = 'unify-medic-shell-v4';
 const APP_SHELL = [
+  '/',
   '/index.html',
-  '/dashboard.html',
-  '/tools.html',
-  '/practice.html',
-  '/community.html',
-  '/reasoning.html',
-  '/certificate.html',
-  '/admin.html',
+  '/offline.html',
   '/site.min.css',
   '/site.min.js',
-  '/i18n-loader.min.js',
+  '/css/base.css',
+  '/css/app.css',
+  '/js/nav.js',
   '/manifest.webmanifest',
   '/icon.svg',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/icon-maskable-512.png',
+  '/apple-touch-icon.png',
   '/service-worker-cache-policy.js',
-  '/tools/tools.css',
-  '/tools/calculators.js',
-  '/tools/tools.js'
 ];
+const CACHEABLE_PAGES = new Set([
+  '/',
+  '/index.html',
+  '/login.html',
+  '/signup.html',
+  '/dashboard.html',
+  '/case-new.html',
+  '/disease_diagnosis_app%20front%203a.html',
+  '/imedic_ai%20(1).html',
+  '/forgot-password.html',
+  '/reset-password.html',
+  '/results.html',
+  '/certificate.html',
+  '/community.html',
+  '/profile.html',
+  '/verify-email.html',
+  '/practice.html',
+  '/reasoning.html',
+  '/tools.html'
+]);
+const CACHE_PATHS = new Set([...APP_SHELL, ...CACHEABLE_PAGES]);
+const STATIC_DESTINATIONS = new Set(['script', 'style', 'image', 'font']);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(APP_SHELL)));
@@ -133,21 +153,69 @@ self.addEventListener('fetch', (event) => {
     }));
     return;
   }
-  if (!shouldCacheRequest(event.request, url, self.location.origin, new Set(APP_SHELL))) return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request).then(async (response) => {
-      if (response.ok) {
-        const copy = response.clone();
-        await caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+  if (event.request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(event.request);
+        if (CACHEABLE_PAGES.has(url.pathname)
+          && shouldCacheRequest(event.request, url, self.location.origin, CACHE_PATHS)
+          && isSafeResponse(response, 'text/html')) {
+          await cacheResponse(event.request, response);
+        }
+        return response;
+      } catch (error) {
+        const fallback = offlineFallback(event.request, url, self.location.origin, CACHE_PATHS);
+        if (fallback) {
+          const cachedPage = await caches.match(event.request);
+          if (cachedPage) return cachedPage;
+          const offlinePage = await caches.match('/offline.html');
+          if (offlinePage) return offlinePage;
+        }
+        throw error;
+      }
+    })());
+    return;
+  }
+
+  if (!STATIC_DESTINATIONS.has(event.request.destination)
+    || !shouldCacheRequest(event.request, url, self.location.origin, CACHE_PATHS)) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(event.request);
+    const update = fetch(event.request).then(async (response) => {
+      const expectedType = {
+        script: 'javascript',
+        style: 'text/css',
+        image: 'image/',
+        font: 'font'
+      }[event.request.destination];
+      if (isSafeResponse(response, expectedType)) {
+        await cache.put(event.request, response.clone());
       }
       return response;
-    }).catch(async (error) => {
-      const fallback = offlineFallback(event.request, url, self.location.origin, new Set(APP_SHELL));
-      if (fallback) {
-        const cachedPage = await caches.match(fallback);
-        if (cachedPage) return cachedPage;
-      }
-      throw error;
-    }))
-  );
+    });
+    if (cached) {
+      event.waitUntil(update.catch((error) => {
+        console.warn('Static asset cache update failed.', error);
+      }));
+      return cached;
+    }
+    return update;
+  })());
 });
+
+function isSafeResponse(response, expectedType) {
+  if (!response.ok || response.type !== 'basic' || response.redirected
+    || response.headers.has('Set-Cookie') || response.headers.has('Set-Cookie2')) return false;
+  const cacheControl = response.headers.get('Cache-Control') || '';
+  const vary = response.headers.get('Vary') || '';
+  if (/\b(private|no-store)\b/i.test(cacheControl)
+    || /\b(cookie|authorization|\*)\b/i.test(vary)) return false;
+  return (response.headers.get('Content-Type') || '').toLowerCase().includes(expectedType);
+}
+
+async function cacheResponse(request, response) {
+  const cache = await caches.open(CACHE);
+  await cache.put(request, response.clone());
+}

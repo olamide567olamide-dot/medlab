@@ -70,6 +70,8 @@ function createApp({
         styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdnjs.cloudflare.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com', 'https://cdnjs.cloudflare.com', 'data:'],
         imgSrc: ["'self'", 'data:', 'https:'],
+        manifestSrc: ["'self'"],
+        workerSrc: ["'self'"],
         connectSrc: ["'self'", 'https://en.wikipedia.org'],
         frameSrc: ["'self'"],
         objectSrc: ["'none'"],
@@ -133,6 +135,22 @@ function createApp({
   }));
 
   app.get('/', (req, res) => res.sendFile('index.html', { root: rootDirectory }));
+  app.get('/manifest.webmanifest', (req, res, next) => {
+    res.sendFile('manifest.webmanifest', {
+      root: path.join(rootDirectory, 'public'),
+      headers: { 'Content-Type': 'application/manifest+json' }
+    }, (error) => {
+      if (error) next(error);
+    });
+  });
+  app.get('/service-worker.js', (req, res, next) => {
+    res.sendFile('service-worker.js', {
+      root: path.join(rootDirectory, 'public'),
+      headers: { 'Cache-Control': 'no-cache' }
+    }, (error) => {
+      if (error) next(error);
+    });
+  });
 
   const rootPages = new Set(
     fs.readdirSync(rootDirectory).filter((name) => name.toLowerCase().endsWith('.html'))

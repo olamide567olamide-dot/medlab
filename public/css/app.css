@@ -5,6 +5,12 @@
 .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
 .section { padding-top: 3rem; padding-bottom: 3rem; }
 .stack > * + * { margin-top: 1rem; }
+.pwa-install-control { display: flex; justify-content: flex-end; padding: .75rem 0; }
+.pwa-install-button, .pwa-install-dismiss { min-height: 2.75rem; padding: .6rem .9rem; border: 2px solid var(--teal-deep); border-radius: .6rem; background: var(--teal-deep); color: var(--white); font: inherit; font-weight: 700; cursor: pointer; }
+.pwa-install-hint { display: flex; align-items: center; gap: .75rem; max-width: 100%; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--white); color: var(--ink); box-shadow: 0 .4rem 1.2rem rgba(14,59,71,.16); }
+.pwa-install-dismiss { flex: none; background: var(--white); color: var(--teal-deep); }
+.pwa-install-button[hidden] { display: none !important; }
+.pwa-install-button:focus-visible, .pwa-install-dismiss:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
 
 /* header and footer */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
