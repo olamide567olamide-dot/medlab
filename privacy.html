@@ -1,6 +1,7 @@
 ﻿<!doctype html>
 <html lang="en">
 <head>
+  <!-- STYLE SYSTEM: mixed (/site.min.css + css/base.css + css/app.css); app markup is inside .sys-app. See docs/styles.md -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Draft privacy notice describing information flows that require confirmation and legal review.">
@@ -11,11 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/app.css">
 </head>
 
-<body>
+<body class="sys-site" data-style-system="mixed">
+  <div class="sys-app">
 <header class="site-header"><div class="container"><a href="index.html" class="brand" aria-label="Unify Medic home"><span class="brand-word">Unify<span>Medic</span></span></a><nav aria-label="Main"><ul class="nav-links"><li><a href="dashboard.html">Dashboard</a></li><li><a href="diagnosis.html">Assistant</a></li><li><a href="case-new.html">New case</a></li><li><a href="practice.html">Practice</a></li><li><a href="tools.html">Tools</a></li></ul></nav><a class="nav-cta" id="navCta" href="login.html">Log in</a></div></header>
 
 <section class="page-hero"><div class="container"><h1>Privacy notice</h1></div></section>
@@ -73,6 +75,7 @@
   </div>
 </main>
 <footer class="site-footer"><div class="container"><p class="disclaimer-line">Unify Medic is for education and clinical decision support. It does not replace professional medical judgment and is not for emergencies.</p><p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></p></div></footer>
+  </div>
 </body>
 
 </html>
